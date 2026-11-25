@@ -29,16 +29,18 @@ export default function LaptopPreview() {
 
   return (
     <div
-      className="laptop"
+      className="sf-laptop laptop"
       data-open={open}
       onMouseMove={tilt}
       onMouseLeave={(event) => event.currentTarget.style.setProperty('--laptop-turn', '0deg')}
     >
+      <span className="lab-grid lab-grid--light" aria-hidden="true" />
+      <span className="laptop__beam" aria-hidden="true" />
       <div className="laptop__scene">
         <div className="laptop__hint" data-hidden={!open} aria-hidden="true">
           <svg viewBox="0 0 240 170" fill="none">
-            <path className="laptop__hint-line" d="M38 128 C26 86 62 46 104 64 C136 78 128 112 104 108 C80 104 86 66 122 52 C156 39 196 46 226 64" />
-            <path className="laptop__hint-head" d="M208 46 L228 65 L203 72" />
+            <path className="laptop__hint-line" d="M4 150 H96 L190 60 H236" />
+            <path className="laptop__hint-head" d="M236 54 V66 M230 60 H242" />
           </svg>
           <span>scroll</span>
         </div>
@@ -75,12 +77,17 @@ export default function LaptopPreview() {
         </div>
       </div>
       <div className="laptop__controls">
-        <a className="laptop__visit" href={SITE_URL} target="_blank" rel="noopener noreferrer">
-          Visit wendico.ch
-          <span aria-hidden="true">↗</span>
+        <a className="slot-button laptop__visit" href={SITE_URL} target="_blank" rel="noopener noreferrer">
+          <span className="slot-button__roll">
+            <span>Visit wendico.ch <span aria-hidden="true">↗</span></span>
+            <span aria-hidden="true">Visit wendico.ch ↗</span>
+          </span>
         </a>
-        <button type="button" className="sd-chip" aria-pressed={!open} onClick={() => setOpen(!open)}>
-          {open ? 'Close laptop' : 'Open laptop'}
+        <button type="button" className="slot-button laptop__toggle" aria-pressed={!open} onClick={() => setOpen(!open)}>
+          <span className="slot-button__roll">
+            <span>{open ? 'Close laptop' : 'Open laptop'}</span>
+            <span aria-hidden="true">{open ? 'Close laptop' : 'Open laptop'}</span>
+          </span>
         </button>
       </div>
     </div>

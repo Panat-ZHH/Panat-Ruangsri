@@ -20,8 +20,8 @@ const responsibilities: { title: string; cluster: Cluster; text: string }[] = [
 
 const clusterOrder: Cluster[] = ['Leadership', 'Clients', 'Growth'];
 const roleMap = clusterOrder.flatMap((cluster) => responsibilities.filter((entry) => entry.cluster === cluster));
-const ORIGIN = { x: 22, y: 50 };
-const NODE_X = 46;
+const ORIGIN = { x: 27, y: 50 };
+const NODE_X = 37;
 const nodeY = (index: number) => 5 + index * (90 / (roleMap.length - 1));
 
 const perspectives = [
@@ -65,12 +65,12 @@ export default function FounderDetails() {
 
   return (
     <>
-      <section className="fd-intro">
+      <section className="sf fd-intro">
         <div className="fd-intro__meta">
           <p>Co-Founder · Entrepreneur · Business Development</p>
           <p className="fd-tagline">Ideas into Impact</p>
         </div>
-        <p className="fd-lead">
+        <p className="fd-lead" data-reveal>
           As Co-Founder and CEO of Wendico, I lead the strategic direction, business development and day-to-day execution of a digital studio focused on building high-quality websites and digital systems that help businesses strengthen their brands, attract customers and grow.
         </p>
         <dl className="fd-facts">
@@ -79,7 +79,7 @@ export default function FounderDetails() {
           <div><dt>Team</dt><dd>5 people</dd></div>
           <div><dt>Focus</dt><dd>Websites &amp; digital systems</dd></div>
         </dl>
-        <div className="fd-columns">
+        <div className="fd-columns" data-reveal>
           <p>
             My role combines entrepreneurship, technology, leadership and client-facing business operations. I oversee projects from the initial client conversation and strategic planning through design, development and final delivery, ensuring that each solution aligns with the client&apos;s objectives.
           </p>
@@ -89,7 +89,7 @@ export default function FounderDetails() {
         </div>
       </section>
 
-      <section className="details-section">
+      <section className="sf details-section">
         <header className="details-section__header">
           <p className="details-label">Leadership &amp; Responsibilities</p>
           <p className="sd-hint">Hover a responsibility for details</p>
@@ -98,20 +98,20 @@ export default function FounderDetails() {
           <svg className="fd-map__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {roleMap.map((entry, index) => {
               const y = nodeY(index);
-              const bend = (NODE_X - ORIGIN.x) * 0.55;
               return (
                 <path
                   key={entry.title}
                   data-active={active === index}
-                  d={`M ${ORIGIN.x} ${ORIGIN.y} C ${ORIGIN.x + bend} ${ORIGIN.y} ${NODE_X - bend} ${y} ${NODE_X} ${y}`}
+                  d={`M ${ORIGIN.x} ${ORIGIN.y} L ${NODE_X - 2} ${y} H ${NODE_X}`}
                 />
               );
             })}
           </svg>
           <div className="fd-map__founder">
             <div className="fd-map__portrait">
+              <span className="lab-grid" aria-hidden="true" />
               {portraitFailed ? (
-                <span>PR</span>
+                <span className="fd-map__initials">PR</span>
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src="/founder-portrait.webp" width={480} height={720} decoding="async" alt="Panat Ruangsri" onError={() => setPortraitFailed(true)} />
@@ -143,7 +143,7 @@ export default function FounderDetails() {
         </div>
       </section>
 
-      <section className="details-section">
+      <section className="sf details-section">
         <header className="details-section__header">
           <p className="details-label">Wendico — Live</p>
           <p className="sd-hint">Scroll inside the screen to explore</p>
@@ -151,11 +151,11 @@ export default function FounderDetails() {
         <LaptopPreview />
       </section>
 
-      <section className="details-section">
+      <section className="sf details-section">
         <header className="details-section__header">
           <p className="details-label">Business &amp; Entrepreneurial Experience</p>
         </header>
-        <div className="fd-experience">
+        <div className="fd-experience" data-reveal>
           <p className="fd-experience__text">
             Alongside my role at Wendico, I hold ownership interests in multiple startups and pursue entrepreneurial projects focused on technology, digital products and business development.
           </p>
@@ -176,16 +176,16 @@ export default function FounderDetails() {
         </div>
       </section>
 
-      <section className="details-section">
+      <section className="sf details-section">
         <header className="details-section__header">
           <p className="details-label">Core Focus</p>
         </header>
-        <ul className="fd-focus">
+        <ul className="fd-focus" data-reveal>
           {coreFocus.map((entry) => <li key={entry}>{entry}</li>)}
         </ul>
       </section>
 
-      <section className="fd-approach">
+      <section className="sf fd-approach" data-reveal>
         <p className="details-label">My approach</p>
         <blockquote>
           Combining technology, strategic thinking and hands-on leadership to build digital solutions that create <em>measurable value</em> for businesses.
