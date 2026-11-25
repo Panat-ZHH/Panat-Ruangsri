@@ -4,115 +4,23 @@ import { useEffect, useRef } from 'react';
 
 const QUOTE = 'You miss 100% of the shots you don’t take.';
 
-function MovingStripes() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+const LETTER_P = 'M-1.92-1.2H-1.37V-0.2H-1.07C-0.3-0.2-0.3 1.2-1.07 1.2H-1.92V-1.2ZM-1.37 0.25V0.75H-1.08C-0.69 0.75-0.69 0.25-1.08 0.25H-1.37Z';
+const LETTER_R = 'M-0.08-1.2H0.37V-0.22H0.54L1.14-1.2H1.7L1.04-0.08C1.54 0.22 1.52 1.2 0.8 1.2H-0.08V-1.2ZM0.46 0.25V0.75H0.76C1.15 0.75 1.15 0.25 0.76 0.25H0.46Z';
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext('2d');
-    if (!canvas || !context) return;
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const randomShape = (index: number) => ({
-      x: (Math.floor(index / 2) + Math.random() * 0.7) / 16,
-      angle: (Math.random() - 0.5) * 0.42,
-      length: 0.4 + Math.random() * 0.55,
-      width: 0.012 + Math.random() * 0.018,
-      bend: (Math.random() - 0.5) * 0.22,
-      curl: (Math.random() - 0.5) * 0.18,
-    });
-    const stripes = Array.from({ length: 32 }, (_, index) => ({
-      index,
-      from: randomShape(index),
-      to: randomShape(index),
-      fork: index % 3 === 0,
-      elapsed: 0,
-      duration: 4 + Math.random() * 5,
-    }));
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-    let previousTime = 0;
-    let visible = false;
-    const draw = (time: number) => {
-      frame = 0;
-      const delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
-      previousTime = time;
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = '#d6d6d2';
-      for (const stripe of stripes) {
-        if (!preference.matches) stripe.elapsed += delta;
-        if (stripe.elapsed >= stripe.duration) {
-          stripe.from = stripe.to;
-          const target = randomShape(stripe.index);
-          target.angle = stripe.from.angle + Math.atan2(
-            Math.sin(target.angle - stripe.from.angle), Math.cos(target.angle - stripe.from.angle),
-          );
-          stripe.to = target;
-          stripe.elapsed = 0;
-          stripe.duration = 4 + Math.random() * 5;
-        }
-        const progress = stripe.elapsed / stripe.duration;
-        const blend = progress * progress * (3 - 2 * progress);
-        const sample = (key: keyof typeof stripe.from) => stripe.from[key] + (stripe.to[key] - stripe.from[key]) * blend;
-        const length = sample('length') * height;
-        const thickness = sample('width') * width;
-        const bend = sample('bend') * length;
-        const curl = sample('curl') * length;
-        context.save();
-        context.translate(sample('x') * width, stripe.index % 2 === 0 ? -height * 0.08 : height * 1.08);
-        context.rotate(sample('angle') + (stripe.index % 2 === 0 ? 0 : Math.PI));
-        context.beginPath();
-        context.moveTo(-thickness, 0);
-        context.bezierCurveTo(-thickness * 1.2, length * 0.12, bend - thickness * 0.6, length * 0.2, bend - thickness * 0.55, length * 0.34);
-        context.bezierCurveTo(bend - thickness * 0.5, length * 0.5, curl - thickness * 0.2, length * 0.63, curl, length);
-        context.bezierCurveTo(curl + thickness * 0.5, length * 0.74, bend + thickness * 0.65, length * 0.54, bend + thickness * 0.45, length * 0.38);
-        context.bezierCurveTo(bend + thickness * 0.6, length * 0.21, thickness * 1.1, length * 0.15, thickness, 0);
-        context.closePath();
-        context.fill();
-        if (stripe.fork) {
-          context.beginPath();
-          context.moveTo(bend - thickness * 0.4, length * 0.28);
-          context.bezierCurveTo(bend + thickness * 1.8, length * 0.42, curl + thickness * 2.5, length * 0.51, curl + thickness * 2, length * 0.76);
-          context.bezierCurveTo(curl + thickness * 1.2, length * 0.53, bend + thickness * 0.4, length * 0.52, bend, length * 0.42);
-          context.closePath();
-          context.fill();
-        }
-        context.restore();
-      }
-      if (visible && !document.hidden && !preference.matches) frame = requestAnimationFrame(draw);
-    };
-    const restart = () => {
-      cancelAnimationFrame(frame);
-      previousTime = 0;
-      draw(performance.now());
-    };
-    const resize = new ResizeObserver(() => {
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
-      const ratio = Math.min(window.devicePixelRatio, 1.5);
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      restart();
-    });
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      restart();
-    });
-    resize.observe(canvas);
-    observer.observe(canvas);
-    preference.addEventListener('change', restart);
-    document.addEventListener('visibilitychange', restart);
-    return () => {
-      cancelAnimationFrame(frame);
-      resize.disconnect();
-      observer.disconnect();
-      preference.removeEventListener('change', restart);
-      document.removeEventListener('visibilitychange', restart);
-    };
-  }, []);
-
-  return <canvas ref={canvasRef} className="quote__stripes-canvas" />;
+function OutlinedMark() {
+  return (
+    <div className="quote__mark">
+      {/* The stem of the P is the one iridescent element. */}
+      <div className="quote__bar"><span /></div>
+      <svg viewBox="-2 -1.3 3.8 2.6" fill="none">
+        <g transform="scale(1 -1)">
+          <path className="quote__guide" d="M-4-1.2H4M-4 1.2H4M-1.92-3V3M-1.37-3V3M-0.08-3V3M0.37-3V3" />
+          <path className="quote__outline" pathLength={1} d={LETTER_P} />
+          <path className="quote__outline" pathLength={1} d={LETTER_R} />
+        </g>
+      </svg>
+    </div>
+  );
 }
 
 export default function QuoteSection() {
@@ -135,6 +43,7 @@ export default function QuoteSection() {
       const scrolled = -bounds.top / viewport;
       const fade = Math.min(1, Math.max(0, (scrolled - 0.45) / 0.45));
       section.style.setProperty('--quote-fade', (fade * fade * (3 - 2 * fade)).toFixed(3));
+      section.style.setProperty('--quote-progress', Math.min(1, Math.max(0, (scrolled - 0.5) / 2)).toFixed(3));
       const next = Math.round(Math.min(1, Math.max(0, (scrolled - 0.95) / 1.1)) * chars.length);
       const state = scrolled > 0.9 ? next : -2;
       if (state === written) return;
@@ -163,8 +72,9 @@ export default function QuoteSection() {
   return (
     <section ref={sectionRef} id="next" className="quote" aria-label="Quote">
       <div className="quote__stage">
-        <div className="quote__stripes-mask" aria-hidden="true">
-          <MovingStripes />
+        <div className="quote__backdrop" aria-hidden="true">
+          <div className="lab-grid lab-grid--light" />
+          <OutlinedMark />
         </div>
         <figure className="quote__figure">
           <blockquote aria-label={QUOTE}>
