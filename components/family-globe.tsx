@@ -52,7 +52,7 @@ export function FamilyGlobe() {
         const materials: InstanceType<typeof THREE.Material>[] = [];
         const textures: InstanceType<typeof THREE.Texture>[] = [];
         const surface = new THREE.SphereGeometry(0.994, 64, 48);
-        const surfaceMaterial = new THREE.MeshBasicMaterial({ color: 0x080a0a });
+        const surfaceMaterial = new THREE.MeshBasicMaterial({ color: 0xe8eff4 });
         geometries.push(surface);
         materials.push(surfaceMaterial);
         scene.add(new THREE.Mesh(surface, surfaceMaterial));
@@ -73,12 +73,12 @@ export function FamilyGlobe() {
         const markerPositions = places.map(place => pointOnEarth(place.latitude, place.longitude, 1.025));
         markerPositions.forEach(position => {
           const geometry = new THREE.SphereGeometry(0.015, 16, 16);
-          const material = new THREE.MeshBasicMaterial({ color: 0xc8b483 });
+          const material = new THREE.MeshBasicMaterial({ color: 0x0a0c0e });
           const marker = new THREE.Mesh(geometry, material);
           marker.position.copy(position);
           scene.add(marker);
           const ringGeometry = new THREE.RingGeometry(0.027, 0.032, 40);
-          const ringMaterial = new THREE.MeshBasicMaterial({ color: 0xc8b483, side: THREE.DoubleSide });
+          const ringMaterial = new THREE.MeshBasicMaterial({ color: 0x0a0c0e, side: THREE.DoubleSide });
           const ring = new THREE.Mesh(ringGeometry, ringMaterial);
           ring.position.copy(position);
           ring.lookAt(position.clone().multiplyScalar(2));
@@ -95,11 +95,34 @@ export function FamilyGlobe() {
             .add(end.clone().multiplyScalar(Math.sin(progress * angle)))
             .divideScalar(Math.sin(angle)).multiplyScalar(1.025 + Math.sin(progress * Math.PI) * 0.16);
         });
-        const arcGeometry = new THREE.BufferGeometry().setFromPoints(arcPoints);
-        const arcMaterial = new THREE.LineBasicMaterial({ color: 0xc8b483, transparent: true, opacity: 0.7 });
+        const arcGeometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(arcPoints), 160, 0.008, 8);
+        const spectrum = ['#6a5cff', '#1f9dff', '#1fc46b', '#f2b800', '#ff3f97', '#7a45ff'].map(value => new THREE.Color(value));
+        const arcUv = arcGeometry.getAttribute('uv');
+        const arcColors: number[] = [];
+        for (let index = 0; index < arcUv.count; index += 1) {
+          const step = arcUv.getX(index) * (spectrum.length - 1);
+          const from = Math.min(spectrum.length - 2, Math.floor(step));
+          const color = spectrum[from].clone().lerp(spectrum[from + 1], step - from);
+          arcColors.push(color.r, color.g, color.b);
+        }
+        arcGeometry.setAttribute('color', new THREE.Float32BufferAttribute(arcColors, 3));
+        const arcMaterial = new THREE.MeshBasicMaterial({ vertexColors: true });
         geometries.push(arcGeometry);
         materials.push(arcMaterial);
-        scene.add(new THREE.Line(arcGeometry, arcMaterial));
+        scene.add(new THREE.Mesh(arcGeometry, arcMaterial));
+        const grid: number[] = [];
+        const addGridLine = (from: [number, number], to: [number, number]) => {
+          [from, to].forEach(([latitude, longitude]) => grid.push(...pointOnEarth(latitude, longitude, 0.998).toArray()));
+        };
+        for (let turn = 0; turn < 360; turn += 3) {
+          for (let latitude = -60; latitude <= 60; latitude += 30) addGridLine([latitude, turn], [latitude, turn + 3]);
+          if (turn < 180) for (let longitude = 0; longitude < 360; longitude += 30) addGridLine([turn - 90, longitude], [turn - 87, longitude]);
+        }
+        const gridGeometry = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(grid, 3));
+        const gridMaterial = new THREE.LineBasicMaterial({ color: 0x0a0c0e, transparent: true, opacity: 0.12 });
+        geometries.push(gridGeometry);
+        materials.push(gridMaterial);
+        scene.add(new THREE.LineSegments(gridGeometry, gridMaterial));
         let focusTarget: InstanceType<typeof THREE.Vector3> | null = null;
         const projected = new THREE.Vector3();
         const cameraDirection = new THREE.Vector3();
@@ -141,7 +164,7 @@ export function FamilyGlobe() {
             const label = labelRefs.current[index];
             if (!label) return;
             projected.copy(position).project(camera);
-            const labelX = Math.max(0, Math.min(host.clientWidth - label.offsetWidth - 12, (projected.x * 0.5 + 0.5) * host.clientWidth));
+            const labelX = Math.max(0, Math.min(host.clientWidth - label.offsetWidth - 28, (projected.x * 0.5 + 0.5) * host.clientWidth));
             const labelY = Math.max(48, Math.min(host.clientHeight - 12, (-projected.y * 0.5 + 0.5) * host.clientHeight));
             label.style.transform = `translate(${labelX}px, ${labelY}px)`;
             label.style.opacity = position.dot(cameraDirection) > 1 / camera.position.length() + 0.04 ? '1' : '0';
@@ -195,7 +218,7 @@ export function FamilyGlobe() {
         [land, ocean].forEach((positions, index) => {
           const geometry = new THREE.BufferGeometry();
           geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-          const material = new THREE.PointsMaterial({ color: index === 0 ? 0xb8c8c3 : 0x344741, size: index === 0 ? 0.009 : 0.005, map: dotTexture, alphaTest: 0.5 });
+          const material = new THREE.PointsMaterial({ color: index === 0 ? 0x0a0c0e : 0x93a1ad, size: index === 0 ? 0.0095 : 0.005, map: dotTexture, alphaTest: 0.5 });
           geometries.push(geometry);
           materials.push(material);
           scene.add(new THREE.Points(geometry, material));
@@ -217,8 +240,9 @@ export function FamilyGlobe() {
 
   return (
     <section className="family-world" aria-labelledby="family-world-title">
-      <div className="family-world__heading">
-        <h2 id="family-world-title">Zwei Länder.<br /><span>Eine Verbindung.</span></h2>
+      <div className="lab-grid lab-grid--light" aria-hidden="true" />
+      <div className="family-world__heading" data-reveal>
+        <h2 id="family-world-title">Zwei Länder.<br /><span className="bar-text">Eine Verbindung.</span></h2>
         <p>Unsere Wurzeln in Thailand. Unser Zuhause in der Schweiz.</p>
       </div>
       <div className="family-world__stage" data-status={status}>

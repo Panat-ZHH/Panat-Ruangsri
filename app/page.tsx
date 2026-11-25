@@ -46,7 +46,16 @@ export default function RuangsriHomePage() {
   return (
     <main id="main-content" className="ruangsri-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileList).replace(/</g, '\\u003c') }} />
+      <div className="lab-aura" aria-hidden="true" />
+      <div className="ruangsri-ruler" aria-hidden="true" />
       <section className="ruangsri-directory" aria-labelledby="directory-title">
+        <div className="lab-grid" aria-hidden="true" />
+        <svg className="ruangsri-lines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <path pathLength="1" d="M0 900 520 0M62 900 582 0M1440 900 920 0M1378 900 858 0" />
+          <circle pathLength="1" cx="720" cy="196" r="150" />
+          <circle pathLength="1" cx="720" cy="196" r="420" />
+          <path pathLength="1" d="M720 0V900M0 450H1440" />
+        </svg>
         <header className="ruangsri-intro">
           <p className="ruangsri-intro__eyebrow">Eine Familie. Drei Persönlichkeiten.</p>
           <h1 id="directory-title">RUANGSRI</h1>
@@ -57,11 +66,15 @@ export default function RuangsriHomePage() {
             <article key={profile.name} className="ruangsri-card">
               <Link href={profile.href} className="ruangsri-card__link" target={profile.external ? '_blank' : undefined} rel={profile.external ? 'noopener noreferrer' : undefined} aria-label={`${profile.name} ${profile.name.startsWith('Phanuphon') ? 'LinkedIn' : 'Zur Website'}${profile.external ? ' (öffnet in neuem Tab)' : ''}`}>
                 <span className="ruangsri-card__portrait">
-                  <Image src={profile.photo} alt={`Porträt von ${profile.name}`} width={profile.width} height={profile.height} sizes="(max-width: 760px) 90vw, 30vw" priority />
+                  <Image src={profile.photo} alt={`Porträt von ${profile.name}`} width={profile.width} height={profile.height} sizes="(max-width: 760px) 92vw, 31vw" priority />
                 </span>
                 <span className="ruangsri-card__content">
                   <span className="ruangsri-card__name">{profile.name.split(' ')[0]}<span>Ruangsri</span></span>
-                  <span className="ruangsri-card__destination">{profile.name.startsWith('Phanuphon') ? 'LinkedIn' : 'Zur Website'}<ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" /></span>
+                  <span className="ruangsri-card__destination slot-button">
+                    <span className="slot-button__roll">
+                      {[0, 1].map(copy => <span key={copy} aria-hidden={copy === 1 || undefined}>{profile.name.startsWith('Phanuphon') ? 'LinkedIn' : 'Zur Website'}<ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></span>)}
+                    </span>
+                  </span>
                 </span>
               </Link>
             </article>
