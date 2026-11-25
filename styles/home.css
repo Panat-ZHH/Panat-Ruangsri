@@ -105,3 +105,19 @@ html.details-open .scroll-ruler { opacity: 0; }
   .quote__char, .quote__figure figcaption, .scroll-ruler { transition: none; }
   .quote__char::before, .quote__char::after { animation: none !important; }
 }
+/* The ruler label would sit on the cards on tablets. */
+@media (max-width: 960px) { .scroll-ruler__label { display: none; } .scroll-ruler__marker { width: 14px; } }
+/* Without JavaScript: no scene to wait for, so list the four captions and show the whole quote. */
+@media (scripting: none) {
+  .home { min-height: 0; }
+  .hero { position: relative; height: auto; min-height: 100vh; padding: 120px clamp(20px, 8.2vw, 124px) 80px; }
+  .brand-loader, .home-hud__button, .scroll-ruler, .hero__marks { display: none !important; }
+  .home-hud { position: relative; inset: auto; display: grid; gap: 64px; }
+  .home-hud__item, .home-hud__item[hidden] { position: relative; inset: auto; display: grid; }
+  .home-hud__item > * { animation: none; }
+  .quote { --quote-progress: 1 !important; height: auto; margin-top: 0; }
+  .quote__stage { position: relative; opacity: 1; }
+  .quote .quote__char { color: #fff; }
+  .quote .quote__char::before { content: ""; position: absolute; z-index: -1; inset: .03em -.14em 0; background: #000; }
+  .quote__figure figcaption { opacity: 1; transform: none; }
+}

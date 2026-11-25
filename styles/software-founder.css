@@ -244,3 +244,6 @@
   .sf .sd-map__core::before, .sf .laptop__beam, .sf .sd-badge::before { animation: none; }
   .sf .fd-map__founder:hover img { transform: none; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .sf .laptop__hint path { animation: none; stroke-dashoffset: 0; }
+}

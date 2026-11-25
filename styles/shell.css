@@ -170,3 +170,7 @@ html.menu-open { overflow: hidden; }
   .legal-page h1 { margin: 28px 0 20px; font-size: clamp(42px, 13vw, 56px); }
   .legal-body { padding-top: 56px; }
 }
+/* Registration marks stay quieter behind running text. */
+.lab-aura > .lab-grid, .details-sheet__backdrop > .lab-grid { --mark: rgba(255,255,255,.18); }
+.details-sheet:not(.portfolio-page) .details-sheet__close { background: #05060b; }
+.details-sheet:not(.portfolio-page) .details-sheet__close:hover { background: #fff; }
