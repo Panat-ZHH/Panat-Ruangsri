@@ -51,8 +51,8 @@ export default function PrivacyPreferences({ children }: { children: ReactNode }
           </label>
           <p>Your choice is stored locally in this browser. Revoking consent stops the embed but does not delete data already stored by the external provider.</p>
           <div className="privacy-actions">
-            <button type="button" onClick={() => { setDraft(false); save(false); dialogRef.current?.close(); }}>Reject external content</button>
-            <button type="submit">Save choices</button>
+            <button type="button" className="slot-button" onClick={() => { setDraft(false); save(false); dialogRef.current?.close(); }}><span className="slot-button__roll"><span>Reject external content</span><span aria-hidden="true">Reject external content</span></span></button>
+            <button type="submit" className="slot-button"><span className="slot-button__roll"><span>Save choices</span><span aria-hidden="true">Save choices</span></span></button>
           </div>
         </form>
       </dialog>

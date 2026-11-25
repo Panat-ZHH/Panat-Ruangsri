@@ -28,10 +28,14 @@ export default async function LegalPage({ params }: { params: Promise<{ document
   if (!entry) notFound();
   return (
     <main id="main-content" className="legal-page" lang="en">
+      <div className="lab-aura" aria-hidden="true"><div className="lab-grid" /></div>
       <article>
+        <header className="legal-head">
         <Link href="/panat" className="portfolio-back">Back to Panat’s portfolio</Link>
         <h1>{entry.title}</h1>
         <p className="legal-date">Last updated: 16 October 2026</p>
+        </header>
+        <div className="legal-body">
         {document === 'impressum' ? <>
           <h2>Operator and contact</h2>
           <p>Panat Ruangsri<br />Switzerland<br /><a href="mailto:panat@ruangsri.ch">panat@ruangsri.ch</a></p>
@@ -72,7 +76,8 @@ export default async function LegalPage({ params }: { params: Promise<{ document
           <h2>Hosting</h2>
           <p>The website is hosted by Netlify and the domain is managed by Swizzonic. Before publication, check the actual project configuration to determine whether enabled Netlify services use additional cookies or storage mechanisms.</p>
         </>}
-        <div className="legal-settings"><PrivacySettingsButton /></div>
+          <div className="legal-settings"><PrivacySettingsButton /></div>
+        </div>
       </article>
     </main>
   );

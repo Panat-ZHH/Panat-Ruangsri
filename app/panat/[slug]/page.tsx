@@ -34,13 +34,17 @@ export default async function PortfolioPage({ params }: { params: Promise<{ slug
   return (
     <main id="main-content" className="details-sheet portfolio-page" style={entry.theme} lang="en">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
+      <div className="lab-aura" aria-hidden="true"><div className="lab-grid" /></div>
       <div className="portfolio-page__inner">
         <Link href="/panat" className="portfolio-back">Back to Panat’s portfolio</Link>
-        <header className="details-sheet__header">
-          <p className="details-sheet__index">{entry.eyebrow}</p>
-          <h1 className="details-sheet__title">{entry.title}</h1>
-        </header>
-        <p className="portfolio-summary">{entry.description}</p>
+        <div className="portfolio-head">
+          <span className="portfolio-ghost" aria-hidden="true">{entry.title}</span>
+          <header className="details-sheet__header">
+            <p className="details-sheet__index">{entry.eyebrow}</p>
+            <h1 className="details-sheet__title">{entry.title}</h1>
+          </header>
+          <p className="portfolio-summary">{entry.description}</p>
+        </div>
         {entry.content}
       </div>
     </main>

@@ -157,6 +157,7 @@ export default function CardDetails() {
               if (!shown && event.target === event.currentTarget && event.propertyName === 'transform') setActive(null);
             }}
           >
+            <div className="details-sheet__backdrop" aria-hidden="true"><div className="lab-grid" /></div>
             <button ref={closeRef} type="button" className="details-sheet__close" aria-label="Close details" onClick={close}>
               <span aria-hidden="true" />
             </button>

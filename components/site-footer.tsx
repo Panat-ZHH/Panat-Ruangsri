@@ -5,6 +5,7 @@ import PortfolioLink from '@/components/portfolio-link';
 export default function SiteFooter() {
   return (
     <footer className="site-footer" lang="en">
+      <div className="site-footer__rule" aria-hidden="true" />
       <div className="site-footer__top">
         <Link href="/panat" className="site-footer__name">Panat Ruangsri</Link>
         <a href="mailto:panat@ruangsri.ch">panat@ruangsri.ch</a>
@@ -24,6 +25,7 @@ export default function SiteFooter() {
           <PrivacySettingsButton />
         </nav>
       </div>
+      <div className="site-footer__ghost" aria-hidden="true"><span>Panat Ruangsri</span></div>
     </footer>
   );
 }
