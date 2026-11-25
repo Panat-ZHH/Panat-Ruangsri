@@ -1,5 +1,5 @@
 /* shell – overrides globals.css for this part */
-:root { --shell-mono: 400 12px/1.5 var(--font-mono); --shell-col: 40%; }
+html:not(:has(.ruangsri-home)) { --shell-mono: 400 12px/1.5 var(--font-mono); --shell-col: 40%; }
 .site-header :focus-visible, .site-footer :focus-visible, .legal-page :focus-visible, .privacy-dialog :focus-visible,
 .portfolio-back:focus-visible, .details-sheet__close:focus-visible { outline: 2px solid #d7ff00; outline-offset: 4px; }
 

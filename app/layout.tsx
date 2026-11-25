@@ -4,7 +4,6 @@ import '@/styles/shell.css';
 import '@/styles/home.css';
 import '@/styles/software-founder.css';
 import '@/styles/jobs-hobbies.css';
-import '@/styles/family.css';
 import type { Metadata } from 'next';
 import { IBM_Plex_Mono, Inter_Tight } from 'next/font/google';
 import PageMotion from '@/components/page-motion';

@@ -1,5 +1,5 @@
 /* Redesign foundation: tokens + shared primitives. Loaded after globals.css. Part stylesheets may use these, not edit them. */
-:root {
+html:not(:has(.ruangsri-home)) {
   --ink: #000; --paper: #fff; --muted: #8b8f95; --dim: #5b6066;
   --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.4);
   --acid: #d7ff00;
@@ -13,8 +13,8 @@
   --cell: 180px;                              /* cross-mark grid pitch */
   --iris: linear-gradient(100deg, #6a5cff, #39c8ff 25%, #7dff8a 45%, #ffe14d 62%, #ff5fa8 82%, #8b5cff);
 }
-html, body { background: var(--ink); }
-body { color: var(--paper); font-family: var(--font-display); }
+html:not(:has(.ruangsri-home)), html:not(:has(.ruangsri-home)) body { background: var(--ink); }
+html:not(:has(.ruangsri-home)) body { color: var(--paper); font-family: var(--font-display); }
 .mono { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: .02em; text-transform: none; }
 
 /* Fine grid with "+" registration marks. .lab-grid on dark, .lab-grid--light on pale sections. */
