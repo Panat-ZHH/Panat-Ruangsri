@@ -113,7 +113,7 @@ function createLedTextTexture(labels = ['PANAT RUANGSRI']) {
     context.fillStyle = '#000000';
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.fillStyle = '#f6f8f5';
-    context.font = '600 17px monospace';
+    context.font = '700 19px "Helvetica Neue", Arial, sans-serif';
     context.textBaseline = 'middle';
     const labelPitch = 240;
     for (let row = 0; row < 7; row += 1) {
@@ -140,12 +140,12 @@ function createPanatTexture() {
   canvas.height = 512;
   const context = canvas.getContext('2d');
   if (context) {
-    context.font = '800 360px "Avenir Next", sans-serif';
+    context.font = '700 372px "Helvetica Neue", Arial, sans-serif';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     context.fillStyle = '#ffffff';
     context.shadowColor = '#ffffff';
-    context.shadowBlur = 28;
+    context.shadowBlur = 6;
     context.fillText('PANAT', 1024, 272);
     context.shadowBlur = 0;
     context.fillText('PANAT', 1024, 272);
@@ -212,7 +212,7 @@ function createCardTitleTexture() {
     context.fillStyle = '#000000';
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.fillStyle = '#ffffff';
-    context.font = '700 112px "Avenir Next", sans-serif';
+    context.font = '700 112px "Helvetica Neue", Arial, sans-serif';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
     ['SOFTWARE DEVELOPER', 'FOUNDER', 'SIDE JOBS', 'HOBBIES'].forEach((title, index) => {
@@ -313,11 +313,11 @@ function createLedContentMaterial(uniforms: ReturnType<typeof createLedUniforms>
         return mix(vec3(luminance), color, 0.75) * weight;
       }
       vec3 backgroundColor(float index) {
-        if (index < 0.5) return vec3(0.006, 0.007, 0.006);
-        if (index < 1.5) return vec3(0.003, 0.01, 0.006);
-        if (index < 2.5) return vec3(0.004, 0.006, 0.012);
-        if (index < 3.5) return vec3(0.011, 0.004, 0.006);
-        return vec3(0.003, 0.009, 0.01);
+        if (index < 0.5) return vec3(0.012, 0.008, 0.06);
+        if (index < 1.5) return vec3(0.002, 0.026, 0.016);
+        if (index < 2.5) return vec3(0.004, 0.008, 0.045);
+        if (index < 3.5) return vec3(0.022, 0.006, 0.045);
+        return vec3(0.002, 0.02, 0.026);
       }
       vec2 snakePath(float phase) {
         return vec2(
@@ -336,7 +336,7 @@ function createLedContentMaterial(uniforms: ReturnType<typeof createLedUniforms>
           backgroundColor(mod(backgroundStep, 5.0)),
           backgroundBlend
         );
-        screenBase = mix(vec3(0.012, 0.012, 0.014), screenBase, uSceneActive);
+        screenBase = mix(vec3(0.022, 0.013, 0.12), screenBase, uSceneActive);
         float selectedCell = 0.0;
         for (int i = 0; i < 5; i++) {
           float accentCell = 1.0 - step(0.5, max(abs(ledCell.x - uAccentCells[i].x), abs(ledCell.y - uAccentCells[i].y)));
@@ -1405,11 +1405,10 @@ export default function BrandScene() {
     const outroGrowEnd = 7.6;
     let outroGrow = 0;
     const snapRanges = [[0, transitionEnd], ...cardStops.slice(0, -1).map((start, index) => [start, cardStops[index + 1]])];
-    const cardActions = Array.from(host.closest('.hero')?.querySelectorAll<HTMLElement>('.hero-card-action') ?? []);
-    const actionPosition = new THREE.Vector3();
+    const cardActions = Array.from(host.closest('.hero')?.querySelectorAll<HTMLElement>('.home-hud__item') ?? []);
     const cardPoint = new THREE.Vector3();
     const cardOrientation = new THREE.Matrix4();
-    const actionStates = cardActions.map(() => ({ hidden: true, transform: '' }));
+    const actionStates = cardActions.map(() => ({ hidden: true }));
     const updateCards = () => {
       const firstEntry = THREE.MathUtils.smoothstep(scrollProgress, 1.5, 2.2);
       const exit = THREE.MathUtils.smoothstep(scrollProgress, 5.2, 6.2);
@@ -1463,21 +1462,13 @@ export default function BrandScene() {
         }
         const action = cardActions[index];
         if (action) {
-          actionPosition.set(0, -cardHeight / 2 - 0.16, 0).applyMatrix4(card.matrixWorld).project(camera);
-          const horizontal = (actionPosition.x * 0.5 + 0.5) * viewportWidth;
-          const vertical = (-actionPosition.y * 0.5 + 0.5) * viewportHeight;
-          const hidden = !cardGroup.visible || !card.visible || actionPosition.z < -1 || actionPosition.z > 1
-            || horizontal < 80 || horizontal > viewportWidth - 80 || vertical < 0 || vertical > viewportHeight - 50;
-          // Only touch the DOM when something changed, and move with a composited transform.
+          // One caption at a time: the card closest to the centre, once it has mostly arrived.
+          const hidden = !cardGroup.visible || Math.abs(angle) > spacing * 0.36;
+          // Only touch the DOM when something changed.
           const state = actionStates[index];
           if (hidden !== state.hidden) {
             state.hidden = hidden;
             action.hidden = hidden;
-          }
-          const transform = `translate3d(${horizontal.toFixed(1)}px, ${vertical.toFixed(1)}px, 0) translateX(-50%)`;
-          if (!hidden && transform !== state.transform) {
-            state.transform = transform;
-            action.style.transform = transform;
           }
         }
       });
@@ -2088,12 +2079,19 @@ export default function BrandScene() {
       <div className="brand-loader" data-ready={sceneReady}>
         <svg className="brand-loader__mark" viewBox="-2.25 -1.5 4.5 3" fill="none" role="presentation">
           <g transform="scale(1 -1)">
-            <path className="brand-loader__outline" fillRule="evenodd" d="M-1.92-1.2H-1.37V-0.2H-1.07C-0.3-0.2-0.3 1.2-1.07 1.2H-1.92V-1.2ZM-1.37 0.25V0.75H-1.08C-0.69 0.75-0.69 0.25-1.08 0.25H-1.37Z" />
-            <path className="brand-loader__outline" fillRule="evenodd" d="M-0.08-1.2H0.37V-0.22H0.54L1.14-1.2H1.7L1.04-0.08C1.54 0.22 1.52 1.2 0.8 1.2H-0.08V-1.2ZM0.46 0.25V0.75H0.76C1.15 0.75 1.15 0.25 0.76 0.25H0.46Z" />
-            <path className="brand-loader__trace" d="M-1.92-1.2H-1.37V-0.2H-1.07C-0.3-0.2-0.3 1.2-1.07 1.2H-1.92V-1.2ZM-1.37 0.25V0.75H-1.08C-0.69 0.75-0.69 0.25-1.08 0.25H-1.37Z" />
-            <path className="brand-loader__trace" d="M-0.08-1.2H0.37V-0.22H0.54L1.14-1.2H1.7L1.04-0.08C1.54 0.22 1.52 1.2 0.8 1.2H-0.08V-1.2ZM0.46 0.25V0.75H0.76C1.15 0.75 1.15 0.25 0.76 0.25H0.46Z" />
+            <path className="brand-loader__line" pathLength={1} d="M-9-1.2H9M9 1.2H-9M-9-0.2H9" />
+            <path className="brand-loader__line" pathLength={1} d="M-1.92-6V6M-1.37 6V-6M-0.08-6V6M0.37 6V-6M1.7-6V6" />
+            <path className="brand-loader__dash" d="M-5.4-4.28 5.4 4.28M-5.4 4.28 5.4-4.28M-2.49 4.76 3.9-5.71M-1.93 4.76 4.46-5.71" />
+            <circle className="brand-loader__dash" cx="-0.11" r="2.16" />
+            <circle className="brand-loader__line" pathLength={1} cx="-1.07" cy="0.5" r="0.7" />
+            <circle className="brand-loader__line" pathLength={1} cx="0.8" cy="0.5" r="0.7" />
+            <path className="brand-loader__outline" d="M-1.92-1.2H-1.37V-0.2H-1.07C-0.3-0.2-0.3 1.2-1.07 1.2H-1.92V-1.2ZM-1.37 0.25V0.75H-1.08C-0.69 0.75-0.69 0.25-1.08 0.25H-1.37Z" />
+            <path className="brand-loader__outline" d="M-0.08-1.2H0.37V-0.22H0.54L1.14-1.2H1.7L1.04-0.08C1.54 0.22 1.52 1.2 0.8 1.2H-0.08V-1.2ZM0.46 0.25V0.75H0.76C1.15 0.75 1.15 0.25 0.76 0.25H0.46Z" />
+            <path className="brand-loader__trace" pathLength={1} d="M-1.92-1.2H-1.37V-0.2H-1.07C-0.3-0.2-0.3 1.2-1.07 1.2H-1.92V-1.2ZM-1.37 0.25V0.75H-1.08C-0.69 0.75-0.69 0.25-1.08 0.25H-1.37Z" />
+            <path className="brand-loader__trace" pathLength={1} d="M-0.08-1.2H0.37V-0.22H0.54L1.14-1.2H1.7L1.04-0.08C1.54 0.22 1.52 1.2 0.8 1.2H-0.08V-1.2ZM0.46 0.25V0.75H0.76C1.15 0.75 1.15 0.25 0.76 0.25H0.46Z" />
           </g>
         </svg>
+        <span className="brand-loader__caption">Panat Ruangsri</span>
       </div>
       {webglUnavailable && <span className="brand-scene__fallback">PR</span>}
     </div>

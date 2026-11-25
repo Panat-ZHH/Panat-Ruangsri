@@ -1,5 +1,5 @@
 import BrandScene from '@/components/brand-scene';
-import { HeroCardActions } from '@/components/card-details';
+import { HomeHud, ScrollRuler } from '@/components/home-hud';
 import QuoteSection from '@/components/quote-section';
 import type { Metadata } from 'next';
 
@@ -38,7 +38,8 @@ export default function PanatHomePage() {
         <section className="hero" id="top" aria-label="Panat Ruangsri homepage" lang="en">
           <div className="hero__grid" aria-hidden="true" />
           <BrandScene />
-          <HeroCardActions />
+          <div className="hero__marks lab-grid" aria-hidden="true" />
+          <HomeHud />
           <span id="about" className="hero-anchor" aria-hidden="true" />
           <span id="experience" className="hero-anchor" aria-hidden="true" />
           <span id="news" className="hero-anchor" aria-hidden="true" />
@@ -47,6 +48,7 @@ export default function PanatHomePage() {
         </section>
       </div>
       <QuoteSection />
+      <ScrollRuler />
     </main>
   );
 }
