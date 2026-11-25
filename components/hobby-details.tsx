@@ -119,8 +119,25 @@ function TikTokCard() {
 }
 
 export default function HobbyDetails() {
+  const listRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState('');
+
+  // Marks the hobby crossing the middle of the viewport in the sticky index.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const id = entry.target.id.replace('hobby-', '');
+        setActive((current) => (entry.isIntersecting ? id : current === id ? '' : current));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Array.from(list.children).forEach((row) => observer.observe(row));
+    return () => observer.disconnect();
+  }, []);
+
   const jumpTo = (id: string) => {
-    document.getElementById(`hobby-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.getElementById(`hobby-${id}`)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   };
 
   return (
@@ -131,43 +148,48 @@ export default function HobbyDetails() {
           <p className="fd-tagline">Discipline · Growth · Creativity · Freedom</p>
         </div>
         <p className="hb-intro__note">Same person. Different interests.</p>
+      </section>
+
+      <div className="hb-layout">
         <nav className="hb-index" aria-label="Hobbies">
           {hobbies.map((hobby, index) => (
-            <button key={hobby.id} type="button" onClick={() => jumpTo(hobby.id)}>
+            <button key={hobby.id} type="button" aria-current={active === hobby.id ? 'location' : undefined} onClick={() => jumpTo(hobby.id)}>
               <span className="fd-roles__number">{String(index + 1).padStart(2, '0')}</span>
               {hobby.name}
               <span className="hb-index__arrow" aria-hidden="true">↓</span>
             </button>
           ))}
         </nav>
-      </section>
-
-      {hobbies.map((hobby, index) => (
-        <section key={hobby.id} id={`hobby-${hobby.id}`} className="hb-row" data-flip={index % 2 === 1}>
-          <div className="hb-row__visual" onMouseMove={followPointer} onMouseLeave={resetPointer} aria-hidden="true">
-            <span className="sj-hero__glow" />
-            {hobby.visual === 'tiktok' ? <TikTokCard /> : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={hobby.image} alt="" loading="lazy" decoding="async" />
-            )}
-          </div>
-          <div className="hb-row__text">
-            <p className="hb-row__eyebrow">
-              <span>{String(index + 1).padStart(2, '0')}</span> {hobby.name} <em>{hobby.period}</em>
-            </p>
-            <h3>{hobby.title}</h3>
-            <p>{hobby.text}</p>
-            <dl className="hb-stats">
-              {hobby.stats.map((stat) => (
-                <div key={stat.label} className="hb-stat">
-                  <dt>{stat.label}</dt>
-                  <dd><CountUp stat={stat} /></dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      ))}
+        <div className="hb-list" ref={listRef}>
+          {hobbies.map((hobby, index) => (
+            <section key={hobby.id} id={`hobby-${hobby.id}`} className="hb-row" data-flip={index % 2 === 1}>
+              <div className="hb-row__visual" data-word={hobby.name} data-caption={hobby.period} onMouseMove={followPointer} onMouseLeave={resetPointer} aria-hidden="true">
+                <span className={`lab-grid${index % 2 === 0 ? ' lab-grid--light' : ''}`} />
+                <span className="sj-hero__glow" />
+                {hobby.visual === 'tiktok' ? <TikTokCard /> : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={hobby.image} alt="" loading="lazy" decoding="async" />
+                )}
+              </div>
+              <div className="hb-row__text" data-reveal>
+                <p className="hb-row__eyebrow">
+                  <span>{String(index + 1).padStart(2, '0')}</span> {hobby.name} <em>{hobby.period}</em>
+                </p>
+                <h3>{hobby.title}</h3>
+                <p>{hobby.text}</p>
+                <dl className="hb-stats">
+                  {hobby.stats.map((stat) => (
+                    <div key={stat.label} className="hb-stat">
+                      <dt>{stat.label}</dt>
+                      <dd><CountUp stat={stat} /></dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
     </>
   );
 }
