@@ -114,9 +114,8 @@ function StarField() {
         const twinkle = 0.55 + 0.45 * Math.sin(time * 0.0016 + star.phase);
         context.globalAlpha = (0.25 + star.depth * 0.75) * twinkle;
         context.fillStyle = star.depth > 0.85 ? accent : '#ffffff';
-        context.beginPath();
-        context.arc(x, y, 0.4 + star.depth * 1.3, 0, Math.PI * 2);
-        context.fill();
+        const size = 1 + star.depth * 1.6;
+        context.fillRect(x, y, size, size);
       }
       frame = !reduceMotion && visible ? requestAnimationFrame(draw) : 0;
     };
@@ -156,8 +155,8 @@ const resetTilt = (event: MouseEvent<HTMLDivElement>) => {
   event.currentTarget.style.setProperty('--tilt-y', '0deg');
 };
 
-const lineX = (y: number) => 50 + Math.sin(y * 0.11) * 0.9 + Math.sin(y * 0.037 + 1) * 0.6;
-const linePath = Array.from({ length: 101 }, (_, y) => `${y === 0 ? 'M' : 'L'} ${lineX(y).toFixed(3)} ${y}`).join(' ');
+const LINE_X = 50;
+const linePath = `M ${LINE_X} 0 V 100`;
 
 export default function SoftwareDetails() {
   const [branch, setBranch] = useState<number | null>(null);
@@ -175,7 +174,6 @@ export default function SoftwareDetails() {
     const items = Array.from(timeline.querySelectorAll<HTMLElement>('.sd-timeline__item'));
     const placeDots = () => items.forEach((item) => {
       const y = (item.getBoundingClientRect().top - timeline.getBoundingClientRect().top + item.offsetHeight / 2) / timeline.offsetHeight * 100;
-      item.style.setProperty('--dot-x', `${lineX(y)}%`);
       item.dataset.position = String(y / 100);
     });
     const update = () => {
@@ -196,7 +194,7 @@ export default function SoftwareDetails() {
 
   return (
     <>
-      <section className="sd-overview" aria-label="Overview">
+      <section className="sf sd-overview" data-reveal aria-label="Overview">
         <div className="sd-tile">
           <span className="details-label">Role</span>
           <strong>Software Developer Apprentice</strong>
@@ -219,7 +217,7 @@ export default function SoftwareDetails() {
         </div>
       </section>
 
-      <section className="details-section">
+      <section className="sf details-section">
         <header className="details-section__header">
           <p className="details-label">Swisscom experience</p>
           <p className="sd-hint">2023 → present</p>
@@ -253,15 +251,22 @@ export default function SoftwareDetails() {
         </div>
       </section>
 
-      <section className="details-section">
+      <section className="sf details-section">
         <header className="details-section__header">
           <p className="details-label">Technical profile</p>
           <p className="sd-hint">Hover over a skill for details</p>
         </header>
         <div className="sd-map" onMouseMove={tiltMap} onMouseLeave={resetTilt}>
+          <span className="lab-grid" aria-hidden="true" />
           <StarField />
           <div className="sd-map__stage">
           <svg className="sd-map__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <g className="sd-map__guides">
+              <ellipse cx="50" cy="50" rx="17" ry="22" />
+              <ellipse cx="50" cy="50" rx="37" ry="38" />
+              <ellipse cx="50" cy="50" rx="43" ry="44" />
+              <path d="M 50 -4 V 104 M -4 50 H 104" />
+            </g>
             {mindMap.map((group, groupIndex) => (
               <g key={group.area} data-active={branch === groupIndex}>
                 <line x1="50" y1="50" x2={group.point.x} y2={group.point.y} />
