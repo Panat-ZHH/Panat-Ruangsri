@@ -55,7 +55,7 @@ export default function SideJobDetails() {
     <>
       <section className="sj-hero" onMouseMove={followPointer} onMouseLeave={resetPointer}>
         <div className="sj-hero__text">
-          <p className="fd-tagline">Work · Experience · Income</p>
+          <p className="fd-tagline" data-reveal>Work · Experience · Income</p>
           <h3 className="sj-hero__role">Working at the family restaurant</h3>
           <p className="sj-hero__lead">
             Alongside my apprenticeship at Swisscom and building Wendico, I help out at my parents’ restaurant with service, takeaway and buffet operations.
@@ -66,20 +66,21 @@ export default function SideJobDetails() {
             <div><dt>Areas</dt><dd>Restaurant · Takeaway · Buffet</dd></div>
           </dl>
         </div>
-        <div className="sj-hero__visual" aria-hidden="true">
+        <div className="sj-hero__visual" data-word="Reb-Thai" data-caption="Andelfingen, Switzerland" aria-hidden="true">
+          <span className="lab-grid lab-grid--light" />
           <span className="sj-hero__glow" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/side-job-person.webp" alt="" width={800} height={1200} decoding="async" />
         </div>
       </section>
 
-      <section className="details-section">
+      <section className="details-section sj-section">
         <header className="details-section__header">
           <p className="details-label">Responsibilities</p>
         </header>
         <ul className="sj-tasks">
           {tasks.map((task) => (
-            <li key={task.title}>
+            <li key={task.title} data-reveal>
               <span className="fd-perspectives__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{task.icon}</svg>
               </span>
@@ -90,13 +91,13 @@ export default function SideJobDetails() {
         </ul>
       </section>
 
-      <section className="details-section">
+      <section className="details-section sj-section">
         <header className="details-section__header">
           <p className="details-label">Skills I build</p>
         </header>
         <ol className="sj-skills">
           {skills.map((entry, index) => (
-            <li key={entry.skill}>
+            <li key={entry.skill} data-reveal>
               <span className="fd-roles__number">{String(index + 1).padStart(2, '0')}</span>
               <h4>{entry.skill}</h4>
               <p>{entry.benefit}</p>
@@ -106,10 +107,11 @@ export default function SideJobDetails() {
         </ol>
       </section>
 
-      <section className="fd-approach">
+      <section className="fd-approach sj-approach">
+        <span className="lab-grid lab-grid--light" aria-hidden="true" />
         <p className="details-label">Why it matters</p>
-        <blockquote>
-          More than technology: I understand the day-to-day of a small business from an <em>operational perspective</em>.
+        <blockquote data-reveal>
+          <span className="bar-text">More than technology: I understand the day-to-day of a small business from an <em>operational perspective</em>.</span>
         </blockquote>
       </section>
     </>
