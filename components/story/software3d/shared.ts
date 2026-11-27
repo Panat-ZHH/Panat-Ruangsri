@@ -1,5 +1,7 @@
 // Shared building blocks for the Software Projects 3D scenes (phase 3). Owned by the 3D engine helper.
 // Scene helpers may IMPORT these but not edit this file; put extra helpers inside your own scene file.
+// Notes (engine helper): the shader helpers honour scene fog (lab-paper depth fade along the rail) and write
+// sRGB output like the built-in materials, so colours match the CSS (#dfe7ec paper, iridescent stops).
 // Keep the visual language of the quote section: blueprint grid, hairlines, crosshair marks,
 // mono labels, giant outlined letters, one iridescent gradient.
 import * as THREE from 'three';
@@ -79,7 +81,9 @@ export function makeIridescentMaterial(opts: { opacity?: number; angle?: number;
     transparent: true,
     depthWrite: false,
     side: THREE.DoubleSide,
+    fog: true,
     uniforms: {
+      ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
       uTime: { value: 0 },
       uOpacity: { value: opts.opacity ?? 1 },
       uAngle: { value: opts.angle ?? 1.95 },
@@ -87,9 +91,13 @@ export function makeIridescentMaterial(opts: { opacity?: number; angle?: number;
       uColors: { value: colors },
     },
     vertexShader: /* glsl */ `varying vec2 vUv; varying vec3 vN; varying vec3 vView;
-      void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix*normal); vView = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+      #include <fog_pars_vertex>
+      void main(){ vUv = uv; vec4 mvPosition = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix*normal); vView = normalize(-mvPosition.xyz); gl_Position = projectionMatrix * mvPosition;
+        #include <fog_vertex>
+      }`,
     fragmentShader: /* glsl */ `uniform float uTime; uniform float uOpacity; uniform float uAngle; uniform float uScale; uniform vec3 uColors[6];
       varying vec2 vUv; varying vec3 vN; varying vec3 vView;
+      #include <fog_pars_fragment>
       vec3 band(float t){ t = fract(t) * 6.0; int i = int(floor(t)); float f = fract(t);
         vec3 a = uColors[0]; vec3 b = uColors[1];
         for (int k = 0; k < 6; k++) { if (k == i) { a = uColors[k]; b = uColors[k == 5 ? 0 : k + 1]; } }
@@ -99,7 +107,10 @@ export function makeIridescentMaterial(opts: { opacity?: number; angle?: number;
         float t = dot(vUv, d) * uScale + uTime * 0.06 + fres * 0.35;
         vec3 col = band(t);
         col = mix(col, vec3(1.0), 0.18 * (1.0 - vUv.y));
-        gl_FragColor = vec4(col, uOpacity); }`,
+        gl_FragColor = vec4(col, uOpacity);
+        #include <colorspace_fragment>
+        #include <fog_fragment>
+      }`,
   });
 }
 
@@ -109,7 +120,9 @@ export function makeBlueprintGrid(opts: { width: number; height: number; cell?: 
   const material = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
+    fog: true,
     uniforms: {
+      ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
       uSize: { value: new THREE.Vector2(width, height) },
       uCell: { value: cell },
       uColor: { value: new THREE.Color(color) },
@@ -117,8 +130,13 @@ export function makeBlueprintGrid(opts: { width: number; height: number; cell?: 
       uBgA: { value: background ? 1 : 0 },
       uOpacity: { value: opacity },
     },
-    vertexShader: /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+    vertexShader: /* glsl */ `varying vec2 vUv;
+      #include <fog_pars_vertex>
+      void main(){ vUv = uv; vec4 mvPosition = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mvPosition;
+        #include <fog_vertex>
+      }`,
     fragmentShader: /* glsl */ `uniform vec2 uSize; uniform float uCell; uniform vec3 uColor; uniform vec3 uBg; uniform float uBgA; uniform float uOpacity; varying vec2 vUv;
+      #include <fog_pars_fragment>
       float line(float x, float w){ float f = abs(fract(x - 0.5) - 0.5); return 1.0 - smoothstep(0.0, w * fwidth(x) * 1.5, f); }
       void main(){ vec2 p = vUv * uSize / uCell;
         float g = max(line(p.x, 1.0), line(p.y, 1.0)) * 0.12;
@@ -127,7 +145,10 @@ export function makeBlueprintGrid(opts: { width: number; height: number; cell?: 
         float edge = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x) * smoothstep(0.0, 0.18, vUv.y) * smoothstep(1.0, 0.82, vUv.y);
         float a = max(g, plus) * edge;
         vec3 col = mix(uBg, uColor, a);
-        gl_FragColor = vec4(col, max(a, uBgA * edge) * uOpacity); }`,
+        gl_FragColor = vec4(col, max(a, uBgA * edge) * uOpacity);
+        #include <colorspace_fragment>
+        #include <fog_fragment>
+      }`,
   });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
   mesh.userData.dispose = () => { material.dispose(); mesh.geometry.dispose(); };
