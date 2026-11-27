@@ -283,17 +283,17 @@ const create: SceneFactory = async (ctx) => {
       gridMat.uniforms.uOpacity.value = 0.35 + 0.65 * vis;
 
       numMat.uniforms.uReveal.value = 1.04 * ramp(local, -0.3, 0.35);
-      numMat.uniforms.uOpacity.value = 1 - ramp(local, 0.6, 0.95);
+      numMat.uniforms.uOpacity.value = 1 - ramp(local, 0.68, 0.98);
 
       // wall: tiles flip on from the centre outwards, flip away on exit
       wall.mat.uniforms.uIn.value = ramp(local, -0.35, 0.3);
-      wall.mat.uniforms.uOut.value = ramp(local, 0.6, 1.05);
+      wall.mat.uniforms.uOut.value = ramp(local, 0.68, 1.04);
       wall.mat.uniforms.uTime.value = time;
       wall.mesh.position.set(wallHome.x + pointer.x * -0.15, wallHome.y + pointer.y * -0.1 + (0.5 - clamp01(local)) * -0.4, wallHome.z);
 
       // letters: swing in from depth, edges draw on, stem grows; on exit they lift and turn away
       const kin = easeOut(ramp(local, -0.25, 0.3));
-      const kout = ramp(local, 0.6, 1.0);
+      const kout = ramp(local, 0.68, 1.02);
       letters.scale.setScalar(LETTER_S * (1 - 0.4 * kout));
       letters.position.set(
         lettersHome.x + pointer.x * 0.12 - kout * sx * 5.5,
@@ -301,7 +301,7 @@ const create: SceneFactory = async (ctx) => {
         lettersHome.z - (1 - kin) * 9 - kout * 1.5,
       );
       letters.rotation.set((1 - kin) * -0.35 + kout * -0.6, (1 - kin) * sx * 1.1 + pointer.x * 0.08 + kout * sx * -0.8, 0);
-      const kd = ramp(local, -0.2, 0.42) * (1 - ramp(local, 0.62, 0.98));
+      const kd = ramp(local, -0.2, 0.42) * (1 - ramp(local, 0.7, 1.0));
       edges.geometry.setDrawRange(0, Math.floor((edgeCount * kd) / 2) * 2);
       glassMat.opacity = 0.26 * ramp(local, 0.0, 0.4) * (1 - kout);
       const ks = ramp(local, 0.05, 0.5) * (1 - ramp(local, 0.72, 1.05));
@@ -310,7 +310,7 @@ const create: SceneFactory = async (ctx) => {
       stemMat.uniforms.uTime.value = time;
 
       if (phone) {
-        const pin = easeOut(ramp(local, -0.15, 0.4)), pout = ramp(local, 0.66, 1.08);
+        const pin = easeOut(ramp(local, -0.15, 0.4)), pout = ramp(local, 0.72, 1.1);
         phone.position.set(
           phoneHome.x + pointer.x * 0.25 + pout * sx * 6,
           phoneHome.y + pointer.y * 0.12 + Math.sin(time * 0.8 + 1.7) * 0.05 - (1 - pin) * 3.5 - pout * 1.5,

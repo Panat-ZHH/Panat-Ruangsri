@@ -208,7 +208,7 @@ const create: SceneFactory = async (ctx) => {
   // ── Four phones (UV crops of the shot) ──────────────────────────────────────────────────────────
   const tex = await ctx.loadTexture(project.shot.src);
   const PH = 3.25, PW = PH * (PHONE_W / (PHONE_Y1 - PHONE_Y0));
-  const BASE_X = [-2.05, -0.36, 1.33, 3.02];
+  const BASE_X = [-1.7, -0.01, 1.68, 3.37];
   const BASE_Z = [0.65, 0.15, 0.15, 0.65];
   const BASE_RY = [0.26, 0.08, -0.08, -0.26];
   const BASE_Y = -0.15;
