@@ -23,13 +23,23 @@ export type StoryProject = {
   alt?: StoryShot;
   /** Phone screenshot floating over the desktop shot (desktop only). */
   phone?: StoryShot;
-  /** Phase 3: per-project accent colour for the 3D scene and overlay (CSS colour). */
+  /** Phase 3: per-project accent colour for the 3D scene and overlay (CSS colour), taken from the product's own UI. */
   accent?: string;
+  /** Phase 3: counted-up facts for the overlay. Only numbers that are documented in research/STORY-FACTS.md.
+   *  The section adds a third stat itself: the number of stack items. */
+  stats?: StoryStat[];
 };
+
+export type StoryStat = { value: number; prefix?: string; suffix?: string; label: string };
 
 export const storyProjects: StoryProject[] = [
   {
     slug: 'wendapply',
+    accent: '#3355ee', // WendApply logo dot / primary button blue
+    stats: [
+      { value: 700, prefix: '~', label: 'commits by Panat' },
+      { value: 540, suffix: '+', label: 'automated tests' },
+    ],
     index: '01',
     name: 'WendApply',
     kind: 'Product · SaaS',
@@ -47,6 +57,11 @@ export const storyProjects: StoryProject[] = [
   },
   {
     slug: 'panat-website',
+    accent: '#5b3fd1', // indigo of the hero's LED wall
+    stats: [
+      { value: 4, label: 'detail pages' },
+      { value: 2, label: 'glass 3D letters' },
+    ],
     index: '02',
     name: 'Panat’s Website',
     kind: 'Portfolio · 3D',
@@ -63,6 +78,11 @@ export const storyProjects: StoryProject[] = [
   },
   {
     slug: 'grenadier-trainer',
+    accent: '#b9d532', // signal lime of the app screens
+    stats: [
+      { value: 5, label: 'test disciplines' },
+      { value: 5, suffix: ' km', label: 'march with 20 kg' },
+    ],
     index: '03',
     name: 'Grenadier Trainer',
     kind: 'App · PWA',
@@ -79,6 +99,11 @@ export const storyProjects: StoryProject[] = [
   },
   {
     slug: 'alfred',
+    accent: '#f2b120', // Alfred's yellow "A" app mark
+    stats: [
+      { value: 24, suffix: '/7', label: 'running on a Mac' },
+      { value: 88, label: 'commits by Panat' },
+    ],
     index: '04',
     name: 'Alfred AI Tool',
     kind: 'AI · Agents',
@@ -97,6 +122,11 @@ export const storyProjects: StoryProject[] = [
   },
   {
     slug: 'wendico-buchhaltung',
+    accent: '#3fd14a', // the app's green goal ring and highlights
+    stats: [
+      { value: 693, label: 'of 695 commits by Panat' },
+      { value: 2, label: 'themes, light and dark' },
+    ],
     index: '05',
     name: 'Wendico Buchhaltung',
     kind: 'Internal · Business',
