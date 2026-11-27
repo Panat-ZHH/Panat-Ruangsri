@@ -1,14 +1,28 @@
 'use client';
-// Software Projects – first chapter of the /panat scroll story (owned by the software section builder).
-// Layout: intro + hover-preview index list, then five stacked sticky project cards (pure CSS sticky,
-// so it works without the motion JS). Motion contract attributes come from MOTION-STORY.md.
+// Software Projects – first chapter of the /panat scroll story (phase 3, owned by the section helper).
+//
+// Layout
+//   1. .sw-intro – cinematic opener (label, "Things I built." on black bars, lede, contents row).
+//   2. .sw3d[data-sw3d-track][data-scene] – 5 × 180lvh track with a sticky 100lvh stage: the WebGL canvas
+//      (SoftwareCanvas, flies from scene to scene) behind a DOM overlay that carries ALL real text.
+//      Project i is active while --progress-pin · 5 ∈ [i, i + 1] (same maths as the engine).
+//   3. 2D fallback: when the canvas sets data-sw3d="off" (mobile, coarse pointer, reduced motion, no WebGL …)
+//      or the media query says no pinning, the same DOM renders as five premium cards (styles/story-software.css).
+//
+// The small hook below only flips data-state on the five projects (so CSS can run time-based reveals and the
+// stats can count up) and handles the HUD ticks / keyboard focus. Everything continuous (progress bar, drift)
+// comes from --progress-pin in CSS.
 import Image from 'next/image';
-import { useEffect, useRef } from 'react';
-import { storyProjects, type StoryProject } from '@/data/story-projects';
+import { useEffect, useRef, type CSSProperties } from 'react';
+import { storyProjects, type StoryProject, type StoryStat } from '@/data/story-projects';
 import SoftwareCanvas from '@/components/story/software3d/software-canvas';
+import { useSmoothScroll } from '@/components/smooth-scroll';
 
-const SHOT_SIZES = '(max-width: 760px) 100vw, 58vw';
-const PHONE_SIZES = '(max-width: 760px) 1px, 13vw';
+const COUNT = storyProjects.length;
+const SHOT_SIZES = '(max-width: 760px) 92vw, 46vw';
+const BACK_SIZES = '(max-width: 760px) 70vw, 34vw';
+const PHONE_SIZES = '(max-width: 760px) 30vw, 12vw';
+const pad = (n: number) => String(n).padStart(2, '0');
 
 function Arrow() {
   return (
@@ -18,190 +32,340 @@ function Arrow() {
   );
 }
 
+function Lock() {
+  return (
+    <svg viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z" fill="none" stroke="currentColor" strokeWidth="1.1" />
+    </svg>
+  );
+}
+
 function LinkButton({ href, label, kind }: { href: string; label: string; kind: 'live' | 'repo' }) {
   return (
-    <a className={`sw-btn sw-btn--${kind}`} href={href} target="_blank" rel="noopener noreferrer" data-magnetic>
+    <a className={`sw-btn sw-btn--${kind}`} href={href} target="_blank" rel="noopener noreferrer">
       <span className="sw-btn__fill" aria-hidden="true" />
       <span className="sw-btn__kind">{kind === 'live' ? 'Live' : 'Code'}</span>
       <span className="sw-btn__label">{label}</span>
       <Arrow />
+      <span className="visually-hidden"> (opens in a new tab)</span>
     </a>
   );
 }
 
-/** Cursor-following preview for the index list (fine pointers only; hidden by CSS elsewhere). */
-function useHoverPreview() {
-  const listRef = useRef<HTMLOListElement>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const list = listRef.current;
-    const preview = previewRef.current;
-    if (!list || !preview || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    let frame = 0;
-    let x = 0, y = 0, cx = 0, cy = 0;
-    const tick = () => {
-      cx += (x - cx) * 0.18;
-      cy += (y - cy) * 0.18;
-      preview.style.setProperty('--hx', `${cx.toFixed(1)}px`);
-      preview.style.setProperty('--hy', `${cy.toFixed(1)}px`);
-      preview.style.setProperty('--hr', `${Math.max(-8, Math.min(8, (x - cx) * 0.06)).toFixed(2)}deg`);
-      frame = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(tick) : 0;
-    };
-    const onMove = (event: PointerEvent) => {
-      const bounds = list.getBoundingClientRect();
-      x = event.clientX - bounds.left;
-      y = event.clientY - bounds.top;
-      const row = (event.target as HTMLElement).closest<HTMLElement>('[data-row]');
-      if (row) preview.dataset.active = row.dataset.row;
-      if (!frame) frame = requestAnimationFrame(tick);
-    };
-    const onEnter = (event: PointerEvent) => {
-      const bounds = list.getBoundingClientRect();
-      cx = x = event.clientX - bounds.left;
-      cy = y = event.clientY - bounds.top;
-      preview.dataset.visible = 'true';
-    };
-    const onLeave = () => { preview.dataset.visible = 'false'; };
-    list.addEventListener('pointermove', onMove, { passive: true });
-    list.addEventListener('pointerenter', onEnter);
-    list.addEventListener('pointerleave', onLeave);
-    return () => {
-      cancelAnimationFrame(frame);
-      list.removeEventListener('pointermove', onMove);
-      list.removeEventListener('pointerenter', onEnter);
-      list.removeEventListener('pointerleave', onLeave);
-    };
-  }, []);
-
-  return { listRef, previewRef };
+/** Server-rendered with the final value (SEO, no-JS); the hook counts it up from 0 when the project activates. */
+function Stat({ stat, k }: { stat: StoryStat; k: number }) {
+  return (
+    <div className="sw-stat" style={{ '--k': k } as CSSProperties}>
+      <dt>{stat.label}</dt>
+      <dd>
+        {stat.prefix && <span className="sw-stat__affix">{stat.prefix}</span>}
+        <span className="sw-stat__num" data-count={stat.value}>{stat.value}</span>
+        {stat.suffix && <span className="sw-stat__affix">{stat.suffix}</span>}
+      </dd>
+    </div>
+  );
 }
 
-function ProjectCard({ project, order }: { project: StoryProject; order: number }) {
-  const titleId = `story-software-${project.slug}-title`;
+function ProjectMedia({ project }: { project: StoryProject }) {
+  const host = project.live ? project.live.href.replace(/^https:\/\/(www\.)?/, '') : `${project.slug} · ${project.repo ? 'demo' : 'demo data'}`;
   return (
-    <li className="sw-card" id={`story-software-${project.slug}`} style={{ '--n': order } as React.CSSProperties}>
-      <article className="sw-card__inner" aria-labelledby={titleId}>
-        <div className="sw-card__grid lab-grid lab-grid--light" aria-hidden="true" />
-        <header className="sw-card__tab">
-          <span className="sw-card__tab-index">{project.index}</span>
-          <span>{project.kind}</span>
-          <span className="sw-card__tab-rule" aria-hidden="true" />
-          <span>{project.year}</span>
-          <span className="sw-card__tab-of">{project.index} / 05</span>
-        </header>
-
-        <div className="sw-card__body">
-          <div className="sw-card__text">
-            <span className="sw-card__num" aria-hidden="true">{project.index}</span>
-            <h3 id={titleId} className="sw-card__title" data-reveal="wipe">
-              <span>{project.name}</span>
-            </h3>
-            <p className="sw-card__lead" data-reveal="rise" data-delay="120">{project.oneLiner}</p>
-            <p className="sw-card__desc" data-reveal="rise" data-delay="200">{project.description}</p>
-
-            <dl className="sw-card__meta" data-reveal="rise" data-delay="260">
-              <div><dt>Year</dt><dd>{project.year}</dd></div>
-              <div><dt>Role</dt><dd>{project.role}</dd></div>
-            </dl>
-
-            <ul className="sw-chips" aria-label={`${project.name} stack`} data-reveal="stagger" data-delay="300">
-              {project.stack.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-
-            <div className="sw-card__links">
-              {project.live && <LinkButton href={project.live.href} label={project.live.label} kind="live" />}
-              {project.repo && <LinkButton href={project.repo.href} label={project.repo.label} kind="repo" />}
-              {!project.repo && project.repoNote && (
-                <span className="sw-lock">
-                  <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5M2.5 5.5h7v5h-7z" fill="none" stroke="currentColor" strokeWidth="1.1" /></svg>
-                  {project.repoNote}
-                </span>
-              )}
+    <figure className="sw-media" aria-hidden="true">
+      <span className="sw-media__ghost">{project.index}</span>
+      <span className="sw-media__iris"><span /></span>
+      <span className="sw-media__cross sw-media__cross--a" />
+      <span className="sw-media__cross sw-media__cross--b" />
+      <div className={`sw-media__set${project.alt ? ' has-alt' : ''}${project.phone ? ' has-phone' : ''}`}>
+        {project.alt && (
+          <div className="sw-shot sw-shot--back">
+            <Image src={project.alt.src} width={project.alt.width} height={project.alt.height} alt="" sizes={BACK_SIZES} loading="lazy" />
+          </div>
+        )}
+        <div className="sw-shot sw-shot--main">
+          <div className="sw-shot__bar"><i /><i /><i /><span>{host}</span></div>
+          <div className="sw-shot__view">
+            <Image src={project.shot.src} width={project.shot.width} height={project.shot.height} alt="" sizes={SHOT_SIZES} loading="lazy" />
+          </div>
+        </div>
+        {project.phone && (
+          <div className="sw-shot sw-shot--phone">
+            <div className="sw-shot__screen">
+              <Image src={project.phone.src} width={project.phone.width} height={project.phone.height} alt="" sizes={PHONE_SIZES} loading="lazy" />
             </div>
           </div>
+        )}
+      </div>
+      <figcaption className="sw-media__cap">
+        <span>Fig. {project.index}</span>
+        <span className="sw-media__rule" />
+        <span>{project.alt || project.phone ? `${1 + (project.alt ? 1 : 0) + (project.phone ? 1 : 0)} views` : 'App screens'}</span>
+      </figcaption>
+    </figure>
+  );
+}
 
-          <figure className={`sw-card__media${project.alt ? ' has-alt' : ''}`}>
-            <div className="sw-frame" data-tilt>
-              <div className="sw-frame__bar" aria-hidden="true">
-                <i /><i /><i />
-                <span>{project.live ? project.live.href.replace(/^https:\/\/(www\.)?/, '') : `${project.slug} · demo data`}</span>
-              </div>
-              <div className="sw-frame__view" data-reveal="mask">
-                <Image className="sw-frame__img" src={project.shot.src} width={project.shot.width} height={project.shot.height} alt={project.shot.alt} sizes={SHOT_SIZES} loading="lazy" />
-                {project.alt && (
-                  <Image className="sw-frame__img sw-frame__img--alt" src={project.alt.src} width={project.alt.width} height={project.alt.height} alt={project.alt.alt} sizes={SHOT_SIZES} loading="lazy" />
-                )}
-              </div>
-            </div>
-            {project.phone && (
-              <div className="sw-phone" data-parallax="0.08" aria-hidden="true">
-                <div className="sw-phone__screen" data-reveal="mask" data-delay="260">
-                  <Image src={project.phone.src} width={project.phone.width} height={project.phone.height} alt="" sizes={PHONE_SIZES} loading="lazy" />
-                </div>
-              </div>
-            )}
-            <figcaption className="sw-card__cap">
-              <span>Fig. {project.index}</span>
-              {project.alt ? <span className="sw-card__hint">Hover for a second view</span> : <span>{project.name}</span>}
-            </figcaption>
-          </figure>
+function Project({ project, order, onFocusProject }: { project: StoryProject; order: number; onFocusProject: (i: number) => void }) {
+  const titleId = `story-software-${project.slug}-title`;
+  const stats: StoryStat[] = [...(project.stats ?? []), { value: project.stack.length, label: 'tools in the stack' }];
+  return (
+    <li
+      className="sw-proj"
+      id={`story-software-${project.slug}`}
+      data-side={order % 2 === 0 ? 'left' : 'right'}
+      data-state={order === 0 ? 'active' : 'after'}
+      style={{ '--i': order, '--accent': project.accent ?? '#0a0c0e' } as CSSProperties}
+      onFocus={() => onFocusProject(order)}
+    >
+      <article className="sw-proj__text" aria-labelledby={titleId}>
+        <p className="sw-proj__kicker">
+          <span className="sw-proj__index">{project.index}</span>
+          <span>{project.kind}</span>
+          <span className="sw-proj__rule" aria-hidden="true" />
+          <span>{project.year}</span>
+        </p>
+        <h3 id={titleId} className="sw-proj__title"><span>{project.name}</span></h3>
+        <p className="sw-proj__lead">{project.oneLiner}</p>
+        <p className="sw-proj__desc">{project.description}</p>
+
+        <dl className="sw-stats">
+          {stats.map((stat, k) => <Stat key={stat.label} stat={stat} k={k} />)}
+        </dl>
+
+        <ul className="sw-chips" aria-label={`${project.name} stack`}>
+          {project.stack.map((item, k) => <li key={item} style={{ '--k': k } as CSSProperties}>{item}</li>)}
+        </ul>
+
+        <div className="sw-proj__links">
+          {project.live && <LinkButton href={project.live.href} label={project.live.label} kind="live" />}
+          {project.repo && <LinkButton href={project.repo.href} label={project.repo.label} kind="repo" />}
+          {!project.repo && project.repoNote && (
+            <span className="sw-lock"><Lock />{project.repoNote}</span>
+          )}
+          <span className="sw-proj__role">{project.role}</span>
         </div>
       </article>
+      <ProjectMedia project={project} />
     </li>
   );
 }
 
+/** Active-project state, stat count-up, HUD ticks and focus handling for the pinned track. */
+function useTrack() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const smooth = useSmoothScroll();
+  const geo = useRef({ pinned: false, top: 0, travel: 1 });
+
+  const goTo = (i: number, quick = false) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const { pinned, top, travel } = geo.current;
+    let y: number;
+    if (pinned) {
+      y = top + ((i + 0.5) / COUNT) * travel;
+    } else {
+      const item = track.querySelectorAll<HTMLElement>('.sw-proj')[i];
+      if (!item) return;
+      y = item.getBoundingClientRect().top + window.scrollY - 72;
+    }
+    const lenis = smooth?.current;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (lenis) lenis.scrollTo(y, { duration: quick ? 0.6 : 1.4 });
+    else window.scrollTo({ top: y, behavior: reduced || quick ? 'auto' : 'smooth' });
+  };
+
+  const onFocusProject = (i: number) => {
+    const track = trackRef.current;
+    if (!track || !geo.current.pinned || Number(track.dataset.active) === i) return;
+    goTo(i, true);
+  };
+
+  useEffect(() => {
+    const track = trackRef.current;
+    const stage = track?.querySelector<HTMLElement>('.sw3d__stage');
+    if (!track || !stage) return;
+    const items = Array.from(track.querySelectorAll<HTMLElement>('.sw-proj'));
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0, measureFrame = 0, active = -1;
+    const counters = new Map<HTMLElement, number>();
+
+    const countUp = (item: HTMLElement) => {
+      if (reduced.matches) return;
+      item.querySelectorAll<HTMLElement>('[data-count]').forEach((el, k) => {
+        const node = el.firstChild as Text | null;
+        const target = Number(el.dataset.count);
+        if (!node || !Number.isFinite(target)) return;
+        cancelAnimationFrame(counters.get(el) ?? 0);
+        const start = performance.now() + 260 + k * 90;
+        const duration = target > 100 ? 1300 : 900;
+        node.data = '0';
+        const step = (now: number) => {
+          const t = Math.min(1, Math.max(0, (now - start) / duration));
+          const eased = 1 - Math.pow(1 - t, 4);
+          // Write the text node (characterData), so StoryMotion's childList observer is not triggered.
+          node.data = String(Math.round(target * eased));
+          if (t < 1) counters.set(el, requestAnimationFrame(step)); else counters.delete(el);
+        };
+        counters.set(el, requestAnimationFrame(step));
+      });
+    };
+
+    const setActive = (next: number) => {
+      if (next === active) return;
+      active = next;
+      track.dataset.active = String(next);
+      track.style.setProperty('--sw-active', String(next));
+      track.style.setProperty('--sw-accent', storyProjects[next].accent ?? '#0a0c0e');
+      items.forEach((item, i) => {
+        item.dataset.state = i === next ? 'active' : i < next ? 'before' : 'after';
+        // Inactive projects stay in the accessibility tree (real content); CSS only fades them and turns off pointer events.
+      });
+      track.querySelectorAll<HTMLElement>('.sw3d__tick').forEach((tick, i) => {
+        if (i === next) tick.setAttribute('aria-current', 'step'); else tick.removeAttribute('aria-current');
+      });
+      if (items[next]) countUp(items[next]);
+    };
+
+    const update = () => {
+      frame = 0;
+      const { pinned, top, travel } = geo.current;
+      if (!pinned) return;
+      const p = Math.min(1, Math.max(0, (window.scrollY - top) / travel));
+      setActive(Math.min(COUNT - 1, Math.floor(p * COUNT)));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+    // Fallback cards: count up once when a card scrolls into view.
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || geo.current.pinned) continue;
+        io.unobserve(entry.target);
+        (entry.target as HTMLElement).dataset.state = 'seen';
+        countUp(entry.target as HTMLElement);
+      }
+    }, { threshold: 0.35 });
+
+    const measure = () => {
+      measureFrame = 0;
+      const pinned = getComputedStyle(stage).position === 'sticky';
+      const rect = track.getBoundingClientRect();
+      const wasPinned = geo.current.pinned;
+      geo.current = { pinned, top: rect.top + window.scrollY, travel: Math.max(1, rect.height - window.innerHeight) };
+      track.dataset.mode = pinned ? 'pinned' : 'cards';
+      if (pinned) {
+        io.disconnect();
+        update();
+      } else {
+        if (wasPinned || active === -1) {
+          active = -1;
+          // Reduced motion: everything final at once. Otherwise reveal + count up when a card enters.
+          items.forEach((item) => {
+            item.dataset.state = reduced.matches ? 'seen' : 'static';
+            if (!reduced.matches) io.observe(item);
+          });
+          track.querySelectorAll('.sw3d__tick').forEach((tick) => tick.removeAttribute('aria-current'));
+        }
+      }
+    };
+    const scheduleMeasure = () => { if (!measureFrame) measureFrame = requestAnimationFrame(measure); };
+
+    measure();
+    const ro = new ResizeObserver(scheduleMeasure);
+    ro.observe(track);
+    ro.observe(document.body);
+    // data-sw3d flips to "off" after the capability check: the layout changes from pinned to cards.
+    const mo = new MutationObserver(scheduleMeasure);
+    mo.observe(track, { attributes: true, attributeFilter: ['data-sw3d'] });
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', scheduleMeasure);
+    reduced.addEventListener('change', scheduleMeasure);
+    return () => {
+      cancelAnimationFrame(frame); cancelAnimationFrame(measureFrame);
+      counters.forEach((id) => cancelAnimationFrame(id));
+      ro.disconnect(); mo.disconnect(); io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', scheduleMeasure);
+      reduced.removeEventListener('change', scheduleMeasure);
+    };
+  }, []);
+
+  return { trackRef, goTo, onFocusProject };
+}
+
 export default function SoftwareSection() {
-  const { listRef, previewRef } = useHoverPreview();
+  const { trackRef, goTo, onFocusProject } = useTrack();
 
   return (
     <section className="story-section story-section--software" id="story-software" data-scene aria-labelledby="story-software-title">
-      <div className="sw-intro">
+      <div className="sw-intro" data-scene>
         <div className="lab-grid lab-grid--light" aria-hidden="true" />
+        <span className="sw-intro__ghost" aria-hidden="true">{pad(COUNT)}</span>
         <div className="sw-intro__iris" aria-hidden="true"><span /></div>
 
-        <p className="sw-label"><span className="sw-label__index">01</span>— Software Projects</p>
-        <h2 id="story-software-title" className="sw-heading" data-reveal="lines">
-          <span className="line"><span className="sw-hl">Things I</span></span>
-          <span className="line"><span className="sw-hl">built.</span></span>
-        </h2>
-        <p className="sw-intro__lede" data-reveal="rise" data-delay="200">
-          Five projects from 2026, from an application cockpit for pupils to my own AI assistant. Real screenshots, real stacks.
-        </p>
+        <div className="sw-intro__head">
+          <p className="sw-label"><span className="sw-label__index">01</span>— Software Projects</p>
+          <h2 id="story-software-title" className="sw-heading" data-reveal="lines">
+            <span className="line"><span className="sw-hl">Things I</span></span>
+            <span className="line"><span className="sw-hl">built.</span></span>
+          </h2>
+          <p className="sw-intro__lede" data-reveal="rise" data-delay="200">
+            Five projects from 2026, from an application cockpit for pupils to my own AI assistant. Real screenshots, real stacks.
+          </p>
+        </div>
 
-        <div className="sw-index">
-          <ol ref={listRef} className="sw-index__list" data-reveal="stagger">
-            {storyProjects.map((project) => (
-              <li key={project.slug}>
-                <a href={`#story-software-${project.slug}`} data-row={project.slug}>
-                  <span className="sw-index__num">{project.index}</span>
-                  <span className="sw-index__name">{project.name}</span>
-                  <span className="sw-index__kind">{project.kind}</span>
-                  <span className="sw-index__year">{project.year}</span>
-                  <Arrow />
+        <nav className="sw-contents" aria-label="Software projects">
+          <ol data-reveal="stagger" data-delay="260">
+            {storyProjects.map((project, i) => (
+              <li key={project.slug} style={{ '--accent': project.accent } as CSSProperties}>
+                <a href={`#story-software-${project.slug}`} onClick={(event) => { event.preventDefault(); goTo(i); }}>
+                  <span className="sw-contents__num">{project.index}</span>
+                  <span className="sw-contents__name">{project.name}</span>
+                  <span className="sw-contents__kind">{project.kind}</span>
                 </a>
               </li>
             ))}
           </ol>
-          <div ref={previewRef} className="sw-preview" data-visible="false" data-active={storyProjects[0].slug} aria-hidden="true">
-            {storyProjects.map((project) => (
-              <Image key={project.slug} data-slug={project.slug} src={project.shot.src} width={project.shot.width} height={project.shot.height} alt="" sizes="360px" loading="lazy" />
+          <p className="sw-contents__cue" aria-hidden="true"><span>Scroll to fly through</span><i /></p>
+        </nav>
+      </div>
+
+      <div
+        ref={trackRef}
+        className="sw3d"
+        data-sw3d-track
+        data-scene
+        data-active="0"
+        style={{ '--sw-count': COUNT, '--sw-accent': storyProjects[0].accent } as CSSProperties}
+      >
+        <div className="sw3d__stage">
+          <div className="sw3d__paper" aria-hidden="true"><div className="lab-grid lab-grid--light" /></div>
+          <SoftwareCanvas />
+          <div className="sw3d__veil" aria-hidden="true" />
+
+          <ol className="sw3d__list" aria-label="Software projects in detail">
+            {storyProjects.map((project, order) => (
+              <Project key={project.slug} project={project} order={order} onFocusProject={onFocusProject} />
             ))}
+          </ol>
+
+          <div className="sw3d__hud">
+            <p className="sw3d__count" aria-hidden="true">
+              <span className="sw3d__count-roll">
+                {storyProjects.map((project) => <span key={project.slug}>{project.index}</span>)}
+              </span>
+              <span className="sw3d__count-of">/ {pad(COUNT)}</span>
+            </p>
+            <ol className="sw3d__ticks" aria-label="Jump to project">
+              {storyProjects.map((project, i) => (
+                <li key={project.slug} style={{ '--accent': project.accent } as CSSProperties}>
+                  <button type="button" className="sw3d__tick" aria-current={i === 0 ? 'step' : undefined} onClick={() => goTo(i)}>
+                    <span className="sw3d__tick-num">{project.index}</span>
+                    <span className="sw3d__tick-name">{project.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>
-
-      {/* PHASE 3 SCAFFOLD: temporary 3D track so scene helpers can preview their scene. The section helper replaces this. */}
-      <div className="sw3d-track" data-sw3d-track data-scene style={{ position: 'relative', height: `${storyProjects.length * 180}lvh` }}>
-        <div className="sw3d-stage" style={{ position: 'sticky', top: 0, height: '100lvh' }}>
-          <SoftwareCanvas />
-        </div>
-      </div>
-
-      <ol className="sw-stack" aria-label="Software projects">
-        {storyProjects.map((project, order) => <ProjectCard key={project.slug} project={project} order={order} />)}
-      </ol>
     </section>
   );
 }
