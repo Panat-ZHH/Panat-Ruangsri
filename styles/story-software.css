@@ -111,9 +111,17 @@
   & .sw-frame__view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
   & .sw-frame__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
   /* Hover: the second view wipes in diagonally over the first. */
-  & .sw-frame__img--alt { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path .8s cubic-bezier(.77,0,.18,1); }
+  /* The resting clip keeps a 1px (transparent) sliver: a zero-area clip-path makes Chrome treat the lazy
+     image as never intersecting, so it only started downloading on hover and popped in mid-wipe. */
+  & .sw-frame__img--alt { clip-path: polygon(0 0, 1px 0, 1px 100%, 0 100%); opacity: 0;
+    transition: clip-path .8s cubic-bezier(.77,0,.18,1), opacity 0s linear .8s; }
   @media (hover: hover) and (pointer: fine) {
-    & .sw-card__media.has-alt:hover .sw-frame__img--alt { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); }
+    & .sw-card__media.has-alt:hover .sw-frame__img--alt { clip-path: polygon(0 0, 120% 0, 100% 100%, -20% 100%); opacity: 1;
+      transition: clip-path .8s cubic-bezier(.77,0,.18,1), opacity 0s; }
+  }
+  /* Touch devices can never see the hover view, so do not download it there. */
+  @media not ((hover: hover) and (pointer: fine)) {
+    & .sw-frame__img--alt { display: none; }
   }
 
   & .sw-phone { position: absolute; z-index: 2; right: -14px; bottom: 6%; width: clamp(110px, 12vw, 200px); padding: 6px; border: 1px solid var(--sw-ink); border-radius: 22px; background: #0b0d10;

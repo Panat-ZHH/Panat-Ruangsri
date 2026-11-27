@@ -1,0 +1,284 @@
+{
+ "desktop-motion": {
+  "console": [],
+  "failed": [],
+  "bad": [],
+  "maxOverflowPx": 0,
+  "data": {
+   "sections": [
+    "story-software: Things Ibuilt.",
+    "story-founder: Two companies.Both start with a W.",
+    "story-restaurant: Almost 1.5 yearsat RebThai.",
+    "story-more: Same person.Different interests."
+   ],
+   "projects": [
+    "WendApply",
+    "Panat’s Website",
+    "Grenadier Trainer",
+    "Alfred AI Tool",
+    "Wendico Buchhaltung"
+   ],
+   "links": [
+    "01WendApplyProduct · SaaS2026 -> #story-software-wendapply",
+    "02Panat’s WebsitePortfolio · 3D2026 -> #story-software-panat-website",
+    "03Grenadier TrainerApp · PWA2026 -> #story-software-grenadier-trainer",
+    "04Alfred AI ToolAI · Agents2026 -> #story-software-alfred",
+    "05Wendico BuchhaltungInternal · Business -> #story-software-wendico-buchhaltung",
+    "Livewendapply.ch -> https://wendapply.ch",
+    "CodeGitHub repo -> https://github.com/Panat-ZHH/bewerbungen-tracker",
+    "Liveruangsri.ch/panat -> https://www.ruangsri.ch/panat",
+    "CodeGitHub repo -> https://github.com/Panat-ZHH/Panat-Ruangsri",
+    "CodeGitHub repo -> https://github.com/WENDICO-KLG/grenadier-trainer",
+    "Visit wendico.ch↗ -> https://wendico.ch",
+    "Visit wendapply.ch↗ -> https://wendapply.ch",
+    "lostrios.ch ↗ -> https://lostrios.ch"
+   ],
+   "imgs": 31,
+   "broken": [
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendapply-app.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Falfred-list.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendico-buchhaltung-pipeline.webp&w=3840&q=75"
+   ],
+   "notRevealed": 0,
+   "notRevealedSample": [],
+   "invisible": 0,
+   "smallText": [],
+   "smallTextCount": 0,
+   "wide": [
+    "DIV.story-mo-pin__head L0 R4072",
+    "OL.story-mo-track L-2632 R1440",
+    "LI.story-mo-card L-2514 R-2111",
+    "DIV.story-mo-card__visual L-2513 R-2112",
+    "IMG.story-mo-card__img L-2513 R-2112",
+    "DIV.story-mo-card__text L-2513 R-2112",
+    "P.story-mo-card__eyebrow mono L-2491 R-2134",
+    "SPAN. L-2491 R-2476",
+    "EM. L-2208 R-2134",
+    "H4. L-2491 R-2134",
+    "P. L-2491 R-2134",
+    "DL.story-mo-card__facts L-2491 R-2134",
+    "DIV. L-2491 R-2320",
+    "DT.mono L-2491 R-2320",
+    "DD. L-2491 R-2320"
+   ],
+   "clipped": "clip,visible,visible,visible",
+   "forbidden": [],
+   "restaurant": "— 03 · Restaurant Andelfingen · CH ~1.5 years · alongside everything else RebThai + Andelfingen + Catering + Food Truck + RebThai Wagen + RebThai + Andelfingen + Catering + Food Truck + RebThai Wagen + Restaurant + Catering + Food Truck + Restaurant + Catering + Food Truck + RebThai Illustration · RebThai — Restaurant Almost 1.5 years at RebThai. For almost 1.5 years, alongside his apprenticeship, his businesses and his sport, Panat has also been helping at RebThai in Andelfingen: in the restaurant, at catering jobs and at the RebThai food truck, the RebThai Wagen. 01 Restaurant RebThai, Andelfingen 02 Catering RebThai 03 Food truck RebThai Wagen ~1.5 years at RebThai Alongside Apprenticeship Businesses Sport"
+  }
+ },
+ "desktop-reduced": {
+  "console": [],
+  "failed": [],
+  "bad": [],
+  "maxOverflowPx": 0,
+  "data": {
+   "sections": [
+    "story-software: Things Ibuilt.",
+    "story-founder: Two companies.Both start with a W.",
+    "story-restaurant: Almost 1.5 yearsat RebThai.",
+    "story-more: Same person.Different interests."
+   ],
+   "projects": [
+    "WendApply",
+    "Panat’s Website",
+    "Grenadier Trainer",
+    "Alfred AI Tool",
+    "Wendico Buchhaltung"
+   ],
+   "links": [
+    "01WendApplyProduct · SaaS2026 -> #story-software-wendapply",
+    "02Panat’s WebsitePortfolio · 3D2026 -> #story-software-panat-website",
+    "03Grenadier TrainerApp · PWA2026 -> #story-software-grenadier-trainer",
+    "04Alfred AI ToolAI · Agents2026 -> #story-software-alfred",
+    "05Wendico BuchhaltungInternal · Business -> #story-software-wendico-buchhaltung",
+    "Livewendapply.ch -> https://wendapply.ch",
+    "CodeGitHub repo -> https://github.com/Panat-ZHH/bewerbungen-tracker",
+    "Liveruangsri.ch/panat -> https://www.ruangsri.ch/panat",
+    "CodeGitHub repo -> https://github.com/Panat-ZHH/Panat-Ruangsri",
+    "CodeGitHub repo -> https://github.com/WENDICO-KLG/grenadier-trainer",
+    "Visit wendico.ch↗ -> https://wendico.ch",
+    "Visit wendapply.ch↗ -> https://wendapply.ch",
+    "lostrios.ch ↗ -> https://lostrios.ch"
+   ],
+   "imgs": 31,
+   "broken": [
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendapply.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fpanat-website.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fgrenadier-trainer.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Falfred.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendico-buchhaltung.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendapply-app.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Falfred-list.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendico-buchhaltung-pipeline.webp&w=3840&q=75"
+   ],
+   "notRevealed": 0,
+   "notRevealedSample": [],
+   "invisible": 0,
+   "smallText": [],
+   "smallTextCount": 0,
+   "wide": [],
+   "clipped": "clip,visible,visible,visible",
+   "forbidden": [],
+   "restaurant": "— 03 · Restaurant Andelfingen · CH ~1.5 years · alongside everything else RebThai + Andelfingen + Catering + Food Truck + RebThai Wagen + RebThai + Andelfingen + Catering + Food Truck + RebThai Wagen + Restaurant + Catering + Food Truck + Restaurant + Catering + Food Truck + RebThai Illustration · RebThai — Restaurant Almost 1.5 years at RebThai. For almost 1.5 years, alongside his apprenticeship, his businesses and his sport, Panat has also been helping at RebThai in Andelfingen: in the restaurant, at catering jobs and at the RebThai food truck, the RebThai Wagen. 01 Restaurant RebThai, Andelfingen 02 Catering RebThai 03 Food truck RebThai Wagen ~1.5 years at RebThai Alongside Apprenticeship Businesses Sport"
+  }
+ },
+ "mobile-motion": {
+  "console": [],
+  "failed": [],
+  "bad": [],
+  "maxOverflowPx": 0,
+  "data": {
+   "sections": [
+    "story-software: Things Ibuilt.",
+    "story-founder: Two companies.Both start with a W.",
+    "story-restaurant: Almost 1.5 yearsat RebThai.",
+    "story-more: Same person.Different interests."
+   ],
+   "projects": [
+    "WendApply",
+    "Panat’s Website",
+    "Grenadier Trainer",
+    "Alfred AI Tool",
+    "Wendico Buchhaltung"
+   ],
+   "links": [
+    "01WendApplyProduct · SaaS2026 -> #story-software-wendapply",
+    "02Panat’s WebsitePortfolio · 3D2026 -> #story-software-panat-website",
+    "03Grenadier TrainerApp · PWA2026 -> #story-software-grenadier-trainer",
+    "04Alfred AI ToolAI · Agents2026 -> #story-software-alfred",
+    "05Wendico BuchhaltungInternal · Business -> #story-software-wendico-buchhaltung",
+    "Livewendapply.ch -> https://wendapply.ch",
+    "CodeGitHub repo -> https://github.com/Panat-ZHH/bewerbungen-tracker",
+    "Liveruangsri.ch/panat -> https://www.ruangsri.ch/panat",
+    "CodeGitHub repo -> https://github.com/Panat-ZHH/Panat-Ruangsri",
+    "CodeGitHub repo -> https://github.com/WENDICO-KLG/grenadier-trainer",
+    "Visit wendico.ch↗ -> https://wendico.ch",
+    "Visit wendapply.ch↗ -> https://wendapply.ch",
+    "lostrios.ch ↗ -> https://lostrios.ch"
+   ],
+   "imgs": 31,
+   "broken": [
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendapply.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fpanat-website.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fgrenadier-trainer.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Falfred.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendico-buchhaltung.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendapply-app.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendapply-m.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fpanat-website-m.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Falfred-list.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Falfred-m.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendico-buchhaltung-pipeline.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendico-buchhaltung-m.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fmore%2Fspeedcube.webp&w=3840&q=75"
+   ],
+   "notRevealed": 4,
+   "notRevealedSample": [
+    "DIV.sw-phone__screen is-revealed",
+    "DIV.sw-phone__screen is-revealed",
+    "DIV.sw-phone__screen is-revealed",
+    "DIV.sw-phone__screen is-revealed"
+   ],
+   "invisible": 0,
+   "smallText": [],
+   "smallTextCount": 0,
+   "wide": [
+    "FIGURE.story-rm-figure L148 R398",
+    "IMG.story-rm-figure__img L148 R398",
+    "LI.story-mo-card L360 R680",
+    "DIV.story-mo-card__visual L361 R679",
+    "IMG.story-mo-card__img L361 R679",
+    "DIV.story-mo-card__text L361 R679",
+    "P.story-mo-card__eyebrow mono L383 R657",
+    "SPAN. L383 R398",
+    "EM. L590 R657",
+    "H4. L383 R657",
+    "P. L383 R657",
+    "DL.story-mo-card__facts L383 R657",
+    "DIV. L383 R512",
+    "DT.mono L383 R512",
+    "DD. L383 R512"
+   ],
+   "clipped": "clip,visible,visible,visible",
+   "forbidden": [],
+   "restaurant": "— 03 · Restaurant RebThai + Andelfingen + Catering + Food Truck + RebThai Wagen + RebThai + Andelfingen + Catering + Food Truck + RebThai Wagen + Restaurant + Catering + Food Truck + Restaurant + Catering + Food Truck + RebThai — Restaurant Almost 1.5 years at RebThai. For almost 1.5 years, alongside his apprenticeship, his businesses and his sport, Panat has also been helping at RebThai in Andelfingen: in the restaurant, at catering jobs and at the RebThai food truck, the RebThai Wagen. 01 Restaurant RebThai, Andelfingen 02 Catering RebThai 03 Food truck RebThai Wagen ~1.5 years at RebThai Alongside Apprenticeship Businesses Sport"
+  }
+ },
+ "mobile-reduced": {
+  "console": [],
+  "failed": [],
+  "bad": [],
+  "maxOverflowPx": 0,
+  "data": {
+   "sections": [
+    "story-software: Things Ibuilt.",
+    "story-founder: Two companies.Both start with a W.",
+    "story-restaurant: Almost 1.5 yearsat RebThai.",
+    "story-more: Same person.Different interests."
+   ],
+   "projects": [
+    "WendApply",
+    "Panat’s Website",
+    "Grenadier Trainer",
+    "Alfred AI Tool",
+    "Wendico Buchhaltung"
+   ],
+   "links": [
+    "01WendApplyProduct · SaaS2026 -> #story-software-wendapply",
+    "02Panat’s WebsitePortfolio · 3D2026 -> #story-software-panat-website",
+    "03Grenadier TrainerApp · PWA2026 -> #story-software-grenadier-trainer",
+    "04Alfred AI ToolAI · Agents2026 -> #story-software-alfred",
+    "05Wendico BuchhaltungInternal · Business -> #story-software-wendico-buchhaltung",
+    "Livewendapply.ch -> https://wendapply.ch",
+    "CodeGitHub repo -> https://github.com/Panat-ZHH/bewerbungen-tracker",
+    "Liveruangsri.ch/panat -> https://www.ruangsri.ch/panat",
+    "CodeGitHub repo -> https://github.com/Panat-ZHH/Panat-Ruangsri",
+    "CodeGitHub repo -> https://github.com/WENDICO-KLG/grenadier-trainer",
+    "Visit wendico.ch↗ -> https://wendico.ch",
+    "Visit wendapply.ch↗ -> https://wendapply.ch",
+    "lostrios.ch ↗ -> https://lostrios.ch"
+   ],
+   "imgs": 31,
+   "broken": [
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendapply.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fpanat-website.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fgrenadier-trainer.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Falfred.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendico-buchhaltung.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendapply-app.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendapply-m.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fpanat-website-m.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Falfred-list.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Falfred-m.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendico-buchhaltung-pipeline.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fprojects%2Fwendico-buchhaltung-m.webp&w=3840&q=75",
+    "http://localhost:3270/_next/image?url=%2Fstory%2Fmore%2Fspeedcube.webp&w=3840&q=75"
+   ],
+   "notRevealed": 0,
+   "notRevealedSample": [],
+   "invisible": 0,
+   "smallText": [],
+   "smallTextCount": 0,
+   "wide": [
+    "FIGURE.story-rm-figure L148 R398",
+    "IMG.story-rm-figure__img L148 R398",
+    "LI.story-mo-card L360 R680",
+    "DIV.story-mo-card__visual L361 R679",
+    "IMG.story-mo-card__img L361 R679",
+    "DIV.story-mo-card__text L361 R679",
+    "P.story-mo-card__eyebrow mono L383 R657",
+    "SPAN. L383 R398",
+    "EM. L590 R657",
+    "H4. L383 R657",
+    "P. L383 R657",
+    "DL.story-mo-card__facts L383 R657",
+    "DIV. L383 R512",
+    "DT.mono L383 R512",
+    "DD. L383 R512"
+   ],
+   "clipped": "clip,visible,visible,visible",
+   "forbidden": [],
+   "restaurant": "— 03 · Restaurant RebThai + Andelfingen + Catering + Food Truck + RebThai Wagen + RebThai + Andelfingen + Catering + Food Truck + RebThai Wagen + Restaurant + Catering + Food Truck + Restaurant + Catering + Food Truck + RebThai — Restaurant Almost 1.5 years at RebThai. For almost 1.5 years, alongside his apprenticeship, his businesses and his sport, Panat has also been helping at RebThai in Andelfingen: in the restaurant, at catering jobs and at the RebThai food truck, the RebThai Wagen. 01 Restaurant RebThai, Andelfingen 02 Catering RebThai 03 Food truck RebThai Wagen ~1.5 years at RebThai Alongside Apprenticeship Businesses Sport"
+  }
+ }
+}

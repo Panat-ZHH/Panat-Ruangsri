@@ -1,0 +1,14 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ channel: 'chromium', args: ['--ignore-gpu-blocklist'] });
+const measure = async (url, scroll) => { const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+  if (url.startsWith('data:')) await p.setContent('<div style="height:20000px;background:linear-gradient(red,blue)"></div>'); else await p.goto(url, { waitUntil: 'networkidle' });
+  const r = await p.evaluate(async (scroll) => { const gaps = []; let last = performance.now(), run = true;
+    const tick = t => { gaps.push(t - last); last = t; if (run) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+    const t0 = performance.now(); const start = scrollY; const end = scroll ? Math.min(document.documentElement.scrollHeight - innerHeight, start + 8000) : start;
+    await new Promise(res => { const step = () => { const k = Math.min(1, (performance.now() - t0) / 5000); scrollTo(0, start + (end - start) * k); k < 1 ? setTimeout(step, 16) : res(); }; step(); });
+    run = false; gaps.shift(); return { fps: +(1000 / (gaps.reduce((a, b) => a + b, 0) / gaps.length)).toFixed(1) }; }, scroll);
+  await p.close(); return r; };
+console.log('static page scrolling', await measure('data:', true));
+console.log('before /panat/founder scrolling', await measure('http://localhost:3271/panat/founder', true));
+console.log('after /panat/founder scrolling', await measure('http://localhost:3270/panat/founder', true));
+await b.close();
