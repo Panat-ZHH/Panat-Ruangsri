@@ -19,6 +19,10 @@ import SoftwareCanvas from '@/components/story/software3d/software-canvas';
 import { useSmoothScroll } from '@/components/smooth-scroll';
 
 const COUNT = storyProjects.length;
+/** Fly-through window (in project segments) around each boundary where no project text is shown; matches the
+ *  engine rail, whose flight spans ±0.18 around the boundary (HOLD 0.64). */
+const FLIGHT_OUT = 0.1;
+const FLIGHT_IN = 0.08;
 const SHOT_SIZES = '(max-width: 760px) 92vw, 46vw';
 const BACK_SIZES = '(max-width: 760px) 70vw, 34vw';
 const PHONE_SIZES = '(max-width: 760px) 30vw, 12vw';
@@ -208,20 +212,30 @@ function useTrack() {
       });
     };
 
-    const setActive = (next: number) => {
-      if (next === active) return;
-      active = next;
-      track.dataset.active = String(next);
-      track.style.setProperty('--sw-active', String(next));
-      track.style.setProperty('--sw-accent', storyProjects[next].accent ?? '#0a0c0e');
+    // Text is hidden while the camera is mid fly-through (FLIGHT_OUT before → FLIGHT_IN after a project boundary), so
+    // the outgoing scene can sweep across the column without fighting the copy; the next reveal starts as the camera
+    // settles. Ticks, veil side and accent still follow the segment.
+    let shown = -2, entering = false;
+    const setActive = (next: number, flying: boolean, late: boolean) => {
+      const show = flying ? -1 : next;
+      if (next === active && show === shown && late === entering) return;
+      const segChanged = next !== active;
+      active = next; shown = show; entering = late;
+      if (segChanged) {
+        track.dataset.active = String(next);
+        track.style.setProperty('--sw-active', String(next));
+        track.style.setProperty('--sw-accent', storyProjects[next].accent ?? '#0a0c0e');
+        track.querySelectorAll<HTMLElement>('.sw3d__tick').forEach((tick, i) => {
+          if (i === next) tick.setAttribute('aria-current', 'step'); else tick.removeAttribute('aria-current');
+        });
+      }
       items.forEach((item, i) => {
-        item.dataset.state = i === next ? 'active' : i < next ? 'before' : 'after';
         // Inactive projects stay in the accessibility tree (real content); CSS only fades them and turns off pointer events.
+        const state = i === show ? 'active' : i < next ? 'before' : i > next ? 'after' : late ? 'after' : 'before';
+        if (item.dataset.state === state) return;
+        item.dataset.state = state;
+        if (state === 'active') countUp(item);
       });
-      track.querySelectorAll<HTMLElement>('.sw3d__tick').forEach((tick, i) => {
-        if (i === next) tick.setAttribute('aria-current', 'step'); else tick.removeAttribute('aria-current');
-      });
-      if (items[next]) countUp(items[next]);
     };
 
     const update = () => {
@@ -229,7 +243,11 @@ function useTrack() {
       const { pinned, top, travel } = geo.current;
       if (!pinned) return;
       const p = Math.min(1, Math.max(0, (window.scrollY - top) / travel));
-      setActive(Math.min(COUNT - 1, Math.floor(p * COUNT)));
+      const seg = p * COUNT;
+      const next = Math.min(COUNT - 1, Math.floor(seg));
+      const frac = seg - next;
+      const flying = (next > 0 && frac < FLIGHT_IN) || (next < COUNT - 1 && frac > 1 - FLIGHT_OUT);
+      setActive(next, flying, frac < 0.5);
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
 
@@ -255,7 +273,7 @@ function useTrack() {
         update();
       } else {
         if (wasPinned || active === -1) {
-          active = -1;
+          active = -1; shown = -2;
           // Reduced motion: everything final at once. Otherwise reveal + count up when a card enters.
           items.forEach((item) => {
             item.dataset.state = reduced.matches ? 'seen' : 'static';
