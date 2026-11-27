@@ -5,6 +5,7 @@
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import { storyProjects, type StoryProject } from '@/data/story-projects';
+import SoftwareCanvas from '@/components/story/software3d/software-canvas';
 
 const SHOT_SIZES = '(max-width: 760px) 100vw, 58vw';
 const PHONE_SIZES = '(max-width: 760px) 1px, 13vw';
@@ -188,6 +189,13 @@ export default function SoftwareSection() {
               <Image key={project.slug} data-slug={project.slug} src={project.shot.src} width={project.shot.width} height={project.shot.height} alt="" sizes="360px" loading="lazy" />
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* PHASE 3 SCAFFOLD: temporary 3D track so scene helpers can preview their scene. The section helper replaces this. */}
+      <div className="sw3d-track" data-sw3d-track data-scene style={{ position: 'relative', height: `${storyProjects.length * 180}lvh` }}>
+        <div className="sw3d-stage" style={{ position: 'sticky', top: 0, height: '100lvh' }}>
+          <SoftwareCanvas />
         </div>
       </div>
 

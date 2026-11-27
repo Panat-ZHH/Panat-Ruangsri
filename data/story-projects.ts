@@ -23,6 +23,8 @@ export type StoryProject = {
   alt?: StoryShot;
   /** Phone screenshot floating over the desktop shot (desktop only). */
   phone?: StoryShot;
+  /** Phase 3: per-project accent colour for the 3D scene and overlay (CSS colour). */
+  accent?: string;
 };
 
 export const storyProjects: StoryProject[] = [

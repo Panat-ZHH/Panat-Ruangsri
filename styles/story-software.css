@@ -190,3 +190,6 @@
     & :is(.sw-index__name, .sw-btn__fill, .sw-frame__img--alt, .sw-arrow) { transition: none; }
   }
 }
+
+/* PHASE 3 SCAFFOLD (section helper replaces) */
+.sw3d-canvas { display: block; width: 100%; height: 100%; }
