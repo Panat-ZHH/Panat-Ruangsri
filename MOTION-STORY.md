@@ -30,7 +30,7 @@ You MAY copy single assets or ideas from them (`git show redesign-alche:<path>` 
 | research (screens+facts) | `public/story/projects/*`, `public/story/founder/*`, `research/STORY-FACTS.md` |
 | software | `components/story/software-section.tsx`, `data/story-projects.ts`, `styles/story-software.css` |
 | founder | `components/story/founder-section.tsx`, `styles/story-founder.css` (may add images under `public/story/founder/` if research did not) |
-| restaurant+more | `components/story/restaurant-section.tsx`, `components/story/more-section.tsx`, `styles/story-restaurant-more.css`, `public/story/more/*` |
+| restaurant (+ former more) | `components/story/restaurant-section.tsx`, `styles/story-restaurant-more.css`, `public/story/restaurant/*` (more-section.tsx and `public/story/more/*` removed in phase 3) |
 | orchestrator only | `components/story/panat-story.tsx`, `app/panat/page.tsx`, this file |
 
 ## Motion contract (implemented by the motion helper in story-motion.tsx + story-motion.css)
@@ -78,5 +78,7 @@ huge tight sans headlines, black highlight blocks with white text, one iridescen
 - Founder & CEO – two visual company cards: Wendico and WendApply (logo/brand, screenshot, key facts from vault).
 - Restaurant – only: for almost 1.5 years, alongside his apprenticeship, his businesses and sport, Panat also
   helps at RebThai in Andelfingen, including catering and the RebThai food truck (Rebthai Wagen).
-- More – considerably more than the current hobbies page, only from existing material (site, vault `Ich/`,
-  `/Users/panat.ruangsri/JARVIS/workspace/MEMORY.md`); list placeholders.
+- ~~More~~ – **removed in phase 3.** The scroll story now ends after Restaurant (03) with a short closing
+  chapter index (01–03 links + back to top) inside the Restaurant section, then the site footer. The More card,
+  /panat/hobbys and the card overlay are unchanged. `usePinProgress` now lives in restaurant-section.tsx; the
+  RebThai illustration moved to `public/story/restaurant/`.

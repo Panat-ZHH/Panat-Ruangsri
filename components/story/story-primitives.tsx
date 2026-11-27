@@ -60,7 +60,7 @@ export function StoryLabel({ children, index, dash = true, className }: { childr
  * @example
  * <SectionHeading id="story-software-title" label="Software Projects" lines={['Five things', 'I built.']} />
  * @example
- * <SectionHeading id="story-more-title" label="More" title="More about me" size="m" as="h3" />
+ * <SectionHeading id="story-example-title" label="Example" title="A sub heading" size="m" as="h3" />
  */
 export function SectionHeading({ id, label, title, lines, index, size = 'l', as: Tag = 'h2', className }: {
   id: string;
