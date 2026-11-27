@@ -40,9 +40,17 @@ export default function StoryMotion() {
     const seen = new WeakSet<Element>();
 
     // ---- reveals ---------------------------------------------------------------------------------------
+    // Clip-hidden reveals (wipe, mask) have a zero-area clip-path, and IntersectionObserver applies the
+    // target's own clip-path, so they would never intersect. Their parent is observed as a proxy instead.
+    const proxies = new Map<Element, Set<HTMLElement>>();
+    const settle = (target: Element) => {
+      const own = target.matches(REVEAL) && !target.classList.contains('is-in');
+      const pending = proxies.get(target);
+      if (!own && !pending?.size) { proxies.delete(target); observer?.unobserve(target); }
+    };
     const reveal = (el: Element) => {
       el.classList.add('is-in');
-      if (el.matches(REVEAL)) observer?.unobserve(el);
+      if (el.matches(REVEAL)) settle(el);
     };
 
     const prepare = (el: HTMLElement) => {
@@ -66,7 +74,10 @@ export default function StoryMotion() {
         }
         // ≥15 % visible, or 15 % of the viewport covered for very tall elements, or already scrolled past.
         const visible = entry.isIntersecting && (entry.intersectionRatio >= 0.15 || entry.intersectionRect.height >= viewport * 0.15);
-        if (visible || entry.boundingClientRect.bottom < 0) reveal(el);
+        if (!visible && entry.boundingClientRect.bottom >= 0) continue;
+        const pending = proxies.get(el);
+        if (pending) { pending.forEach((child) => child.classList.add('is-in')); pending.clear(); }
+        if (el.matches(REVEAL)) reveal(el); else settle(el);
       }
     };
 
@@ -131,7 +142,15 @@ export default function StoryMotion() {
       root.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
         prepare(el);
         if (el.classList.contains('is-in')) return;
-        if (still) reveal(el); else observer?.observe(el);
+        if (still) { reveal(el); return; }
+        const clipped = el.dataset.reveal === 'wipe' || el.dataset.reveal === 'mask';
+        const target = clipped && el.parentElement ? el.parentElement : el;
+        if (target !== el) {
+          const set = proxies.get(target) ?? new Set<HTMLElement>();
+          set.add(el);
+          proxies.set(target, set);
+        }
+        observer?.observe(target);
       });
       root.querySelectorAll<HTMLElement>('.story-marquee').forEach((el) => observer?.observe(el));
       scheduleMeasure();

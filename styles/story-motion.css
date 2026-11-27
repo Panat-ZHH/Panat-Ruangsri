@@ -17,6 +17,9 @@
 }
 .story .story-section { position: relative; }
 
+/* The global reveal primitive (base.css + components/page-motion.tsx) must not double-hide story elements:
+   inside .story, <StoryMotion /> alone owns [data-reveal]. */
+.js-motion .story [data-reveal] { opacity: 1; transform: none; }
 /* ── Reveals ─────────────────────────────────────────────────────────────────────────────────────────── */
 .story[data-motion="on"] [data-reveal] {
   transition: opacity .9s var(--story-ease), translate 1.1s var(--story-ease), scale 1.3s var(--story-ease),
