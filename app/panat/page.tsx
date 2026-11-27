@@ -1,6 +1,7 @@
 import BrandScene from '@/components/brand-scene';
 import { HomeHud, ScrollRuler } from '@/components/home-hud';
 import QuoteSection from '@/components/quote-section';
+import PanatStory from '@/components/story/panat-story';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -48,6 +49,7 @@ export default function PanatHomePage() {
         </section>
       </div>
       <QuoteSection />
+      <PanatStory />
       <ScrollRuler />
     </main>
   );

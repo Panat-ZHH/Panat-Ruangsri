@@ -1,0 +1,82 @@
+# Phase 2b – the scroll story after the quote on /panat
+
+Branch `phase2b` was cut from `fa29bae` (redesign-alche BEFORE the first phase-2 merges).
+The first phase-2 attempt (branches p2-founder, p2-more, p2-motion, p2-software, merged into
+redesign-alche at a3a3300..7b3e6c4) misunderstood the wish. Do NOT merge those branches.
+You MAY copy single assets or ideas from them (`git show redesign-alche:<path>` or
+`git checkout redesign-alche -- public/founder/x.webp`), e.g. existing screenshots in
+`public/founder/`, `public/projects/`, `public/more/`, and motion ideas in `components/page-motion.tsx`,
+`styles/motion.css`, `MOTION.md` on redesign-alche.
+
+## Hard rules
+1. The cards and ALL detail pages (/panat/software-developer, /panat/founder, /panat/side-jobs,
+   /panat/hobbys, card overlay) must stay byte-identical to fa29bae. Never edit:
+   `components/portfolio-content.tsx`, `components/*-details.tsx`, `components/card-details.tsx`,
+   `components/site-header.tsx`, `components/smooth-scroll.tsx`, `components/quote-section.tsx`,
+   `components/brand-scene.tsx`, `components/home-hud.tsx`, `app/layout.tsx`, `app/panat/layout.tsx`,
+   `app/panat/[slug]/*`, `styles/base.css|shell.css|home.css|software-founder.css|jobs-hobbies.css`, `app/globals.css`.
+   Check with: `git diff fa29bae --stat -- components app styles` must list only story files.
+2. The quote section ("You miss 100% of the shots you don't take") stays as is. The story starts after it.
+3. All new CSS is scoped under `.story` / `.story-*` class names. Nothing global.
+4. Never push, deploy, create Netlify previews or touch DNS. Never print secrets.
+5. No invented facts. Unknown → leave it out and list it as a placeholder/open question in your report.
+6. Look & feel inspiration only (alche.studio, Awwwards). Never copy their text, images or code.
+7. Language of the site content: English.
+
+## File ownership (one helper per row; edit ONLY your files)
+| Part | Files |
+|---|---|
+| motion | `components/story/story-motion.tsx`, `components/story/story-transition.tsx`, `components/story/story-primitives.tsx` (new, optional), `styles/story-motion.css` |
+| research (screens+facts) | `public/story/projects/*`, `public/story/founder/*`, `research/STORY-FACTS.md` |
+| software | `components/story/software-section.tsx`, `data/story-projects.ts`, `styles/story-software.css` |
+| founder | `components/story/founder-section.tsx`, `styles/story-founder.css` (may add images under `public/story/founder/` if research did not) |
+| restaurant+more | `components/story/restaurant-section.tsx`, `components/story/more-section.tsx`, `styles/story-restaurant-more.css`, `public/story/more/*` |
+| orchestrator only | `components/story/panat-story.tsx`, `app/panat/page.tsx`, this file |
+
+## Motion contract (implemented by the motion helper in story-motion.tsx + story-motion.css)
+`<StoryMotion />` is mounted once at the top of `.story`. It is a client component that wires
+the attributes below with ONE IntersectionObserver + ONE rAF scroll loop (passive listeners, works
+with Lenis, which drives native window scroll). Section builders just use the attributes/classes:
+
+- `data-reveal="rise|wipe|mask|blur|lines|stagger"` – element starts hidden; gets class `is-in`
+  when ≥15% visible (once). `wipe` = clip-path inset wipe left→right, `mask` = circular/diagonal
+  clip-path reveal (good for images), `lines` = each child `.line` slides up from an overflow mask,
+  `stagger` = direct children reveal one after another (`--i` index set by JS).
+  Optional `data-delay="120"` (ms).
+- `data-scene` on a tall element (e.g. a section or a pinned wrapper) – JS writes `--progress`
+  (0→1 while the element scrolls through the viewport) and `--progress-in` (0→1 while it enters).
+  Use it for pinned/sticky scenes: `.story-pin` (height e.g. 300lvh) > `.story-pin__sticky`
+  (position: sticky; top: 0; height: 100lvh) and drive transforms in CSS with `calc(var(--progress) * …)`.
+- `data-parallax="0.15"` – translateY by speed × distance from viewport centre (CSS var `--py`).
+- `data-magnetic` – element follows the pointer slightly on hover (fine pointers only).
+- `data-tilt` – subtle 3D tilt on hover for cards (fine pointers only).
+- `<StoryMarquee items={['…']} speed={40} />` exported from `components/story/story-primitives.tsx`
+  (CSS-only infinite marquee, pauses on hover and off-screen).
+- `<StoryTransition index label variant />` – full-bleed band between sections
+  (variants: wipe, marquee, mask, split). Big index number + label in the alche look
+  (light grid/lab paper, crosses, mono labels, black highlight blocks, one iridescent accent like the P stem).
+
+Reduced motion: with `prefers-reduced-motion: reduce`, everything is visible immediately, no
+transforms, no pinning longer than 100lvh, marquee static. Mobile (<= 760px or coarse pointer):
+no magnetic/tilt, lighter parallax, pins max 200lvh, no heavy filters. Respect 60fps: only
+transform/opacity/clip-path, no layout reads in the scroll loop besides cached rects.
+
+## Section structure
+Each section root: `<section className="story-section story-section--<name>" id="story-<name>" data-scene aria-labelledby="story-<name>-title">`
+with a real `<h2 id="story-<name>-title">`. Images via `next/image` with width/height/alt, `sizes`, lazy.
+Design language must continue the quote section (see `components/quote-section.tsx`, `styles/home.css`
+`.quote__*`): lab-grid paper background, plus marks, thin rulers, mono micro labels (e.g. "— Projects"),
+huge tight sans headlines, black highlight blocks with white text, one iridescent gradient accent.
+
+## Content (from Panat, binding)
+- Software Projects – ONLY: 1 WendApply (job application tool / Bewerbungstool for pupils/students and
+  parents), 2 Panat's Website (this portfolio with 3D animations), 3 Grenadier Trainer (prep app for the
+  sports aptitude test of Grenadiers of the Swiss Special Forces), 4 Alfred AI Tool (village-map dashboard,
+  background agents, voice assistant), 5 Wendico Buchhaltung (screenshot with fake/blurred data).
+  Each: real screenshot, short description, stack, repo link only if public (private → label "private repo", no link).
+  NO Wendico customer websites, NO Gusti.
+- Founder & CEO – two visual company cards: Wendico and WendApply (logo/brand, screenshot, key facts from vault).
+- Restaurant – only: for almost 1.5 years, alongside his apprenticeship, his businesses and sport, Panat also
+  helps at RebThai in Andelfingen, including catering and the RebThai food truck (Rebthai Wagen).
+- More – considerably more than the current hobbies page, only from existing material (site, vault `Ich/`,
+  `/Users/panat.ruangsri/JARVIS/workspace/MEMORY.md`); list placeholders.
