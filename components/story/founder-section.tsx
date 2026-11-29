@@ -1,5 +1,6 @@
 // Founder & CEO chapter of the /panat scroll story: Wendico and WendApply as two company cards.
 // Facts: research/FACTS.md (B, C) and the vault (Bereiche/Wendico.md, Projekte/WendApply*.md). Nothing invented.
+// WendApply was co-built with Tim Biedermann (Panat, 2026-11-29): always credit him, never imply sole ownership.
 // Motion: data-scene drives --progress on the pinned stage (see MOTION-STORY.md); without JS the stage shows its end state.
 import Image from 'next/image';
 
@@ -41,10 +42,10 @@ const COMPANIES: Company[] = [
   {
     key: 'wendapply',
     index: '02',
-    kind: 'Product startup · since 2026',
+    kind: 'Product startup · co-founded 2026',
     name: 'WendApply',
     tagline: 'An application cockpit for the apprenticeship search that makes the process visible, plannable and motivating.',
-    role: 'Founder, product owner & lead developer',
+    role: 'Co-Founder, product owner & lead developer, together with Tim Biedermann',
     facts: [
       { label: 'For', value: 'Pupils, teachers, schools & parents' },
       { label: 'Live', value: 'wendapply.ch since November 2026, also as an app (PWA)' },
@@ -142,8 +143,8 @@ export default function FounderSection() {
           <span className="line"><span className="story-founder__bar">Both start with a W.</span></span>
         </h2>
         <p className="story-founder__lead" data-reveal="rise" data-delay="120">
-          Panat co-founded the digital studio Wendico and founded WendApply, a product for the apprenticeship search.
-          One builds for clients, the other is his own product.
+          Together with Tim Biedermann, Panat co-founded the digital studio Wendico and built WendApply, a product for the apprenticeship search.
+          One builds for clients, the other is their own product.
         </p>
       </header>
 

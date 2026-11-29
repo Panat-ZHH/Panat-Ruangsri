@@ -69,7 +69,7 @@ Design language must continue the quote section (see `components/quote-section.t
 huge tight sans headlines, black highlight blocks with white text, one iridescent gradient accent.
 
 ## Content (from Panat, binding)
-- Software Projects – ONLY: 1 WendApply (job application tool / Bewerbungstool for pupils/students and
+- Software Projects – ONLY: 1 WendApply (co-built with Tim Biedermann; job application tool / Bewerbungstool for pupils/students and
   parents), 2 Panat's Website (this portfolio with 3D animations), 3 Grenadier Trainer (prep app for the
   sports aptitude test of Grenadiers of the Swiss Special Forces), 4 Alfred AI Tool (village-map dashboard,
   background agents, voice assistant), 5 Wendico Buchhaltung (screenshot with fake/blurred data).

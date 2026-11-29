@@ -45,10 +45,10 @@ export const storyProjects: StoryProject[] = [
     kind: 'Product · SaaS',
     oneLiner: 'An application cockpit for the apprenticeship search, for pupils, teachers and parents.',
     description:
-      'Pupils search for apprenticeships and taster days and track every application in one place, with status, deadlines, notes and CVs. Teachers see where their class stands, parents can follow along with a family account, and schools get licences with their own admin area.',
+      'Co-built with Tim Biedermann. Pupils search for apprenticeships and taster days and track every application in one place, with status, deadlines, notes and CVs. Teachers see where their class stands, parents can follow along with a family account, and schools get licences with their own admin area.',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS 4', 'Supabase', 'three.js', 'PWA', 'Netlify'],
     year: '2026',
-    role: 'Founder & developer',
+    role: 'Co-founder & developer, with Tim Biedermann',
     repo: { href: 'https://github.com/Panat-ZHH/bewerbungen-tracker', label: 'GitHub repo' },
     live: { href: 'https://wendapply.ch', label: 'wendapply.ch' },
     shot: { src: '/story/projects/wendapply.webp', width: 1600, height: 1000, alt: "WendApply landing page: 'Von der ersten Bewerbung bis zur Zusage' with a preview of the student dashboard" },

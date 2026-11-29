@@ -19,7 +19,7 @@ Builds on `~/Projects/Panat-Ruangsri-wt/research/FACTS.md` (earlier read-only re
 - **Description:** Swiss secondary-school pupils search for apprenticeships and taster days and track every application in one place, with status, deadlines, notes and CVs. Teachers see where their class stands and who needs support, and pupils decide what they share. Parents can follow along with a family account, and schools get licences with their own admin area.
 - **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS 4, Supabase (Postgres, Auth, Row Level Security, Storage), three.js, Recharts, PWA, Netlify.
 - **Year:** 2026 (first commit 2026-09-15; wendapply.ch live since 2026-11-06; schools, families and PWA live mid-November 2026).
-- **Role:** Founder and developer. About 700 commits by Panat in the repo.
+- **Role:** Co-founder and developer; WendApply was built together with Tim Biedermann (Panat, 2026-11-29). About 700 commits by Panat in the repo.
 - **Repo:** https://github.com/Panat-ZHH/bewerbungen-tracker · **public** · owned by Panat (Panat-ZHH) → link OK.
 - **Live:** https://wendapply.ch
 - **Images:**
@@ -106,8 +106,8 @@ Builds on `~/Projects/Panat-Ruangsri-wt/research/FACTS.md` (earlier read-only re
 
 ### WendApply
 - **What it does:** The application cockpit for the apprenticeship search (see project 1). It's a B2C and B2B product for pupils, teachers, schools (licences) and families.
-- **Founder:** Panat Ruangsri. The vault says to always state that Panat is the founder (`Projekte/WendApply.md`). It is "developed by Wendico".
-- **Panat's role:** Founder, product owner and lead developer.
+- **Founders:** Panat Ruangsri, together with Tim Biedermann (Panat, 2026-11-29: WendApply was made together with Tim Biedermann). Always state that Panat is a founder (`Projekte/WendApply.md`) and always credit Tim; never imply sole ownership. It is "developed by Wendico".
+- **Panat's role:** Co-founder, product owner and lead developer, together with Tim Biedermann. No other facts about Tim's role or shares are documented; don't invent any.
 - **Launch:** first commit 2026-09-15, wendapply.ch with Google login live on 2026-11-06, schools, families and PWA live in mid-November 2026.
 - **Location:** developed by Wendico, "Kleinandelfingen, Switzerland" (`WendApply-Infotext.md`). Start focus: canton of Zurich.
 - **Key numbers from the vault:** target age 13–16; pilot plan of 3–5 pilot classes in the canton of Zurich, Dec 2026 – Jun 2027 (`WendApply.md`, research/FACTS.md §C). 540+ automated tests (from the repo/vault). Leave out prices and the business plan (confidential).
