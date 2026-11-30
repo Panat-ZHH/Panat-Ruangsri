@@ -13,6 +13,10 @@ const WA_PIN_QUERY = '(min-width: 1000px) and (min-height: 680px) and (pointer: 
 
 const BEATS = 5;
 const SEG = 1 / BEATS;
+// hand-over in pin progress (one beat = 0.2): out 12.5% of a beat before the boundary, gap 2.5%, in over 15%
+const OUT = 0.025;
+const GAP = 0.005;
+const IN = 0.03;
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const smooth = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
 const easeOut = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
@@ -84,8 +88,10 @@ export default function WendApplyDirector() {
 
       beats.forEach((el, i) => {
         const t = clamp((p - i * SEG) / SEG);
-        const a = i === 0 ? 1 : smooth((p - (i * SEG - 0.022)) / 0.06);
-        const x = i === BEATS - 1 ? 0 : smooth((p - ((i + 1) * SEG - 0.038)) / 0.05);
+        // strictly sequential hand-over at each boundary b: the old beat is fully gone at b (out over b-OUT..b),
+        // the new one only starts at b+GAP and is in by b+GAP+IN -> never two beats readable at the same time.
+        const a = i === 0 ? 1 : smooth((p - (i * SEG + GAP)) / IN);
+        const x = i === BEATS - 1 ? 0 : smooth((p - ((i + 1) * SEG - OUT)) / OUT);
         const k = `b${i}`;
         set(el, k, '--a', a.toFixed(3));
         set(el, k, '--x', x.toFixed(3));
@@ -105,10 +111,11 @@ export default function WendApplyDirector() {
 
       // 4: counters
       const tNum = clamp((p - 3 * SEG) / SEG);
-      const c = easeOut((tNum - 0.04) / 0.56);
+      // counts up only while the beat fades in and is on the final value once the beat is fully in (and stays there)
+      const c = easeOut((tNum - GAP / SEG) / (IN / SEG * 0.85));
       for (const el of counters) {
         const to = Number(el.dataset.to) || 0;
-        const v = String(Math.round(to * c));
+        const v = String(c >= 0.999 ? to : Math.round(to * c));
         if (el.textContent !== v) el.textContent = v;
       }
 

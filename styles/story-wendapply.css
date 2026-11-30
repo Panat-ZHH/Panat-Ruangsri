@@ -224,7 +224,7 @@
   .story-case--wendapply .wa-beat { --a: 0; --x: 0; --t: 0; }
   .story-case--wendapply .wa-beat--intro { --a: 1; }
   .story-case--wendapply .wa-k {
-    opacity: calc(clamp(0, var(--a) * 1.9 - var(--k) * .16, 1) * (1 - var(--x)));
+    opacity: calc(clamp(0, var(--a) * 1.8 - var(--k) * .12, 1) * (1 - var(--x)));
     transform: translate3d(0, calc((1 - var(--a)) * (26px + var(--k) * 16px) - var(--x) * (14px + var(--k) * 10px)), 0);
   }
 
