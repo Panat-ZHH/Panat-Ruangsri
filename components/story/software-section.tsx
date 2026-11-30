@@ -22,6 +22,10 @@ const COUNT = storyProjects.length;
  *  engine rail, whose flight spans ±0.21 around the boundary (HOLD 0.58). */
 const FLIGHT_OUT = 0.1;
 const FLIGHT_IN = 0.08;
+/** Soft-snap rests on the pinned track (components/soft-snap.tsx): the centre of each project's camera HOLD
+ *  (engine rail: hold spans segment i + .22 … i + .78), where name, line and facts are fully revealed. Only set while
+ *  the track is pinned – the stacked spreads are taller than the viewport too, so fractions there would be arbitrary. */
+const SNAP_RESTS = storyProjects.map((_, i) => ((i + 0.5) / COUNT).toFixed(2)).join(',');
 const SHOT_SIZES = '(max-width: 760px) 92vw, 46vw';
 const BACK_SIZES = '(max-width: 760px) 70vw, 34vw';
 const PHONE_SIZES = '(max-width: 760px) 30vw, 12vw';
@@ -238,6 +242,7 @@ function useTrack() {
       const wasPinned = geo.current.pinned;
       geo.current = { pinned, top: rect.top + window.scrollY, travel: Math.max(1, rect.height - window.innerHeight) };
       track.dataset.mode = pinned ? 'pinned' : 'cards';
+      if (pinned) track.dataset.snapPin = SNAP_RESTS; else delete track.dataset.snapPin;
       if (pinned) {
         io.disconnect();
         update();
@@ -340,7 +345,7 @@ export default function SoftwareSection() {
 
   return (
     <section className="story-section story-section--software" id="story-software" data-chapter="software" data-scene aria-labelledby="story-software-title">
-      <div className="sw-intro" data-scene>
+      <div className="sw-intro" data-scene data-snap>
         <div className="sw-void" aria-hidden="true" />
         <span className="sw-intro__ghost" aria-hidden="true" data-clip-ok="">{pad(COUNT)}</span>
 

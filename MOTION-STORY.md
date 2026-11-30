@@ -116,3 +116,28 @@ sections: `research/pacing/clip.mjs`. Rule of thumb: ≤ ~70lvh per beat, someth
   (+10 % spill, never past the safe margins), shrinks until the pinned column fits vertically. Line masks have
   .16em/.24em padding (compensated by negative margins) so i-dots, apostrophes and descenders are never cut.
 - RebThai cover pin 150lvh (was 190lvh), pop steps at .02/.34/.62.
+
+## Phase 6 – soft snap (scroll points, subtle)
+One shared module: `components/soft-snap.tsx` (`<SoftSnap />`, mounted in `app/panat/layout.tsx` inside `SmoothScroll`
+and in `app/page.tsx`). It never fights the user:
+- Only wheel / touch scrolls arm a snap. Keyboard (space, arrows, PageUp/Down, Home/End), anchor links (`a[href*="#"]`),
+  mouse/scrollbar drags and programmatic scrolls disarm it, so they land exactly where they aim.
+- Desktop (Lenis): when wheel input has been quiet for `IDLE_MS` (150 ms) it looks at `lenis.targetScroll` and, if an
+  anchor is close, bends the glide into it with `lenis.scrollTo(…, { duration: .75, easeOutCubic })`. Any new wheel takes over.
+- Touch (native scroll, no Lenis): waits until the finger is up and momentum has stopped (no scroll event for
+  `TOUCH_IDLE_MS`, velocity < `MAX_VELOCITY`), then eases with its own rAF tween (.6 s), cancelled by any new touch/wheel.
+  Never at the very top/bottom (iOS rubber band).
+- Distance: anchors ahead (in scroll direction) within `FORWARD_RADIUS` (.28 × viewport), behind within `BACK_RADIUS`
+  (.12 × viewport, i.e. slight overshoot only); beat rest points inside pins pull at most `PIN_RADIUS` (.16 × viewport).
+- No snapping inside `[data-snap-free]` reading zones, while Lenis is stopped (menu / card overlay) or the page is
+  scroll-locked, nor under `prefers-reduced-motion: reduce`.
+Markup: `data-snap` (element top, optional px offset), `data-snap-pin="0,.3,…"` (rest fractions of a pinned element's
+sticky travel; ignored automatically when the element is not taller than the viewport, i.e. mobile/reduced stacked
+layouts), `data-snap-free`. Anchors are read lazily at idle time (no caches, no layout reads in the scroll loop).
+Tune everything in the `SOFT_SNAP` constants at the top of the file.
+Anchor placement (phase 6): story – quote end (`data-snap-pin=".9"`), each transition's hold (blinds .52 / collide .5 /
+stamp .57), chapter openers `.sw-intro` / `.sf-intro`, the 5 software project holds, Wendico + WendApply beat rest points
+(set from their directors only while pinned), RebThai cover `.75`, closing index. The hero (`.home`) is
+`data-snap-free` because brand-scene has its own card snapping there. Detail pages: section tops at `data-snap="-112"`
+(fixed header + fade), hobby rows `-88`; legal bodies are `data-snap-free`; family home: directory + globe.
+Screens of every anchor: `research/snap/story|pages/`.

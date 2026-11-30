@@ -53,6 +53,8 @@ function useScrollProgress(ref: RefObject<HTMLElement | null>, name: string, mod
       const vh = window.innerHeight;
       const sticky = element.firstElementChild;
       const pinned = mode === 'pin' && sticky && getComputedStyle(sticky).position === 'sticky';
+      // Soft snap: the cover rests once all pops are in (steps latch at .02/.34/.62); only while actually pinned.
+      if (pinned) element.dataset.snapPin = '.75'; else delete element.dataset.snapPin;
       if (pinned) {
         top = docTop;
         range = Math.max(1, element.offsetHeight - vh);
@@ -254,7 +256,8 @@ export default function RestaurantSection() {
         <div className="story-rm-road__lane"><FoodTruck /></div>
       </div>
 
-      <nav className="story-rm-outro" aria-label="Story chapters">
+      {/* Soft snap: the closing chapter index (with the footer below) is the last resting frame. */}
+      <nav className="story-rm-outro" aria-label="Story chapters" data-snap>
         <div className="story-rm-outro__inner">
           <p className="story-rm-outro__meta mono">End of the story</p>
           <ol className="story-rm-outro__chapters">

@@ -218,7 +218,7 @@ export function FamilyGlobe() {
   }, []);
 
   return (
-    <section className="family-world" aria-labelledby="family-world-title">
+    <section className="family-world" data-snap aria-labelledby="family-world-title">
       <div className="family-world__heading">
         <h2 id="family-world-title">Zwei Länder.<br /><span>Eine Verbindung.</span></h2>
         <p>Unsere Wurzeln in Thailand. Unser Zuhause in der Schweiz.</p>

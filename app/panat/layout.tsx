@@ -3,6 +3,7 @@ import 'lenis/dist/lenis.css';
 import type { Metadata } from 'next';
 import SiteHeader from '@/components/site-header';
 import SmoothScroll from '@/components/smooth-scroll';
+import SoftSnap from '@/components/soft-snap';
 import PrivacyPreferences from '@/components/privacy-preferences';
 import SiteFooter from '@/components/site-footer';
 import CardDetails from '@/components/card-details';
@@ -29,6 +30,7 @@ export default function PanatLayout({ children }: { children: ReactNode }) {
   return (
     <PrivacyPreferences>
       <SmoothScroll>
+        <SoftSnap />
         <SiteHeader />
         <CardDetails />
         {children}

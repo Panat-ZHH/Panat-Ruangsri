@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { FamilyGlobe } from '@/components/family-globe';
+import SoftSnap from '@/components/soft-snap';
 
 export const metadata: Metadata = {
   title: 'Familie Ruangsri | Pawat, Panat & Phanuphon Ruangsri',
@@ -45,8 +46,9 @@ const profileList = {
 export default function RuangsriHomePage() {
   return (
     <main id="main-content" className="ruangsri-home">
+      <SoftSnap />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profileList).replace(/</g, '\\u003c') }} />
-      <section className="ruangsri-directory" aria-labelledby="directory-title">
+      <section className="ruangsri-directory" data-snap aria-labelledby="directory-title">
         <header className="ruangsri-intro">
           <p className="ruangsri-intro__eyebrow">Eine Familie. Drei Persönlichkeiten.</p>
           <h1 id="directory-title">RUANGSRI</h1>

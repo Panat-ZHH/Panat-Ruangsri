@@ -70,7 +70,9 @@ export default function QuoteSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="next" className="quote" aria-label="Quote">
+    // Soft snap: one rest in the 250lvh sticky travel, once the quote is fully written (scrolled ≥ 2.05 of 2.5 viewports).
+    // The quote's start (scrolled 1.0) is the brand scene's own outro card stop, so it gets no second anchor here.
+    <section ref={sectionRef} id="next" className="quote" aria-label="Quote" data-snap-pin=".9">
       <div className="quote__stage">
         <div className="quote__backdrop" aria-hidden="true">
           <div className="lab-grid lab-grid--light" />

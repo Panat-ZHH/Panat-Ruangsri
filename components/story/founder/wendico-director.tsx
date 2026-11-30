@@ -24,6 +24,10 @@ const BEATS = 5;
 const CONTENT = 0.9; // beats share 0..0.9, the hand-over owns 0.9..1
 const SPAN = CONTENT / BEATS;
 const FADE = 0.04; // out over [end - FADE, end], in over [start, start + FADE]: no ghosting
+// Soft-snap rests (components/soft-snap.tsx), one per beat as local progress --t: the intro at its centre, the others
+// a bit later (services list and fact rows reveal by t ≈ .53, counters finish at t = .55). Far from every hand-over.
+// Written on .wc-pin in pin mode only: the stacked layout is taller than the viewport too.
+const SNAP_RESTS = [0.5, 0.6, 0.6, 0.6, 0.6].map((t, i) => ((i + t) * SPAN).toFixed(3)).join(',');
 
 // W pose per beat centre (+ exit): x/y = centre as fraction of the stage, s = height as fraction of stage
 // height, m = max width as fraction of stage width.
@@ -73,6 +77,7 @@ export default function WendicoDirector() {
       segs.forEach((s) => s.style.removeProperty('--f'));
       counters.forEach((c) => { c.textContent = c.dataset.count ?? ''; });
       ['--wp', '--enter', '--exit', '--wx', '--wy', '--wh', '--wr'].forEach((v) => stage.style.removeProperty(v));
+      delete pin.dataset.snapPin;
     };
 
     const setup = () => {
@@ -80,6 +85,7 @@ export default function WendicoDirector() {
       teardown = null;
       if (reduced.matches || !wide.matches) { root.dataset.wmode = 'stack'; resetStatic(); return; }
       root.dataset.wmode = 'pin';
+      pin.dataset.snapPin = SNAP_RESTS;
 
       let top = 0, height = 1, vh = window.innerHeight, sw = 1, sh = 1;
       let raf = 0, last = '';

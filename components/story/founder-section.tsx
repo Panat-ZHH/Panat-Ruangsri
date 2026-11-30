@@ -14,7 +14,7 @@ import WendApplyCase from '@/components/story/founder/wendapply-case';
 export default function FounderSection() {
   return (
     <section className="story-section story-section--founder story-founder" id="story-founder" data-chapter="founder" aria-labelledby="story-founder-title">
-      <header className="sf-intro">
+      <header className="sf-intro" data-snap>
         <p className="sf-intro__kicker mono" data-reveal="rise">02 — Founder &amp; CEO</p>
         <h2 id="story-founder-title" className="sf-intro__title" data-reveal="rise" data-delay="80">
           Two companies, co-founded with Tim&nbsp;Biedermann.

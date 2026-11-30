@@ -53,7 +53,7 @@ const resetPointer = (event: MouseEvent<HTMLDivElement>) => {
 export default function SideJobDetails() {
   return (
     <>
-      <section className="sj-hero" onMouseMove={followPointer} onMouseLeave={resetPointer}>
+      <section className="sj-hero" data-snap="-112" onMouseMove={followPointer} onMouseLeave={resetPointer}>
         <div className="sj-hero__text">
           <p className="fd-tagline" data-reveal>Work · Experience · Income</p>
           <h3 className="sj-hero__role">Working at the family restaurant</h3>
@@ -74,7 +74,7 @@ export default function SideJobDetails() {
         </div>
       </section>
 
-      <section className="details-section sj-section">
+      <section className="details-section sj-section" data-snap="-112">
         <header className="details-section__header">
           <p className="details-label">Responsibilities</p>
         </header>
@@ -91,7 +91,7 @@ export default function SideJobDetails() {
         </ul>
       </section>
 
-      <section className="details-section sj-section">
+      <section className="details-section sj-section" data-snap="-112">
         <header className="details-section__header">
           <p className="details-label">Skills I build</p>
         </header>
@@ -107,7 +107,7 @@ export default function SideJobDetails() {
         </ol>
       </section>
 
-      <section className="fd-approach sj-approach">
+      <section className="fd-approach sj-approach" data-snap="-112">
         <span className="lab-grid lab-grid--light" aria-hidden="true" />
         <p className="details-label">Why it matters</p>
         <blockquote data-reveal>

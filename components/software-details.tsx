@@ -194,7 +194,7 @@ export default function SoftwareDetails() {
 
   return (
     <>
-      <section className="sf sd-overview" data-reveal aria-label="Overview">
+      <section className="sf sd-overview" data-snap="-112" data-reveal aria-label="Overview">
         <div className="sd-tile">
           <span className="details-label">Role</span>
           <strong>Software Developer Apprentice</strong>
@@ -217,7 +217,7 @@ export default function SoftwareDetails() {
         </div>
       </section>
 
-      <section className="sf details-section">
+      <section className="sf details-section" data-snap="-112">
         <header className="details-section__header">
           <p className="details-label">Swisscom experience</p>
           <p className="sd-hint">2023 → present</p>
@@ -251,7 +251,7 @@ export default function SoftwareDetails() {
         </div>
       </section>
 
-      <section className="sf details-section">
+      <section className="sf details-section" data-snap="-112">
         <header className="details-section__header">
           <p className="details-label">Technical profile</p>
           <p className="sd-hint">Hover over a skill for details</p>

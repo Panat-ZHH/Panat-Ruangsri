@@ -35,7 +35,7 @@ export default async function LegalPage({ params }: { params: Promise<{ document
         <h1>{entry.title}</h1>
         <p className="legal-date">Last updated: 16 October 2026</p>
         </header>
-        <div className="legal-body">
+        <div className="legal-body" data-snap-free>
         {document === 'impressum' ? <>
           <h2>Operator and contact</h2>
           <p>Panat Ruangsri<br />Switzerland<br /><a href="mailto:panat@ruangsri.ch">panat@ruangsri.ch</a></p>

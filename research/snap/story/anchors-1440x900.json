@@ -1,0 +1,124 @@
+{
+  "1440x900": {
+    "vh": 900,
+    "max": 29261,
+    "freeZones": [],
+    "anchors": [
+      {
+        "el": ".home",
+        "kind": "snap",
+        "y": 0
+      },
+      {
+        "el": "#next.quote",
+        "kind": "pin 0.9",
+        "y": 8145
+      },
+      {
+        "el": ".story-transition.story-transition--blinds",
+        "kind": "pin 0.52",
+        "y": 9644
+      },
+      {
+        "el": ".sw-intro",
+        "kind": "snap",
+        "y": 10890
+      },
+      {
+        "el": ".sw3d",
+        "kind": "pin 0.1",
+        "y": 12390
+      },
+      {
+        "el": ".sw3d",
+        "kind": "pin 0.3",
+        "y": 13335
+      },
+      {
+        "el": ".sw3d",
+        "kind": "pin 0.5",
+        "y": 14280
+      },
+      {
+        "el": ".sw3d",
+        "kind": "pin 0.7",
+        "y": 15225
+      },
+      {
+        "el": ".sw3d",
+        "kind": "pin 0.9",
+        "y": 16170
+      },
+      {
+        "el": ".story-transition.story-transition--collide",
+        "kind": "pin 0.5",
+        "y": 17902
+      },
+      {
+        "el": ".sf-intro",
+        "kind": "snap",
+        "y": 19162
+      },
+      {
+        "el": ".wc-pin",
+        "kind": "pin 0.09",
+        "y": 19881
+      },
+      {
+        "el": ".wc-pin",
+        "kind": "pin 0.288",
+        "y": 20308
+      },
+      {
+        "el": ".wc-pin",
+        "kind": "pin 0.468",
+        "y": 20697
+      },
+      {
+        "el": ".wc-pin",
+        "kind": "pin 0.648",
+        "y": 21086
+      },
+      {
+        "el": ".wc-pin",
+        "kind": "pin 0.828",
+        "y": 21475
+      },
+      {
+        "el": ".wa-pin",
+        "kind": "pin 0.1",
+        "y": 22962
+      },
+      {
+        "el": ".wa-pin",
+        "kind": "pin 0.35",
+        "y": 23502
+      },
+      {
+        "el": ".wa-pin",
+        "kind": "pin 0.5",
+        "y": 23826
+      },
+      {
+        "el": ".wa-pin",
+        "kind": "pin 0.76",
+        "y": 24388
+      },
+      {
+        "el": ".wa-pin",
+        "kind": "pin 0.9",
+        "y": 24690
+      },
+      {
+        "el": ".story-transition.story-transition--stamp",
+        "kind": "pin 0.57",
+        "y": 26217
+      },
+      {
+        "el": ".story-rm-pin",
+        "kind": "pin 0.75",
+        "y": 27764
+      }
+    ]
+  }
+}

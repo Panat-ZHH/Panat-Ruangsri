@@ -17,6 +17,10 @@ const SEG = 1 / BEATS;
 const OUT = 0.025;
 const GAP = 0.005;
 const IN = 0.03;
+// Soft-snap rests (components/soft-snap.tsx) per beat, all inside [i·SEG + GAP + IN, (i+1)·SEG − OUT]: intro and
+// product at the centre (product shows the search screen), "who" once all four audiences are lit (t ≥ .71), numbers
+// once the timeline has (nearly) filled (t ≈ .8), team on the full flood. Written on .wa-pin in pin mode only.
+const SNAP_RESTS = '.1,.35,.5,.76,.9';
 const clamp = (v: number, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
 const smooth = (v: number) => { const t = clamp(v); return t * t * (3 - 2 * t); };
 const easeOut = (v: number) => 1 - Math.pow(1 - clamp(v), 3);
@@ -134,7 +138,7 @@ export default function WendApplyDirector() {
 
     const applyMode = () => {
       pinned = mq.matches;
-      if (pinned) { root.dataset.wamode = 'pin'; last.clear(); update(); } else reset();
+      if (pinned) { root.dataset.wamode = 'pin'; pin.dataset.snapPin = SNAP_RESTS; last.clear(); update(); } else { delete pin.dataset.snapPin; reset(); }
     };
 
     const io = new IntersectionObserver((entries) => {

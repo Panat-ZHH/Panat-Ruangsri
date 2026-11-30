@@ -1,0 +1,49 @@
+{
+  "390x844": {
+    "vh": 844,
+    "max": 27477,
+    "freeZones": [],
+    "anchors": [
+      {
+        "el": ".home",
+        "kind": "snap",
+        "y": 0
+      },
+      {
+        "el": "#next.quote",
+        "kind": "pin 0.9",
+        "y": 7638
+      },
+      {
+        "el": ".story-transition.story-transition--blinds",
+        "kind": "pin 0.52",
+        "y": 8913
+      },
+      {
+        "el": ".sw-intro",
+        "kind": "snap",
+        "y": 9959
+      },
+      {
+        "el": ".story-transition.story-transition--collide",
+        "kind": "pin 0.5",
+        "y": 15908
+      },
+      {
+        "el": ".sf-intro",
+        "kind": "snap",
+        "y": 16963
+      },
+      {
+        "el": ".story-transition.story-transition--stamp",
+        "kind": "pin 0.57",
+        "y": 25063
+      },
+      {
+        "el": ".story-rm-outro",
+        "kind": "snap",
+        "y": 27365
+      }
+    ]
+  }
+}

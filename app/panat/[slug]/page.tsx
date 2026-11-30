@@ -32,7 +32,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ slug
     mainEntity: { '@id': 'https://ruangsri.ch/panat#person' },
   };
   return (
-    <main id="main-content" className="details-sheet portfolio-page" style={entry.theme} lang="en">
+    <main id="main-content" className="details-sheet portfolio-page" data-snap style={entry.theme} lang="en">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       <div className="lab-aura" aria-hidden="true"><div className="lab-grid" /></div>
       <div className="portfolio-page__inner">

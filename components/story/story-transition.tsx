@@ -15,6 +15,11 @@ export type StoryTransitionProps = { index: string; label: string; variant: 'bli
 
 const SLATS = 10;
 
+/** Soft-snap rest per variant (fraction of the sticky travel, see components/soft-snap.tsx): the hold where index and
+ *  label are fully in (--h is 1 over .42–.62). blinds: void copy fully open at .52, drift starts right after;
+ *  collide: type slammed in at .4, WendApply field clears from .58; stamp: stickers settled at .54, pop away from .6. */
+const SNAP_REST: Record<StoryTransitionProps['variant'], string> = { blinds: '.52', collide: '.5', stamp: '.57' };
+
 function Hud({ index, label }: { index: string; label: string }) {
   return (
     <div className="story-transition__hud">
@@ -89,7 +94,7 @@ function Stamp({ index, label }: { index: string; label: string }) {
 
 export default function StoryTransition({ index, label, variant }: StoryTransitionProps) {
   return (
-    <div className={`story-transition story-transition--${variant} story-pin`} data-scene data-variant={variant} aria-hidden="true">
+    <div className={`story-transition story-transition--${variant} story-pin`} data-scene data-variant={variant} data-snap-pin={SNAP_REST[variant]} aria-hidden="true">
       <div className="story-pin__sticky story-transition__stage">
         <Hud index={index} label={label} />
         {variant === 'blinds' && <Blinds index={index} label={label} />}

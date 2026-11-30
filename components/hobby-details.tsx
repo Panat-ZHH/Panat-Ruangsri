@@ -142,7 +142,7 @@ export default function HobbyDetails() {
 
   return (
     <>
-      <section className="hb-intro">
+      <section className="hb-intro" data-snap="-112">
         <div className="fd-intro__meta">
           <p>More than one thing</p>
           <p className="fd-tagline">Discipline · Growth · Creativity · Freedom</p>
@@ -162,7 +162,7 @@ export default function HobbyDetails() {
         </nav>
         <div className="hb-list" ref={listRef}>
           {hobbies.map((hobby, index) => (
-            <section key={hobby.id} id={`hobby-${hobby.id}`} className="hb-row" data-flip={index % 2 === 1}>
+            <section key={hobby.id} id={`hobby-${hobby.id}`} className="hb-row" data-snap="-88" data-flip={index % 2 === 1}>
               <div className="hb-row__visual" data-word={hobby.name} data-caption={hobby.period} onMouseMove={followPointer} onMouseLeave={resetPointer} aria-hidden="true">
                 <span className={`lab-grid${index % 2 === 0 ? ' lab-grid--light' : ''}`} />
                 <span className="sj-hero__glow" />

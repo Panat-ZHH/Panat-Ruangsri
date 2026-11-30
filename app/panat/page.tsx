@@ -35,7 +35,9 @@ export default function PanatHomePage() {
     <main id="main-content" lang="en">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, '\\u003c') }} />
       <h1 className="visually-hidden">Panat Ruangsri - Software Developer and Co-Founder of Wendico</h1>
-      <div className="home">
+      {/* Soft snap: the hero is sticky (its rect top always reads 0 while stuck, which would make every scroll position an
+          anchor), so the page-top anchor sits on the non-sticky .home wrapper. Inside the hero the brand scene snaps its own cards. */}
+      <div className="home" data-snap-free>
         <section className="hero" id="top" aria-label="Panat Ruangsri homepage" lang="en">
           <div className="hero__grid" aria-hidden="true" />
           <BrandScene />

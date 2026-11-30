@@ -65,7 +65,7 @@ export default function FounderDetails() {
 
   return (
     <>
-      <section className="sf fd-intro">
+      <section className="sf fd-intro" data-snap="-112">
         <div className="fd-intro__meta">
           <p>Co-Founder · Entrepreneur · Business Development</p>
           <p className="fd-tagline">Ideas into Impact</p>
@@ -89,7 +89,7 @@ export default function FounderDetails() {
         </div>
       </section>
 
-      <section className="sf details-section">
+      <section className="sf details-section" data-snap="-112">
         <header className="details-section__header">
           <p className="details-label">Leadership &amp; Responsibilities</p>
           <p className="sd-hint">Hover a responsibility for details</p>
@@ -143,7 +143,7 @@ export default function FounderDetails() {
         </div>
       </section>
 
-      <section className="sf details-section">
+      <section className="sf details-section" data-snap="-112">
         <header className="details-section__header">
           <p className="details-label">Wendico — Live</p>
           <p className="sd-hint">Scroll inside the screen to explore</p>
@@ -151,7 +151,7 @@ export default function FounderDetails() {
         <LaptopPreview />
       </section>
 
-      <section className="sf details-section">
+      <section className="sf details-section" data-snap="-112">
         <header className="details-section__header">
           <p className="details-label">Business &amp; Entrepreneurial Experience</p>
         </header>
@@ -176,7 +176,7 @@ export default function FounderDetails() {
         </div>
       </section>
 
-      <section className="sf details-section">
+      <section className="sf details-section" data-snap="-112">
         <header className="details-section__header">
           <p className="details-label">Core Focus</p>
         </header>
@@ -185,7 +185,7 @@ export default function FounderDetails() {
         </ul>
       </section>
 
-      <section className="sf fd-approach" data-reveal>
+      <section className="sf fd-approach" data-snap="-112" data-reveal>
         <p className="details-label">My approach</p>
         <blockquote>
           Combining technology, strategic thinking and hands-on leadership to build digital solutions that create <em>measurable value</em> for businesses.
