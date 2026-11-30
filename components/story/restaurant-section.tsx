@@ -169,7 +169,7 @@ export default function RestaurantSection() {
   const pinRef = useRef<HTMLDivElement>(null);
   const roadRef = useRef<HTMLDivElement>(null);
   const smoothScroll = useSmoothScroll();
-  useScrollProgress(pinRef, '--rm-p', 'pin', [0.02, 0.28, 0.5]);
+  useScrollProgress(pinRef, '--rm-p', 'pin', [0.02, 0.34, 0.62]);
   useScrollProgress(roadRef, '--rm-road', 'through');
   useLive(sectionRef);
 

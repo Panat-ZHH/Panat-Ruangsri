@@ -101,3 +101,18 @@ huge tight sans headlines, black highlight blocks with white text, one iridescen
   camera rail and devices unchanged.
 - `components/story/fx/`: `fxCapabilities()`, `<LazyFx loader options />` (lazy WebGL, in-view only, `data-fx` on parent),
   `useInView()`. See `fx/README.md`.
+
+## Phase 5 (p5-pacing) – no dead scroll, names never clipped
+Audit: `research/pacing/measure.mjs` (Playwright, 2 % steps through every sticky pin, structural frame diff) →
+`research/pacing/REPORT.md` (before/after, contact sheets in `research/pacing/before|after/`). Clip check for these
+sections: `research/pacing/clip.mjs`. Rule of thumb: ≤ ~70lvh per beat, something visibly changes every ~10 % of a pin.
+- Transitions: all pins 180lvh desktop (were 240/230/220), 150lvh mobile. Each hold now has a continuous var
+  (`--hd`): collide = type push-in + seam slides 6vw; stamp = seal turns/grows, label + stickers drift; blinds = the
+  index/label leave over .52–1 and stay visible to the end (no empty void tail). Reduced motion (`--pp: .58`) unchanged.
+- Software track: 5 × 125lvh (was 5 × 180lvh). Engine rail `HOLD` .56 (was .64), hold pose dollies/orbits further
+  (distance 1.10 → .93, yaw ±.16, lift .95), so the camera never parks. Overlay: `--lp` (0→1 per project, from
+  `--progress-pin`) drives the name's counter-drift and the facts' accent rules drawing in turn; column drift 56px.
+- Project names: `useNameFit` (software-section.tsx) measures each name and writes `--name` (px): fits the column
+  (+10 % spill, never past the safe margins), shrinks until the pinned column fits vertically. Line masks have
+  .16em/.24em padding (compensated by negative margins) so i-dots, apostrophes and descenders are never cut.
+- RebThai cover pin 150lvh (was 190lvh), pop steps at .02/.34/.62.

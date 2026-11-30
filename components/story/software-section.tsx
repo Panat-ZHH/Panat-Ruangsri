@@ -4,7 +4,7 @@
 // Look: dark void (#07080b), white type, one accent per project. NO paper grid in this chapter.
 // Layout
 //   1. .sw-intro – opener: huge "Things I built." on the dark, an asymmetric numbered index on the right.
-//   2. .sw3d[data-sw3d-track][data-scene] – 5 × 180lvh track with a sticky 100lvh stage: the WebGL canvas
+//   2. .sw3d[data-sw3d-track][data-scene] – 5 × 125lvh track (phase 5: was 180lvh) with a sticky 100lvh stage: the WebGL canvas
 //      (SoftwareCanvas, flies from scene to scene, untouched here) behind a DOM overview per project:
 //      huge name, one line, 2–3 facts, max 5 mono chips, live / repo link or a private badge, credit.
 //      Project i is active while --progress-pin · 5 ∈ [i, i + 1] (same maths as the engine). The overview is
@@ -12,14 +12,14 @@
 //   3. 2D fallback: when the canvas sets data-sw3d="off" (mobile, coarse pointer, reduced motion, no WebGL …)
 //      or the media query says no pinning, the same DOM renders as five dark stacked spreads.
 import Image from 'next/image';
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, type CSSProperties, type RefObject } from 'react';
 import { storyProjects, type StoryProject } from '@/data/story-projects';
 import SoftwareCanvas from '@/components/story/software3d/software-canvas';
 import { useSmoothScroll } from '@/components/smooth-scroll';
 
 const COUNT = storyProjects.length;
 /** Fly-through window (in project segments) around each boundary where no project text is shown; matches the
- *  engine rail, whose flight spans ±0.18 around the boundary (HOLD 0.64). */
+ *  engine rail, whose flight spans ±0.21 around the boundary (HOLD 0.58). */
 const FLIGHT_OUT = 0.1;
 const FLIGHT_IN = 0.08;
 const SHOT_SIZES = '(max-width: 760px) 92vw, 46vw';
@@ -277,8 +277,66 @@ function useTrack() {
   return { trackRef, goTo, onFocusProject };
 }
 
+/** Phase 5: measured size for the giant project names, so they always fit – never clipped at the right edge of the
+ *  viewport (pinned: the name may spill ≤ 10 % past its column, but stays inside the safe margins) and never taller than
+ *  the pinned column (the whole overview must fit between the top and bottom safe areas). Re-measures on resize and
+ *  once the web fonts are ready. Writes --name (px) on each .sw-proj__name; CSS keeps a fluid fallback without JS. */
+function useNameFit(trackRef: RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const items = Array.from(track.querySelectorAll<HTMLElement>('.sw-proj'));
+    let frame = 0;
+    const fit = () => {
+      frame = 0;
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const pinned = track.dataset.mode === 'pinned';
+      const pad = parseFloat(getComputedStyle(track.closest('.story-section--software') ?? track).getPropertyValue('--sw-pad')) || 24;
+      const cap = pinned ? Math.min(190, Math.max(64, Math.min(vw * 0.11, vh * 0.185))) : Math.min(150, Math.max(56, vw * 0.08));
+      for (const item of items) {
+        const text = item.querySelector<HTMLElement>('.sw-proj__text');
+        const name = item.querySelector<HTMLElement>('.sw-proj__name');
+        if (!text || !name) continue;
+        name.style.setProperty('--name', '100px');
+        const lines = Array.from(name.querySelectorAll<HTMLElement>('.sw-proj__name-line'));
+        // scrollWidth of the line box = glyph run + its own side padding (which covers overhanging glyphs).
+        const widest = Math.max(...lines.map((line) => line.scrollWidth));
+        if (!widest) continue;
+        const column = text.clientWidth;
+        const avail = pinned ? Math.min(column * 1.1, vw - pad * 2) : Math.min(column, vw - pad * 2);
+        let size = Math.max(28, Math.min(cap, (avail / widest) * 100));
+        name.style.setProperty('--name', `${size.toFixed(2)}px`);
+        if (pinned) {
+          // Vertical: the column is a fixed-height flex box; shrink the name until the whole overview fits.
+          for (let pass = 0; pass < 4; pass++) {
+            // Layout extent of the copy (offsets ignore the entering/leaving translates); keep 12px breathing room.
+            const kids = Array.from(text.children) as HTMLElement[];
+            const top = Math.min(...kids.map((k) => k.offsetTop));
+            const bottom = Math.max(...kids.map((k) => k.offsetTop + k.offsetHeight));
+            const excess = bottom - top - text.clientHeight + 12;
+            if (excess <= 0 || size <= 40) break;
+            const h = name.offsetHeight;
+            size = Math.max(40, size * Math.max(0.45, (h - excess - 2) / h));
+            name.style.setProperty('--name', `${size.toFixed(2)}px`);
+          }
+        }
+      }
+    };
+    const queue = () => { if (!frame) frame = requestAnimationFrame(fit); };
+    fit();
+    const ro = new ResizeObserver(queue);
+    ro.observe(track);
+    const mo = new MutationObserver(queue);
+    mo.observe(track, { attributes: true, attributeFilter: ['data-mode'] });
+    document.fonts?.ready.then(queue).catch(() => {});
+    window.addEventListener('resize', queue);
+    return () => { ro.disconnect(); mo.disconnect(); window.removeEventListener('resize', queue); if (frame) cancelAnimationFrame(frame); };
+  }, [trackRef]);
+}
+
 export default function SoftwareSection() {
   const { trackRef, goTo, onFocusProject } = useTrack();
+  useNameFit(trackRef);
 
   return (
     <section className="story-section story-section--software" id="story-software" data-chapter="software" data-scene aria-labelledby="story-software-title">
