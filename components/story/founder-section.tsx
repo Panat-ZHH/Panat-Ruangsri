@@ -112,7 +112,7 @@ function CompanyPanel({ company }: { company: Company }) {
         <Image className="sf-co__mark" src={company.mark.src} width={company.mark.width} height={company.mark.height} alt="" sizes="(max-width: 760px) 40vw, 26vw" />
         <figure className="sf-co__shot">
           <figcaption className="sf-co__bar mono" aria-hidden="true"><i /><i /><i /><span>{company.shot.host}</span></figcaption>
-          <Image src={company.shot.src} width={company.shot.width} height={company.shot.height} alt={company.shot.alt} sizes="(max-width: 760px) 88vw, 32vw" />
+          <Image src={company.shot.src} width={company.shot.width} height={company.shot.height} alt={company.shot.alt} sizes="(max-width: 760px) 88vw, 32vw" loading="eager" />
         </figure>
       </div>
     </article>

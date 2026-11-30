@@ -232,7 +232,7 @@
 .story .st-collide__bar { position: absolute; z-index: 4; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #fff;
   transform: scaleY(calc(var(--sb) * (1 - var(--sx)))); transform-origin: 50% 100%; }
 
-/* ── 03 stamp: Wendico field → cream / chili (spring overshoot, sticker pops) ──────────────────────────── */
+/* ── 03 stamp: WendApply field → cream / chili (spring overshoot, sticker pops) ──────────────────────────── */
 .story .story-transition--stamp {
   --pin-h: 220lvh;
   --t1: clamp(0, var(--pp) / .36, 1);                           /* sheet */
@@ -249,7 +249,8 @@
     --s3: calc(1 - exp(-5 * var(--t3)) * cos(var(--t3) * 13rad));
   }
 }
-.story .story-transition--stamp .story-transition__stage { background: var(--wendico); }
+/* starts on the WendApply field the founder chapter ends on (integration fix) */
+.story .story-transition--stamp .story-transition__stage { background: var(--wendapply); }
 /* scalloped top edge: a row of half circles in the sheet colour above the sheet */
 .story .st-stamp__sheet { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 104%; background: var(--cream);
   transform: translate3d(0, calc((1 - var(--s1)) * 104%), 0); }

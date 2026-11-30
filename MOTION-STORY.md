@@ -93,7 +93,7 @@ huge tight sans headlines, black highlight blocks with white text, one iridescen
 - Transitions (`story-transition.tsx`, variants `blinds | collide | stamp`), each ENDS on the next chapter's `--ch-bg`:
   01 blinds: paper → `--void` (staggered slats, iridescent edges while moving, outlined index zooms into the stars).
   02 collide: void → Wendico/WendApply fields in quantised steps (CSS `round()`, smooth fallback), heavy 900 type; ends on `--wendico`.
-  03 stamp: `--wendico` → `--cream` with spring overshoot (CSS `exp()/cos()`, linear fallback), chili stamp + stickers.
+  03 stamp: `--wendapply` (the field the founder chapter ends on) → `--cream` with spring overshoot (CSS `exp()/cos()`, linear fallback), chili stamp + stickers.
   Reduced motion / no JS: static hold frame (`--pp: .58`), 80lvh. Mobile: 180lvh pins, simplified layouts.
 - Software 3D: renderer clear colour + fog = `--void`; blueprint floor replaced by a 1700-point (900 lowPower) additive
   star field (one draw call, vertex-shader drift/twinkle); `shared.ts` defaults are light ink (`INK #e9ebee`), mono label
