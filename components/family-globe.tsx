@@ -140,6 +140,8 @@ export function FamilyGlobe() {
           markerPositions.forEach((position, index) => {
             const label = labelRefs.current[index];
             if (!label) return;
+            // not laid out yet (display:none until ready): the edge clamp below needs the real width
+            if (!label.offsetWidth) { label.style.opacity = '0'; return; }
             projected.copy(position).project(camera);
             const labelX = Math.max(0, Math.min(host.clientWidth - label.offsetWidth - 12, (projected.x * 0.5 + 0.5) * host.clientWidth));
             const labelY = Math.max(48, Math.min(host.clientHeight - 12, (-projected.y * 0.5 + 0.5) * host.clientHeight));

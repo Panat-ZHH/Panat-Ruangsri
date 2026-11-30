@@ -25,7 +25,7 @@ export default function SiteFooter() {
           <PrivacySettingsButton />
         </nav>
       </div>
-      <div className="site-footer__ghost" aria-hidden="true"><span>Panat Ruangsri</span></div>
+      <div className="site-footer__ghost" aria-hidden="true" data-clip-ok=""><span>Panat Ruangsri</span></div>
     </footer>
   );
 }

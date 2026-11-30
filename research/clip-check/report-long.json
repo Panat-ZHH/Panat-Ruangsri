@@ -1,0 +1,88 @@
+{
+ "summary": {
+  "base": "http://localhost:3514",
+  "long": true,
+  "date": "2026-11-30T16:00:35.595Z",
+  "seconds": 127,
+  "runs": 256,
+  "pages": [
+   "/",
+   "/panat/software-developer",
+   "/panat/founder",
+   "/panat/side-jobs",
+   "/panat/hobbys",
+   "/panat/legal/impressum",
+   "/panat/legal/privacy",
+   "/panat/legal/cookies"
+  ],
+  "widths": [
+   360,
+   390,
+   768,
+   1024,
+   1280,
+   1440,
+   1920,
+   2560
+  ],
+  "heights": [
+   700,
+   1200
+  ],
+  "motions": [
+   "normal",
+   "reduce"
+  ],
+  "counts": {
+   "high": 0,
+   "medium": 0,
+   "low": 1
+  }
+ },
+ "groups": [
+  {
+   "page": "/",
+   "section": "#main-content",
+   "selector": "article.ruangsri-card > a.ruangsri-card__link > span.ruangsri-card__portrait > img",
+   "kind": "object-fit-crop",
+   "severity": "low",
+   "src": "/_next/image?url=%2Fpawat.png&w=384&q=75",
+   "detail": "object-fit: cover crops 28% of the image (natural 350x503, box 344x354)",
+   "sizes": [
+    "390x1200 (reduced)",
+    "360x1200 (reduced)",
+    "360x1200",
+    "390x700 (reduced)",
+    "360x700 (reduced)",
+    "390x1200",
+    "360x700",
+    "390x700",
+    "768x700 (reduced)",
+    "768x700",
+    "768x1200 (reduced)",
+    "1024x700 (reduced)",
+    "768x1200",
+    "1024x700",
+    "1024x1200 (reduced)",
+    "1024x1200",
+    "1440x700 (reduced)",
+    "1280x700 (reduced)",
+    "1280x700",
+    "1280x1200",
+    "1280x1200 (reduced)",
+    "1920x700 (reduced)",
+    "1440x700",
+    "1440x1200 (reduced)",
+    "1920x700",
+    "2560x700 (reduced)",
+    "2560x700",
+    "1920x1200",
+    "1920x1200 (reduced)",
+    "2560x1200 (reduced)",
+    "2560x1200"
+   ],
+   "shots": []
+  }
+ ],
+ "consoleErrors": []
+}
