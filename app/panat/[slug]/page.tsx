@@ -38,7 +38,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ slug
       <div className="portfolio-page__inner">
         <Link href="/panat" className="portfolio-back">Back to Panat’s portfolio</Link>
         <div className="portfolio-head">
-          <span className="portfolio-ghost" aria-hidden="true">{entry.title}</span>
+          <span className="portfolio-ghost" aria-hidden="true" data-clip-ok="">{entry.title}</span>
           <header className="details-sheet__header">
             <p className="details-sheet__index">{entry.eyebrow}</p>
             <h1 className="details-sheet__title">{entry.title}</h1>
