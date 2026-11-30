@@ -1,0 +1,12 @@
+import { chromium, openPage, P6, jump, wheelTo } from './common.mjs';
+const b = await chromium.launch({ headless: false });
+const { page } = await openPage(b, P6 + '/panat/software-developer');
+await page.mouse.move(720, 450);
+await jump(page, 2528);
+await page.evaluate(() => { window.__log = []; const t0 = performance.now(); addEventListener('wheel', (e) => __log.push(['w', Math.round(performance.now() - t0), e.deltaY]), { capture: true, passive: true });
+  const f = () => { __log.push(['s', Math.round(performance.now() - t0), Math.round(scrollY)]); if (performance.now() - t0 < 3000) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+await wheelTo(page, 2840);
+await page.waitForTimeout(3000);
+const log = await page.evaluate(() => __log);
+let last = null; console.log(log.filter((x) => { if (x[0] === 'w') return true; const keep = x[2] !== last; last = x[2]; return keep; }).map((x) => x.join(':')).join(' '));
+await b.close();
