@@ -82,3 +82,22 @@ huge tight sans headlines, black highlight blocks with white text, one iridescen
   chapter index (01–03 links + back to top) inside the Restaurant section, then the site footer. The More card,
   /panat/hobbys and the card overlay are unchanged. `usePinProgress` now lives in restaurant-section.tsx; the
   RebThai illustration moved to `public/story/restaurant/`.
+
+## Phase 4 (p4-motion) – chapter palettes, dark void, new transitions
+- `panat-story.tsx` wraps each section in `<div className="story-chapter" data-chapter="software|founder|restaurant">`.
+  Tokens in `styles/story-motion.css`: on `.story` the global palette (`--void #07080b`, `--void-fg`, `--void-muted`,
+  `--wendico #5a14a0`, `--wendico-hi`, `--wendapply #3558f8` (sampled from the logos), `--cream`, `--chili`, `--turmeric`,
+  `--basil`, `--food-ink`); per chapter `--ch-bg/--ch-fg/--ch-muted/--ch-accent` (+ founder `--ch-wendico/--ch-wendapply`,
+  restaurant `--ch-chili/--ch-turmeric/--ch-basil/--ch-ink`). The wrapper paints `--ch-bg`; `.lab-grid` is hidden inside
+  every chapter (the blueprint grid belongs to the quote only).
+- Transitions (`story-transition.tsx`, variants `blinds | collide | stamp`), each ENDS on the next chapter's `--ch-bg`:
+  01 blinds: paper → `--void` (staggered slats, iridescent edges while moving, outlined index zooms into the stars).
+  02 collide: void → Wendico/WendApply fields in quantised steps (CSS `round()`, smooth fallback), heavy 900 type; ends on `--wendico`.
+  03 stamp: `--wendico` → `--cream` with spring overshoot (CSS `exp()/cos()`, linear fallback), chili stamp + stickers.
+  Reduced motion / no JS: static hold frame (`--pp: .58`), 80lvh. Mobile: 180lvh pins, simplified layouts.
+- Software 3D: renderer clear colour + fog = `--void`; blueprint floor replaced by a 1700-point (900 lowPower) additive
+  star field (one draw call, vertex-shader drift/twinkle); `shared.ts` defaults are light ink (`INK #e9ebee`), mono label
+  chips are light-on-dark inverted, `makeBlueprintGrid` now draws faint star dust (same signature). Compositions,
+  camera rail and devices unchanged.
+- `components/story/fx/`: `fxCapabilities()`, `<LazyFx loader options />` (lazy WebGL, in-view only, `data-fx` on parent),
+  `useInView()`. See `fx/README.md`.

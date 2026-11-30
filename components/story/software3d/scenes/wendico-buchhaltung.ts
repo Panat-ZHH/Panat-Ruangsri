@@ -71,7 +71,7 @@ const create: SceneFactory = async (ctx) => {
   grid.position.set(-2, 0.5, -8);
   rig.add(grid);
 
-  const num = makeOutlinedText(project.index, { width: 10.5, lineWidth: 2.5, stroke: 'rgba(10,12,14,.5)' });
+  const num = makeOutlinedText(project.index, { width: 10.5, lineWidth: 2.5, stroke: 'rgba(233,235,238,.5)' });
   num.position.set(1.6, 2.5, -6);
   rig.add(num);
   const numMat = num.material as THREE_NS.MeshBasicMaterial;
@@ -90,7 +90,7 @@ const create: SceneFactory = async (ctx) => {
     // tick ruler across the top edge
     [-dashW / 2, dashH / 2 + 0.55, 0, dashW / 2, dashH / 2 + 0.55, 0],
     ...Array.from({ length: 12 }, (_, i) => { const x = -dashW / 2 + (i * dashW) / 11; const t = i % 5 === 0 ? 0.16 : 0.08; return [x, dashH / 2 + 0.55, 0, x, dashH / 2 + 0.55 - t, 0]; }),
-  ], '#0a0c0e', 0.32);
+  ], '#e9ebee', 0.32);
   dash.add(dashMarks);
 
   // ── Kanban: the six stage columns of the pipeline, each a small stack spread in depth ─────────────
@@ -107,7 +107,7 @@ const create: SceneFactory = async (ctx) => {
     // stem from the tile down to the floor line
     [0, -tileH / 2, 0, 0, -tileH / 2 - 0.35, 0],
   ].flat(), 3));
-  const ghostMat = new THREE.LineBasicMaterial({ color: '#0a0c0e', transparent: true, opacity: 0.4, depthWrite: false });
+  const ghostMat = new THREE.LineBasicMaterial({ color: '#e9ebee', transparent: true, opacity: 0.4, depthWrite: false });
   own.push(ghostGeo, ghostMat);
 
   type Col = { g: THREE_NS.Group; base: THREE_NS.Vector3; from: THREE_NS.Vector3; delay: number };
@@ -151,7 +151,7 @@ const create: SceneFactory = async (ctx) => {
   own.push(barGeo, barMat);
   const bars = new THREE.InstancedMesh(barGeo, barMat, bx * bz);
   const barH: number[] = [], barPos: [number, number][] = [], barDelay: number[] = [];
-  const ink = new THREE.Color('#14171a'), pale = new THREE.Color('#b9c4cc');
+  const ink = new THREE.Color('#e9ebee'), pale = new THREE.Color('#2a2f37'); // phase 4: light front row fading into the void
   const tmpColor = new THREE.Color();
   let k = 0;
   for (let z = 0; z < bz; z++) {
@@ -176,7 +176,7 @@ const create: SceneFactory = async (ctx) => {
     [-0.22, 0, 0.22, bx * 0.28 + 0.02, 0, 0.22],
     [-0.22, 0, 0.22, -0.22, 0, -bz * 0.28 - 0.02],
     ...Array.from({ length: bx }, (_, i) => [i * 0.28, 0, 0.22, i * 0.28, 0, 0.1]),
-  ], '#0a0c0e', 0.45);
+  ], '#e9ebee', 0.45);
   barFloor.position.copy(bars.position); barFloor.rotation.y = bars.rotation.y;
   rig.add(barFloor);
   const dummy = new THREE.Object3D();
@@ -198,9 +198,9 @@ const create: SceneFactory = async (ctx) => {
   const ringTrack = makeHairlines(Array.from({ length: 48 }, (_, i) => {
     const a0 = (i / 48) * Math.PI * 2, a1 = ((i + 1) / 48) * Math.PI * 2;
     return [Math.cos(a0) * ringR, Math.sin(a0) * ringR, -0.01, Math.cos(a1) * ringR, Math.sin(a1) * ringR, -0.01];
-  }), '#0a0c0e', 0.3);
+  }), '#e9ebee', 0.3);
   ring.add(ringTrack);
-  const ringCross = makeCrosshair(0.34, '#0a0c0e', 0.55);
+  const ringCross = makeCrosshair(0.34, '#e9ebee', 0.55);
   ring.add(ringCross);
   const indexPerSeg = radial * 6;
 
@@ -208,23 +208,23 @@ const create: SceneFactory = async (ctx) => {
   const title = makeMonoLabel('— 05 / Wendico Buchhaltung · fig. 05', { height: 0.24 });
   title.position.set(-2.3 + (title.geometry as THREE_NS.PlaneGeometry).parameters.width / 2, 3.55, -1.2);
   rig.add(title);
-  const demo = makeMonoLabel('DEMO DATA', { height: 0.22, color: '#ffffff', background: '#0a0c0e' });
+  const demo = makeMonoLabel('DEMO DATA', { height: 0.22, color: '#07080b', background: '#e9ebee' });
   demo.position.set(-2.15, 0.35, 1.6);
   rig.add(demo);
   const guides = makeHairlines([
     [-6, -2.95, 0, 6.2, -2.95, 0], // floor line under the kanban
     [-2.6, 3.3, -1.2, 3.4, 3.3, -1.2], // header rule
     [ringBase.x, ringBase.y - ringR - 0.1, ringBase.z, ringBase.x, 1.1, ringBase.z], // ring leader
-  ], '#0a0c0e', 0.28);
+  ], '#e9ebee', 0.28);
   rig.add(guides);
   const markA = makeCrosshair(0.5); markA.position.set(-2.9, 3.3, -1.2); rig.add(markA);
 
   // ── Exit: a single hairline + crosshair the whole scene collapses into ──────────────────────────────
-  const endLine = makeHairlines([[-1, 0, 0, 1, 0, 0]], '#0a0c0e', 0.85);
+  const endLine = makeHairlines([[-1, 0, 0, 1, 0, 0]], '#e9ebee', 0.85);
   const endMat = endLine.material as THREE_NS.LineBasicMaterial;
   endLine.position.set(0.6, 0.2, 0.5);
   group.add(endLine);
-  const endMark = makeCrosshair(0.7, '#0a0c0e', 0.9);
+  const endMark = makeCrosshair(0.7, '#e9ebee', 0.9);
   const endMarkMat = endMark.material as THREE_NS.LineBasicMaterial;
   endMark.position.copy(endLine.position);
   group.add(endMark);

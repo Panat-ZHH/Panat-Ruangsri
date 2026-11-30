@@ -17,6 +17,31 @@
 }
 .story .story-section { position: relative; }
 
+/* ── Chapter tokens (phase 4): every chapter is its own website. Wrappers in panat-story.tsx carry
+   data-chapter; each section paints its own full-bleed background on top, these are the shared values.
+   Use them as var(--ch-bg) etc. inside your chapter. ────────────────────────────────────────────────── */
+.story {
+  /* global palette names, so a transition can read the NEXT chapter's colours too */
+  --void: #07080b; --void-fg: #f2f2ee; --void-muted: #8b8f98;
+  --wendico: #5a14a0; --wendico-hi: #9838d8; --wendapply: #3558f8;
+  --cream: #f3e9d8; --chili: #c8321f; --turmeric: #e3a21a; --basil: #2f5d3a; --food-ink: #1b120c;
+}
+.story [data-chapter] { position: relative; background: var(--ch-bg); color: var(--ch-fg); }
+.story [data-chapter="software"] {
+  --ch-bg: var(--void); --ch-fg: var(--void-fg); --ch-muted: var(--void-muted); --ch-accent: var(--void-fg);
+  color-scheme: dark;
+}
+.story [data-chapter="founder"] {
+  --ch-bg: var(--wendico); --ch-fg: #fff; --ch-muted: rgba(255,255,255,.72); --ch-accent: #fff;
+  --ch-wendico: var(--wendico); --ch-wendico-hi: var(--wendico-hi); --ch-wendapply: var(--wendapply); --ch-black: #050506; --ch-white: #fff;
+}
+.story [data-chapter="restaurant"] {
+  --ch-bg: var(--cream); --ch-fg: var(--food-ink); --ch-muted: #6e5c4b; --ch-accent: var(--chili);
+  --ch-chili: var(--chili); --ch-turmeric: var(--turmeric); --ch-basil: var(--basil); --ch-ink: var(--food-ink);
+}
+/* No more lab paper inside the chapters: the blueprint grid belongs to the quote section only. */
+.story [data-chapter] .lab-grid { display: none; }
+
 /* The global reveal primitive (base.css + components/page-motion.tsx) must not double-hide story elements:
    inside .story, <StoryMotion /> alone owns [data-reveal]. */
 .js-motion .story [data-reveal] { opacity: 1; transform: none; }
@@ -107,91 +132,169 @@
 .story .story-marquee--outline { color: var(--light-ink, #0a0c0e); }
 @keyframes story-marquee { to { transform: translate3d(-50%, 0, 0); } }
 
-/* ── Chapter transitions ─────────────────────────────────────────────────────────────────────────────── */
+/* ── Chapter transitions (phase 4) ────────────────────────────────────────────────────────────────────────
+   --pp = pin progress. --a enter (0–.4), --b exit (.6–1), --h hold for labels. Each variant has its OWN easing:
+   blinds = mechanical stagger (in-out cubic feel via clamp ramps), collide = quantised steps, stamp = spring. */
 .story .story-transition {
-  --pin-h: 220lvh;
+  --pin-h: 240lvh;
   --pp: var(--progress-pin, 0);
-  --a: clamp(0, var(--pp) / .4, 1);                             /* enter */
-  --b: clamp(0, (var(--pp) - .6) / .4, 1);                      /* exit */
-  --h: calc(clamp(0, (var(--pp) - .26) / .16, 1) * (1 - clamp(0, (var(--pp) - .62) / .16, 1)));  /* hold (labels) */
-  --index-size: min(44vw, 74lvh);
-  --stem: 12%;
+  --a: clamp(0, var(--pp) / .4, 1);
+  --b: clamp(0, (var(--pp) - .6) / .4, 1);
+  --h: calc(clamp(0, (var(--pp) - .26) / .16, 1) * (1 - clamp(0, (var(--pp) - .62) / .16, 1)));
   color: var(--light-ink, #0a0c0e);
 }
-.story .story-transition__stage { isolation: isolate; background: var(--story-paper); contain: paint; }
-.story .story-transition__stage > .lab-grid { z-index: 0; }
-.story .story-transition__index {
-  display: block; padding: .06em .07em 0 .03em; color: #fff; background: #000;
-  font-size: var(--index-size); font-weight: 500; line-height: .8; letter-spacing: -.07em; font-variant-numeric: tabular-nums;
-}
-.story .story-transition__label { display: inline-block; overflow: hidden; padding: .04em .16em .08em; color: #fff; background: #000;
-  font-size: clamp(28px, 4.2vw, 72px); font-weight: 500; line-height: 1.05; letter-spacing: -.03em;
-  clip-path: inset(0 calc((1 - var(--h)) * 100%) 0 0); }
-.story .story-transition__label > span { display: block; translate: 0 calc((1 - var(--h)) * 105%); }
+.story .story-transition__stage { isolation: isolate; contain: paint; }
 
-/* HUD + ruler read on paper and on black (difference blend) */
-.story .story-transition__hud { position: absolute; z-index: 9; top: clamp(76px, 11lvh, 110px); left: var(--story-pad); right: var(--story-pad);
+/* HUD + ruler read on every palette (difference blend) */
+.story .story-transition__hud { position: absolute; z-index: 20; top: clamp(76px, 11lvh, 110px); left: var(--story-pad); right: var(--story-pad);
   display: flex; justify-content: space-between; gap: 16px; color: #fff; mix-blend-mode: difference; font: 400 12px/1 var(--font-mono); }
-.story .story-transition__ruler { position: absolute; z-index: 9; left: var(--story-pad); right: var(--story-pad); bottom: calc(100lvh - 100svh + 34px);
+.story .story-transition__ruler { position: absolute; z-index: 20; left: var(--story-pad); right: var(--story-pad); bottom: calc(100lvh - 100svh + 34px);
   height: 7px; background: repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 12px); mix-blend-mode: difference; opacity: .8; }
 .story .story-transition__ruler-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #fff; transform-origin: 0 50%; transform: scaleX(var(--pp)); }
 
-/* wipe: iridescent stem sweeps in, a second pass sweeps out */
-.story .story-transition__wiped { position: absolute; z-index: 2; inset: 0; display: grid; align-content: center; justify-items: start; gap: 18px; padding: 0 var(--story-pad);
-  clip-path: inset(0 max(0%, calc((1 - var(--a)) * (100% + var(--stem)))) 0 max(0%, calc(var(--b) * (100% + var(--stem)) - var(--stem)))); }
-.story .story-transition--wipe .story-transition__index { transform: scale(calc(1.05 - var(--pp) * .1)); transform-origin: 0 50%; }
-.story .story-transition__sweep { position: absolute; z-index: 3; inset: 0; pointer-events: none; }
-.story .story-transition__sweep--in { transform: translate3d(calc(var(--a) * (100% + var(--stem)) - var(--stem)), 0, 0); }
-.story .story-transition__sweep--out { transform: translate3d(calc(var(--b) * (100% + var(--stem)) - var(--stem)), 0, 0); }
-.story .story-transition__stem { position: absolute; top: 0; bottom: 0; left: 0; width: var(--stem); overflow: hidden; }
-.story .story-transition__stem::before { content: ""; position: absolute; inset: -60% -260%; background: var(--story-stripes); transform: rotate(-14deg); }
-.story .story-transition__stem::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.55), transparent 22%, transparent 70%, rgba(20,0,80,.32)); }
+/* Sparse star dust for the void (tiny hard dots in two prime-sized tiles, no glow blobs). */
+.story .st-stars { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(circle at 23px 41px, rgba(242,242,238,.75) 0 1px, transparent 1.6px) 0 0 / 211px 197px,
+    radial-gradient(circle at 151px 89px, rgba(242,242,238,.45) 0 .8px, transparent 1.4px) 0 0 / 211px 197px,
+    radial-gradient(circle at 77px 160px, rgba(57,200,255,.55) 0 1px, transparent 1.6px) 0 0 / 337px 293px,
+    radial-gradient(circle at 260px 31px, rgba(255,95,168,.45) 0 .9px, transparent 1.5px) 0 0 / 337px 293px,
+    radial-gradient(circle at 199px 233px, rgba(242,242,238,.5) 0 1.1px, transparent 1.7px) 0 0 / 337px 293px; }
 
-/* marquee: two giant rows against each other, index opens from the centre */
-.story .story-transition__rows { position: absolute; z-index: 1; inset: 0; display: grid; align-content: center; gap: 2lvh; }
-.story .story-transition__row { display: flex; gap: .35em; width: max-content; font-size: clamp(64px, 13vw, 230px); font-weight: 500; line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
-.story .story-transition__row--block { transform: translate3d(calc(-6% - var(--progress, 0) * 34%), 0, 0); }
-.story .story-transition__row--block span { padding: 0 .1em .04em; color: #fff; background: #000; }
-.story .story-transition__row--outline { transform: translate3d(calc(-40% + var(--progress, 0) * 34%), 0, 0); }
-.story .story-transition__row--outline span { color: transparent; -webkit-text-stroke: 1.2px var(--light-ink, #0a0c0e); }
-.story .story-transition__centre { position: absolute; z-index: 3; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; pointer-events: none; }
-.story .story-transition--marquee .story-transition__index { --index-size: min(34vw, 56lvh); clip-path: inset(calc(var(--b) * 50%) calc((1 - var(--a)) * 50%)); }
-.story .story-transition__underline { display: block; width: calc(var(--index-size) * 1.1); height: 12px; background: var(--story-stripes); background-size: 300% 300%; transform: scaleX(var(--h)); }
-.story .story-transition--marquee .story-transition__underline { width: min(36vw, 60lvh); }
+/* ── 01 blinds: quote paper → dark void ───────────────────────────────────────────────────────────────── */
+.story .story-transition--blinds {
+  --close: clamp(0, var(--pp) / .46, 1);                       /* slats shut over 0–.46 */
+  --open: clamp(0, (var(--pp) - .34) / .2, 1);                 /* void copy arrives .34–.54 */
+  --leave: clamp(0, (var(--pp) - .62) / .38, 1);               /* drift into the stars .62–1 */
+}
+.story .story-transition--blinds .story-transition__stage { background: var(--void); }
+.story .st-blinds__paper { position: absolute; inset: 0; z-index: 1; display: grid; align-content: end; padding: 0 var(--story-pad) clamp(70px, 13lvh, 140px);
+  background: var(--story-paper); }
+.story .st-blinds__index { display: block; width: fit-content; padding: .05em .07em 0 .02em; color: #fff; background: #000;
+  font-size: min(40vw, 66lvh); font-weight: 500; line-height: .8; letter-spacing: -.07em;
+  transform: translate3d(0, calc(var(--close) * -9%), 0); }
+.story .st-blinds__kicker { margin-top: 18px; font: 400 13px/1 var(--font-mono); color: #2b3138; }
+.story .st-blinds__slats { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: repeat(10, 1fr); pointer-events: none; }
+.story .st-blinds__slat { position: relative; display: block; margin-bottom: -1px; background: var(--void);
+  --k: clamp(0, var(--close) * 1.63 - var(--i) * .07, 1);
+  transform: scaleY(var(--k)); transform-origin: 50% 0; }
+.story .st-blinds__slat:nth-child(even) { transform-origin: 50% 100%; }
+/* leading edge glints only while the slat moves: k·(1−k)·4 peaks at half-closed */
+.story .st-blinds__slat::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--story-stripes); background-size: 220% 100%;
+  background-position: calc(var(--i) * 11%) 0; opacity: calc(var(--k) * (1 - var(--k)) * 4); transform: scaleY(calc(1 / max(var(--k), .05))); transform-origin: 50% 100%; }
+.story .st-blinds__slat:nth-child(even)::after { top: 0; bottom: auto; transform-origin: 50% 0; }
+.story .st-blinds__void { position: absolute; inset: 0; z-index: 3; color: var(--void-fg); opacity: var(--open); }
+.story .st-blinds__void .st-stars { opacity: calc(.4 + var(--open) * .6); transform: translate3d(0, calc(var(--leave) * -18%), 0) scale(calc(1 + var(--leave) * .25)); }
+.story .st-blinds__ghost { position: absolute; right: calc(var(--story-pad) * -.4); top: 50%; color: transparent; -webkit-text-stroke: 1.2px rgba(242,242,238,.6);
+  font-size: min(58vw, 96lvh); font-weight: 500; line-height: .8; letter-spacing: -.07em;
+  transform: translate3d(calc((1 - var(--open)) * 18%), -50%, 0) scale(calc(1 + var(--leave) * 2.4)); transform-origin: 70% 50%;
+  opacity: calc(1 - var(--leave) * 1.1); }
+.story .st-blinds__copy { position: absolute; left: var(--story-pad); bottom: clamp(70px, 14lvh, 150px); display: grid; gap: 18px; max-width: min(640px, 84vw);
+  transform: translate3d(calc((1 - var(--open)) * -40px), calc(var(--leave) * -26lvh), 0); opacity: calc(1 - var(--leave) * 1.4); }
+.story .st-blinds__meta { color: var(--void-muted); font: 400 12px/1 var(--font-mono); }
+.story .st-blinds__label { font-size: clamp(44px, 7.4vw, 128px); font-weight: 500; line-height: .92; letter-spacing: -.05em; }
+.story .st-blinds__list { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; color: var(--void-muted); font: 400 12px/1.4 var(--font-mono); }
+.story .st-blinds__list li { display: flex; gap: 8px; opacity: clamp(0, var(--open) * 5 - 1.5 - var(--i) * .6, 1); }
+.story .st-blinds__list li span { color: var(--void-fg); }
 
-/* mask: black iris with an iridescent rim opens, paper closes back over it */
-.story .story-transition__iris, .story .story-transition__dark, .story .story-transition__paper { position: absolute; inset: 0; }
-.story .story-transition__iris { background: var(--story-stripes); }
-.story .story-transition__iris--a { z-index: 2; clip-path: circle(calc(var(--a) * 80vmax) at 50% 50%); }
-.story .story-transition__dark { z-index: 3; display: grid; place-content: center; justify-items: center; gap: 22px; background: #000; clip-path: circle(max(0px, calc(var(--a) * 80vmax - 2vmax)) at 50% 50%); }
-.story .story-transition__iris--b { z-index: 4; clip-path: circle(calc(var(--b) * 80vmax) at 50% 50%); }
-.story .story-transition__paper { z-index: 5; display: grid; place-content: center; background: var(--story-paper); clip-path: circle(max(0px, calc(var(--b) * 80vmax - 2vmax)) at 50% 50%); }
-.story .story-transition--mask .story-transition__index { background: transparent; transform: scale(calc(.8 + var(--a) * .2)); }
-.story .story-transition__dark-label { color: #fff; font: 400 13px/1 var(--font-mono); opacity: var(--h); }
-.story .story-transition--mask .story-transition__paper .story-transition__label { --h: 1; }
+/* ── 02 collide: dark void → Wendico / WendApply colour fields (quantised, snappy) ────────────────────────── */
+.story .story-transition--collide {
+  --pin-h: 230lvh;
+  --sa: clamp(0, var(--pp) / .3, 1);                            /* field A (left/top) */
+  --sb: clamp(0, (var(--pp) - .1) / .3, 1);                     /* field B (right/bottom) */
+  --sx: clamp(0, (var(--pp) - .64) / .3, 1);                    /* WendApply clears */
+  --st: clamp(0, (var(--pp) - .32) / .1, 1);                    /* type slams in */
+}
+@supports (scale: round(down, 1.5, 1)) {
+  /* steps: k steps per range; +.001 so float error never rounds 1 down a step */
+  .story .story-transition--collide {
+    --sa: calc(round(down, clamp(0, var(--pp) / .3, 1) * 5 + .001, 1) / 5);
+    --sb: calc(round(down, clamp(0, (var(--pp) - .1) / .3, 1) * 4 + .001, 1) / 4);
+    --sx: calc(round(down, clamp(0, (var(--pp) - .64) / .3, 1) * 5 + .001, 1) / 5);
+    --st: calc(round(down, clamp(0, (var(--pp) - .32) / .1, 1) * 2 + .001, 1) / 2);
+  }
+}
+.story .story-transition--collide .story-transition__stage { background: var(--void); }
+.story .story-transition--collide .st-stars { opacity: calc(1 - var(--sb)); }
+.story .st-collide__field { position: absolute; top: 0; bottom: 0; display: flex; padding: clamp(120px, 20lvh, 190px) var(--story-pad) 0; color: #fff; }
+.story .st-collide__field--a { z-index: 1; left: 0; width: 100%; background: var(--wendico);
+  transform: translate3d(0, calc((var(--sa) - 1) * 100%), 0); }
+.story .st-collide__field--b { z-index: 2; right: 0; width: 50%; justify-content: flex-end; background: var(--wendapply);
+  transform: translate3d(0, calc((1 - var(--sb)) * 100%), 0); clip-path: inset(0 0 0 calc(var(--sx) * 100%)); }
+.story .st-collide__name { height: fit-content; font: 400 12px/1 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+.story .st-collide__field--a .st-collide__name { opacity: calc(1 - var(--sx)); }
+.story .st-collide__type { position: absolute; z-index: 3; inset: 0; display: grid; align-content: center; justify-items: center; pointer-events: none; }
+.story .st-collide__index { display: block; color: #050506; font-size: min(46vw, 70lvh); font-weight: 900; line-height: .76; letter-spacing: -.08em;
+  transform: translate3d(calc(var(--sx) * -40vw), 0, 0) scale(calc(1.6 - var(--st) * .6)); opacity: calc(var(--st) * (1 - var(--sx))); }
+.story .st-collide__label { display: flex; gap: .24em; margin-top: -.3em; color: #fff; font-size: clamp(36px, 6.6vw, 118px); font-weight: 900; line-height: .9; letter-spacing: -.03em; }
+.story .st-collide__label span { display: block; background: #050506; padding: .06em .12em .02em;
+  transform: translate3d(calc((1 - var(--st)) * (var(--i) - 1) * 60vw), 0, 0); opacity: clamp(0, var(--st) * 2 - var(--sx) * 2, 1); }
+.story .st-collide__bar { position: absolute; z-index: 4; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: #fff;
+  transform: scaleY(calc(var(--sb) * (1 - var(--sx)))); transform-origin: 50% 100%; }
 
-/* split: two black curtains carry both halves of the index */
-.story .story-transition__curtain { position: absolute; z-index: 2; top: 0; bottom: 0; width: 50%; overflow: hidden; background: #000; }
-.story .story-transition__curtain--left { left: 0; transform: translate3d(calc((1 - var(--a) + var(--b)) * -100%), 0, 0); }
-.story .story-transition__curtain--right { right: 0; transform: translate3d(calc((1 - var(--a) + var(--b)) * 100%), 0, 0); }
-.story .story-transition__half { position: absolute; top: 0; bottom: 0; left: 0; width: 200%; display: grid; place-items: center; }
-.story .story-transition__curtain--right .story-transition__half { left: -100%; }
-.story .story-transition--split .story-transition__index { --index-size: min(40vw, 60lvh); background: transparent; }
-.story .story-transition__seam { position: absolute; z-index: 3; top: 0; bottom: 0; left: 50%; width: 6px; margin-left: -3px; background: var(--story-stripes); transform: scaleY(var(--h)); }
-.story .story-transition__split-label { position: absolute; z-index: 4; left: 0; right: 0; top: calc(50% + min(40vw, 60lvh) * .5); display: flex; justify-content: center; }
-.story .story-transition--split .story-transition__label { color: #000; background: #fff; }
+/* ── 03 stamp: Wendico field → cream / chili (spring overshoot, sticker pops) ──────────────────────────── */
+.story .story-transition--stamp {
+  --pin-h: 220lvh;
+  --t1: clamp(0, var(--pp) / .36, 1);                           /* sheet */
+  --t2: clamp(0, (var(--pp) - .22) / .26, 1);                   /* stamp */
+  --t3: clamp(0, (var(--pp) - .3) / .26, 1);                    /* stickers */
+  --t4: clamp(0, (var(--pp) - .64) / .3, 1);                    /* pop away */
+  --s1: var(--t1); --s2: var(--t2); --s3: var(--t3);
+  --fd: var(--food-ink);
+}
+@supports (scale: calc(1 - exp(-1) * cos(1rad))) {
+  .story .story-transition--stamp {
+    --s1: calc(1 - exp(-5 * var(--t1)) * cos(var(--t1) * 8rad));
+    --s2: calc(1 - exp(-5.5 * var(--t2)) * cos(var(--t2) * 11rad));
+    --s3: calc(1 - exp(-5 * var(--t3)) * cos(var(--t3) * 13rad));
+  }
+}
+.story .story-transition--stamp .story-transition__stage { background: var(--wendico); }
+/* scalloped top edge: a row of half circles in the sheet colour above the sheet */
+.story .st-stamp__sheet { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 104%; background: var(--cream);
+  transform: translate3d(0, calc((1 - var(--s1)) * 104%), 0); }
+.story .st-stamp__sheet::before { content: ""; position: absolute; left: 0; right: 0; top: -17px; height: 18px;
+  background: radial-gradient(circle at 18px 18px, var(--cream) 0 17px, transparent 17.5px) 0 0 / 36px 18px repeat-x; }
+.story .st-stamp__grain { position: absolute; inset: 0; opacity: .5;
+  background: radial-gradient(circle at 3px 5px, rgba(27,18,12,.09) 0 .7px, transparent 1px) 0 0 / 7px 9px,
+              radial-gradient(circle at 11px 2px, rgba(200,50,31,.08) 0 .8px, transparent 1.1px) 0 0 / 13px 11px; }
+.story .st-stamp__stage { position: absolute; z-index: 2; inset: 0; color: var(--fd); }
+.story .st-stamp__label { position: absolute; left: var(--story-pad); top: 50%; font-family: var(--font-rebthai, "Iowan Old Style", "Palatino Linotype", Georgia, serif);
+  font-size: clamp(64px, 12vw, 220px); font-style: italic; font-weight: 400; line-height: .85; letter-spacing: -.04em;
+  transform: translate3d(calc(var(--t4) * -30vw), calc(-50% + (1 - var(--s2)) * 30lvh), 0) rotate(calc((1 - var(--s2)) * -6deg)); opacity: calc(var(--t2) * 3 * (1 - var(--t4))); }
+.story .st-stamp__seal { position: absolute; right: calc(var(--story-pad) + 4vw); top: 22%; display: grid; place-content: center; justify-items: center;
+  width: min(30vw, 46lvh); aspect-ratio: 1; border-radius: 50%; color: var(--cream); background: var(--chili);
+  box-shadow: inset 0 0 0 10px var(--chili), inset 0 0 0 12px var(--cream);
+  transform: rotate(calc(-14deg + var(--s2) * 8deg + var(--t4) * 40deg)) scale(max(0, calc(var(--s2) * (1 - var(--t4) * 1.1)))); }
+.story .st-stamp__seal span { font-size: min(14vw, 22lvh); font-weight: 900; line-height: .8; letter-spacing: -.06em; }
+.story .st-stamp__seal small { margin-top: 8px; font: 500 12px/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.story .st-stamp__sticker { position: absolute; padding: .5em .9em .45em; font: 500 clamp(12px, 1.1vw, 16px)/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  transform: rotate(var(--r)) scale(max(0, calc(var(--s3) * (1 - var(--t4) * 1.25)))); }
+.story .st-stamp__sticker--a { --r: -7deg; left: 46%; top: 18%; color: var(--fd); background: var(--turmeric); }
+.story .st-stamp__sticker--b { --r: 5deg; right: 10%; bottom: 20%; color: var(--cream); background: var(--basil); border-radius: 999px; }
+.story .st-stamp__sticker--c { --r: -3deg; left: 58%; bottom: 31%; color: var(--chili); background: transparent; outline: 2px solid var(--chili); outline-offset: -2px; }
+.story .st-stamp__receipt { position: absolute; left: var(--story-pad); bottom: clamp(80px, 15lvh, 150px); padding-top: 10px; border-top: 1px dashed var(--fd);
+  font: 400 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+  clip-path: inset(0 calc((1 - var(--t3)) * 100%) 0 0); opacity: calc(1 - var(--t4) * 2); }
 
 /* ── Mobile / coarse pointers: shorter pins, no heavy filters ─────────────────────────────────────────── */
 @media (max-width: 760px), (pointer: coarse) {
   .story .story-pin { max-height: 200lvh; }
-  .story .story-transition { --pin-h: 170lvh; }
+  .story .story-transition { --pin-h: 180lvh; }
   .story[data-motion="on"] [data-reveal="blur"]:not(.is-in) { filter: none; scale: 1; }
   .story .story-transition__hud > :nth-child(2) { display: none; }
 }
 @media (max-width: 760px) {
   .story { --story-pad: 22px; }
-  .story .story-transition__row { font-size: 64px; }
-  .story .story-transition { --stem: 18%; }
+  .story .st-blinds__ghost { right: -12vw; font-size: 92vw; }
+  .story .st-blinds__list { display: none; }
+  .story .st-collide__label { flex-direction: column; align-items: center; gap: 4px; font-size: 44px; }
+  .story .st-collide__label span { transform: translate3d(calc((1 - var(--st)) * (var(--i) - 1) * 90vw), 0, 0); }
+  .story .st-stamp__label { top: 62%; font-size: 76px; }
+  .story .st-stamp__seal { top: 17%; right: 22px; width: 52vw; }
+  .story .st-stamp__sticker--a { left: 22px; top: 22%; }
+  .story .st-stamp__sticker--c { left: auto; right: 30%; bottom: 26%; }
+  .story .st-stamp__receipt { right: 22px; font-size: 10px; }
 }
 
 /* ── Reduced motion: final states, no pins, no movement ───────────────────────────────────────────────── */
@@ -202,17 +305,16 @@
 .story[data-motion="reduced"] .story-pin { height: auto; max-height: none; }
 .story[data-motion="reduced"] .story-pin__sticky { position: relative; height: auto; min-height: 100lvh; }
 .story[data-motion="reduced"] :is([data-parallax], [data-magnetic], [data-tilt]) { transform: none; }
-.story[data-motion="reduced"] .story-transition { --a: 1; --b: 0; --h: 1; --index-size: min(36vw, 46lvh); }
+/* Static composition = the hold frame of each transition (--pp .58), not its end (which is an empty colour). */
+.story[data-motion="reduced"] .story-transition { --pp: .58; }
 .story[data-motion="reduced"] .story-transition__stage { height: 80lvh; min-height: 0; }
-.story[data-motion="reduced"] :is(.story-transition__sweep, .story-transition__iris--b, .story-transition__paper) { display: none; }
 .story[data-motion="reduced"] .story-transition__ruler-fill { transform: none; }
 
 /* ── Without JavaScript: same static composition as reduced motion ─────────────────────────────────────── */
 @media (scripting: none) {
   .story .story-pin { height: auto; max-height: none; }
   .story .story-pin__sticky { position: relative; height: auto; min-height: 100lvh; }
-  .story .story-transition { --a: 1; --b: 0; --h: 1; --index-size: min(36vw, 46lvh); }
+  .story .story-transition { --pp: .58; }
   .story .story-transition__stage { height: 80lvh; min-height: 0; }
-  .story :is(.story-transition__sweep, .story-transition__iris--b, .story-transition__paper) { display: none; }
   .story .story-marquee__track { animation: none; }
 }

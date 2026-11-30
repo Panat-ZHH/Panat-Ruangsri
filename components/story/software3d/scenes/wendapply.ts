@@ -74,9 +74,9 @@ const create: SceneFactory = async (ctx) => {
   group.add(grid); // grid does not tilt: it is the "paper"
   const gridMat = grid.material as THREE.ShaderMaterial;
 
-  const num = makeOutlinedText(project.index, { width: 10.5, stroke: 'rgba(10,12,14,.5)', lineWidth: 2.5, weight: 500 });
+  const num = makeOutlinedText(project.index, { width: 10.5, stroke: 'rgba(233,235,238,.5)', lineWidth: 2.5, weight: 500 });
   num.position.set(-sx * 2.6, 0.5, -6);
-  const numMat = wipeMaterial(num, new THREE.Color('#0a0c0e'));
+  const numMat = wipeMaterial(num, new THREE.Color('#e9ebee'));
   own.push(numMat);
   rig.add(num);
 
@@ -142,15 +142,15 @@ const create: SceneFactory = async (ctx) => {
   // leader lines to labels
   segs.push([phoneHome.x, phoneHome.y - 1.42, 2.0, phoneHome.x + sx * 0.9, -2.95, 2.0]);
   segs.push([dashHome.x + sx * 1.2, dashHome.y + 1.75, -2.6, dashHome.x + sx * 1.9, dashHome.y + 2.15, -2.6]);
-  const lines = makeHairlines(segs, '#0a0c0e', 0.32);
+  const lines = makeHairlines(segs, '#e9ebee', 0.32);
   const lineCount = lines.geometry.getAttribute('position').count;
   rig.add(lines);
   const linesMat = lines.material as THREE.LineBasicMaterial;
 
   // ── crosshairs ─────────────────────────────────────────────────────────────
-  const crossA = makeCrosshair(0.55, '#0a0c0e', 0.7); crossA.position.set(mainHome.x - mw, dy, 0.02);
-  const crossB = makeCrosshair(0.4, '#0a0c0e', 0.55); crossB.position.set(x1, -3.25, 0.02);
-  const crossC = makeCrosshair(0.7, '#0a0c0e', 0.35); crossC.position.set(-sx * 4.6, -3.4, -6);
+  const crossA = makeCrosshair(0.55, '#e9ebee', 0.7); crossA.position.set(mainHome.x - mw, dy, 0.02);
+  const crossB = makeCrosshair(0.4, '#e9ebee', 0.55); crossB.position.set(x1, -3.25, 0.02);
+  const crossC = makeCrosshair(0.7, '#e9ebee', 0.35); crossC.position.set(-sx * 4.6, -3.4, -6);
   [crossA, crossB, crossC].forEach((c) => rig.add(c));
 
   // ── mono labels ────────────────────────────────────────────────────────────
@@ -164,7 +164,7 @@ const create: SceneFactory = async (ctx) => {
     labels.push({ mesh, mat: mesh.material as THREE.MeshBasicMaterial, delay });
     return mesh;
   };
-  addLabel(`— ${project.index} / ${project.name}`, mainHome.x - mw, dy + 0.38, 0, 0.26, 0, { color: '#ffffff', background: '#0a0c0e' });
+  addLabel(`— ${project.index} / ${project.name}`, mainHome.x - mw, dy + 0.38, 0, 0.26, 0, { color: '#07080b', background: '#e9ebee' });
   addLabel('fig. 01 — landing · wendapply.ch', mainHome.x - mw, -3.72, 0, 0.17, 0.05);
   addLabel('fig. 01b — dashboard · demo data', dashHome.x + sx * 1.95 - (sx < 0 ? 3.1 : 0), dashHome.y + 2.15, -2.6, 0.2, 0.1);
   addLabel('fig. 01c — mobile', phoneHome.x + sx * 0.95 - (sx < 0 ? 1.7 : 0), -2.98, 2.0, 0.15, 0.14);

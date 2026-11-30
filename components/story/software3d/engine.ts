@@ -7,7 +7,7 @@
 //    fast eased FLY-THROUGH (forward along −z, lateral swing, slight roll, FOV punch) through a hairline portal
 //  • framing by lens shift: the scene origin sits at ~62 % (order 0,2,4) / ~38 % (order 1,3) of the screen width,
 //    i.e. beside the DOM text column (layout agreement), without rotating the perspective
-//  • connective tissue: blueprint floor along the rail, ruler/rail lines, crosshair marks, hairline tunnel,
+//  • connective tissue (phase 4: dark void): sparse twinkling star field instead of the blueprint floor, ruler/rail lines, crosshair marks, hairline tunnel,
 //    portals with iridescent shards and mono distance labels ('— 01 → 02')
 //  • perf: DPR cap, adaptive quality (DPR 1 → 0.75 → 2D fallback), render only while visible, half-rate when idle,
 //    no per-frame allocations, texture pre-upload, async shader compile, context-loss fallback, full dispose
@@ -17,7 +17,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import type { StoryProject } from '@/data/story-projects';
 import { SCENE_ORIGIN, SCENE_SPACING, DEFAULT_CAMERA_OFFSET, type FrameState, type ProjectScene } from './types';
 import { sceneFactories } from './scenes';
-import { LAB, INK, IRIS_STOPS, clamp01, damp, disposeTree, makeMonoLabel } from './shared';
+import { VOID, INK, IRIS_STOPS, clamp01, damp, disposeTree, makeMonoLabel } from './shared';
 
 export type EngineOptions = {
   canvas: HTMLCanvasElement;
@@ -66,10 +66,10 @@ export async function createEngine({ canvas, track, projects, lowPower, onFallba
   let quality = 0; // index into DPR_LEVELS
   renderer.setPixelRatio(DPR_LEVELS[0]);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.setClearColor(LAB, 1);
+  renderer.setClearColor(VOID, 1);
 
   const scene = new THREE.Scene();
-  const fog = new THREE.Fog(LAB, 18, 46);
+  const fog = new THREE.Fog(VOID, 18, 46);
   scene.fog = fog;
   scene.add(new THREE.HemisphereLight('#ffffff', '#8f9ba5', 1.15));
   const key = new THREE.DirectionalLight('#ffffff', 1.25);
@@ -150,42 +150,66 @@ export async function createEngine({ canvas, track, projects, lowPower, onFallba
     return THREE.MathUtils.lerp(origins[i].x, origins[i + 1].x, e);
   };
 
-  // Blueprint floor: minor lines every 1u, major every 5u, faded by distance in-shader (fog-like).
-  const floorLen = railStart - railEnd;
-  const floorGeo = new THREE.PlaneGeometry(90, floorLen, 1, 1);
-  floorGeo.rotateX(-Math.PI / 2);
-  floorGeo.translate(0, FLOOR_Y, (railStart + railEnd) / 2);
-  const floorMat = new THREE.ShaderMaterial({
+  // Star field (phase 4 dark void – replaces the blueprint floor): sparse instanced points around the whole rail,
+  // drifting very slowly and twinkling in the vertex shader. One draw call, no per-frame CPU work besides uTime.
+  const STARS = lowPower ? 900 : 1700;
+  const starGeo = new THREE.BufferGeometry();
+  {
+    const pos = new Float32Array(STARS * 3), seed = new Float32Array(STARS * 2), tint = new Float32Array(STARS * 3);
+    let r = 9137;
+    const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+    const iris = IRIS_STOPS.map((c) => new THREE.Color(c));
+    const white = new THREE.Color('#e9ebf2'), tmp = new THREE.Color();
+    for (let k = 0; k < STARS; k++) {
+      const z = railEnd + rnd() * (railStart - railEnd);
+      // keep a calm corridor around the hero boxes: push specks outward from the rail centre
+      let x = (rnd() * 2 - 1) * 46, y = -10 + rnd() * 34;
+      const cx = railX(z);
+      if (Math.abs(x - cx) < 9 && y > -6 && y < 7 && rnd() < 0.85) x += (x < cx ? -1 : 1) * (9 + rnd() * 10);
+      pos.set([x, y, z], k * 3);
+      seed.set([rnd(), rnd()], k * 2);
+      const tinted = rnd() < 0.12;
+      tmp.copy(white);
+      if (tinted) tmp.lerp(iris[Math.floor(rnd() * iris.length)], 0.75);
+      tint.set([tmp.r, tmp.g, tmp.b], k * 3);
+    }
+    starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    starGeo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 2));
+    starGeo.setAttribute('aTint', new THREE.BufferAttribute(tint, 3));
+  }
+  const starMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    fog: true,
-    uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), uInk: { value: INK.clone() }, uAlpha: { value: 1 } },
-    vertexShader: /* glsl */ `varying vec3 vW;
-      #include <fog_pars_vertex>
-      void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;
-        #include <fog_vertex>
-      }`,
-    fragmentShader: /* glsl */ `uniform vec3 uInk; uniform float uAlpha; varying vec3 vW;
-      #include <fog_pars_fragment>
-      float grid(vec2 p, float w){ vec2 g = abs(fract(p - 0.5) - 0.5) / (fwidth(p) * w); return 1.0 - min(min(g.x, g.y), 1.0); }
+    blending: THREE.AdditiveBlending,
+    uniforms: { uTime: { value: 0 }, uScale: { value: 1 }, uFlight: { value: 0 } },
+    vertexShader: /* glsl */ `attribute vec2 aSeed; attribute vec3 aTint; uniform float uTime; uniform float uScale; uniform float uFlight;
+      varying vec3 vTint; varying float vA;
       void main(){
-        float minor = grid(vW.xz, 1.0) * 0.07;
-        float major = grid(vW.xz / 5.0, 1.2) * 0.16;
-        float side = 1.0 - smoothstep(18.0, 44.0, abs(vW.x));
-        float a = max(minor, major) * side * uAlpha;
-        gl_FragColor = vec4(uInk, a);
+        vec3 p = position;
+        p.y += sin(uTime * 0.07 + aSeed.x * 40.0) * 0.35;
+        p.x += cos(uTime * 0.05 + aSeed.y * 30.0) * 0.25;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0);
+        float depth = -mv.z;
+        float size = mix(1.1, 2.6, aSeed.y * aSeed.y) * (1.0 + uFlight * 0.6);
+        gl_PointSize = clamp(size * uScale * 26.0 / max(depth, 1.0), 1.0, 4.0 * uScale);
+        float tw = 0.55 + 0.45 * sin(uTime * (0.6 + aSeed.x * 1.4) + aSeed.y * 60.0);
+        vA = tw * smoothstep(1.5, 6.0, depth) * (1.0 - smoothstep(70.0, 110.0, depth));
+        vTint = aTint;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: /* glsl */ `varying vec3 vTint; varying float vA;
+      void main(){ vec2 c = gl_PointCoord - 0.5; float d = length(c);
+        float a = (1.0 - smoothstep(0.18, 0.5, d)) * vA * 0.85;
+        if (a < 0.01) discard;
+        gl_FragColor = vec4(vTint * a, a);
         #include <colorspace_fragment>
-        #ifdef USE_FOG
-          float fogFactor = smoothstep(fogNear, fogFar, vFogDepth);
-          gl_FragColor.a *= 1.0 - fogFactor;
-        #endif
       }`,
   });
-  const floor = new THREE.Mesh(floorGeo, floorMat);
-  floor.renderOrder = -10;
-  floor.frustumCulled = false;
-  floor.userData.dispose = () => { floorGeo.dispose(); floorMat.dispose(); };
-  world.add(floor);
+  const stars = new THREE.Points(starGeo, starMat);
+  stars.renderOrder = -10;
+  stars.frustumCulled = false;
+  stars.userData.dispose = () => { starGeo.dispose(); starMat.dispose(); };
+  world.add(stars);
 
   // Floor lines: twin rail + ruler ticks + crosshair marks (one draw call).
   {
@@ -216,7 +240,7 @@ export async function createEngine({ canvas, track, projects, lowPower, onFallba
     origins.forEach((o) => cross(o.x, o.z, 1.1));
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-    const mat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.32, depthWrite: false });
+    const mat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.16, depthWrite: false });
     const lines = new THREE.LineSegments(geo, mat);
     lines.frustumCulled = false;
     lines.renderOrder = -9;
@@ -333,7 +357,7 @@ export async function createEngine({ canvas, track, projects, lowPower, onFallba
   // Big station labels on the floor next to each scene ("SCN 01 / 05").
   projects.forEach((p, i) => {
     const l = makeMonoLabel(`SCN ${p.index} / ${String(n).padStart(2, '0')}`, { height: 0.34 });
-    (l.material as THREE.MeshBasicMaterial).opacity = 0.7;
+    (l.material as THREE.MeshBasicMaterial).opacity = 0.42;
     l.rotation.x = -Math.PI / 2;
     l.position.set(origins[i].x + (i % 2 === 0 ? 2.4 : -2.4), FLOOR_Y + 0.01, origins[i].z + 2.6);
     world.add(l);
@@ -359,6 +383,7 @@ export async function createEngine({ canvas, track, projects, lowPower, onFallba
     fog.far = dist + 30;
     camera.aspect = aspect;
     renderer.setSize(width, height, false);
+    starMat.uniforms.uScale.value = renderer.getPixelRatio();
     placePortals();
     dirty = true;
   };
@@ -518,6 +543,7 @@ export async function createEngine({ canvas, track, projects, lowPower, onFallba
       quality++;
       renderer.setPixelRatio(Math.min(DPR_LEVELS[0], DPR_LEVELS[quality]));
       renderer.setSize(width, height, false);
+      starMat.uniforms.uScale.value = renderer.getPixelRatio();
       lowFx = true;
     } else if (avg > 45) {
       fallback('slow');
@@ -566,7 +592,9 @@ export async function createEngine({ canvas, track, projects, lowPower, onFallba
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
 
     // Connective tissue.
-    tunnelMat.opacity = 0.05 + 0.3 * pose.flight;
+    tunnelMat.opacity = 0.035 + 0.22 * pose.flight;
+    starMat.uniforms.uTime.value = time;
+    starMat.uniforms.uFlight.value = pose.flight;
     for (let g = 0; g < portals.length; g++) {
       const p = portals[g];
       const dpos = smoothSeg - p.at;
