@@ -17,6 +17,31 @@
 }
 .story .story-section { position: relative; }
 
+/* ── Chapter tokens (phase 4): every chapter is its own website. Wrappers in panat-story.tsx carry
+   data-chapter; each section paints its own full-bleed background on top, these are the shared values.
+   Use them as var(--ch-bg) etc. inside your chapter. ────────────────────────────────────────────────── */
+.story {
+  /* global palette names, so a transition can read the NEXT chapter's colours too */
+  --void: #07080b; --void-fg: #f2f2ee; --void-muted: #8b8f98;
+  --wendico: #5a14a0; --wendico-hi: #9838d8; --wendapply: #3558f8;
+  --cream: #f3e9d8; --chili: #c8321f; --turmeric: #e3a21a; --basil: #2f5d3a; --food-ink: #1b120c;
+}
+.story [data-chapter] { position: relative; background: var(--ch-bg); color: var(--ch-fg); }
+.story [data-chapter="software"] {
+  --ch-bg: var(--void); --ch-fg: var(--void-fg); --ch-muted: var(--void-muted); --ch-accent: var(--void-fg);
+  color-scheme: dark;
+}
+.story [data-chapter="founder"] {
+  --ch-bg: var(--wendico); --ch-fg: #fff; --ch-muted: rgba(255,255,255,.72); --ch-accent: #fff;
+  --ch-wendico: var(--wendico); --ch-wendico-hi: var(--wendico-hi); --ch-wendapply: var(--wendapply); --ch-black: #050506; --ch-white: #fff;
+}
+.story [data-chapter="restaurant"] {
+  --ch-bg: var(--cream); --ch-fg: var(--food-ink); --ch-muted: #6e5c4b; --ch-accent: var(--chili);
+  --ch-chili: var(--chili); --ch-turmeric: var(--turmeric); --ch-basil: var(--basil); --ch-ink: var(--food-ink);
+}
+/* No more lab paper inside the chapters: the blueprint grid belongs to the quote section only. */
+.story [data-chapter] .lab-grid { display: none; }
+
 /* The global reveal primitive (base.css + components/page-motion.tsx) must not double-hide story elements:
    inside .story, <StoryMotion /> alone owns [data-reveal]. */
 .js-motion .story [data-reveal] { opacity: 1; transform: none; }
