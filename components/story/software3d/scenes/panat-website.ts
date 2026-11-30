@@ -106,7 +106,7 @@ function makeLedWall(tex: THREE.Texture, opts: { width: number; height: number; 
     transparent: true,
     uniforms: {
       map: { value: tex }, uIn: { value: 0 }, uOut: { value: 0 }, uTime: { value: 0 }, uR: { value: Rad },
-      uInk: { value: new THREE.Color('#0a0c0e') },
+      uInk: { value: new THREE.Color('#e9ebee') },
     },
     vertexShader: /* glsl */ `attribute vec2 aLocal; attribute vec3 aCenter; attribute vec2 aSeed;
       uniform float uIn; uniform float uOut; uniform float uTime; uniform float uR;
@@ -178,9 +178,9 @@ const create: SceneFactory = async (ctx) => {
   group.add(grid);
   const gridMat = grid.material as THREE.ShaderMaterial;
 
-  const num = makeOutlinedText(project.index, { width: 10, stroke: 'rgba(10,12,14,.5)', lineWidth: 2.5, weight: 500 });
+  const num = makeOutlinedText(project.index, { width: 10, stroke: 'rgba(233,235,238,.5)', lineWidth: 2.5, weight: 500 });
   num.position.set(-sx * 3.4, 0.9, -6.5);
-  const numMat = wipeMaterial(num, new THREE.Color('#0a0c0e'));
+  const numMat = wipeMaterial(num, new THREE.Color('#e9ebee'));
   own.push(numMat);
   rig.add(num);
 
@@ -239,14 +239,14 @@ const create: SceneFactory = async (ctx) => {
   for (let i = 0; i <= 44; i++) { const x = L + (i / 44) * (Rr - L); segs.push([x, ry, 0, x, i % 4 === 0 ? ry - 0.2 : ry - 0.09, 0]); }
   // leader to the phone label
   segs.push([phoneHome.x, phoneHome.y - 1.35, phoneHome.z, phoneHome.x - sx * 0.7, -2.95, phoneHome.z]);
-  const lines = makeHairlines(segs, '#0a0c0e', 0.22);
+  const lines = makeHairlines(segs, '#e9ebee', 0.22);
   const lineCount = lines.geometry.getAttribute('position').count;
   const linesMat = lines.material as THREE.LineBasicMaterial;
   rig.add(lines);
 
   // ── crosshairs ─────────────────────────────────────────────────────────────
-  const crossA = makeCrosshair(0.6, '#0a0c0e', 0.65); crossA.position.set(gx(-1.92), gy(1.2), lettersHome.z + 0.01);
-  const crossB = makeCrosshair(0.6, '#0a0c0e', 0.65); crossB.position.set(gx(1.7), gy(-1.2), lettersHome.z + 0.01);
+  const crossA = makeCrosshair(0.6, '#e9ebee', 0.65); crossA.position.set(gx(-1.92), gy(1.2), lettersHome.z + 0.01);
+  const crossB = makeCrosshair(0.6, '#e9ebee', 0.65); crossB.position.set(gx(1.7), gy(-1.2), lettersHome.z + 0.01);
   // accent "you are here" mark on one tile of the wall (this very site, on its own wall)
   const here = makeCrosshair(0.5, accentHex, 1);
   const hereHome = { x: wallHome.x - sx * 2.55, y: wallHome.y + 1.55, z: wallHome.z + 0.95 };
@@ -264,9 +264,9 @@ const create: SceneFactory = async (ctx) => {
     return mesh;
   };
   const wallL = wallHome.x - WALL_W / 2, wallTop = wallHome.y + WALL_H / 2;
-  addLabel(`— ${project.index} / ${project.name}`, wallL, wallTop + 0.42, wallHome.z + 0.9, 0.3, 0, { color: '#ffffff', background: '#0a0c0e' });
+  addLabel(`— ${project.index} / ${project.name}`, wallL, wallTop + 0.42, wallHome.z + 0.9, 0.3, 0, { color: '#07080b', background: '#e9ebee' });
   addLabel('fig. 02 — hero · ruangsri.ch/panat', gx(-1.92), ry - 0.42, 0, 0.17, 0.05);
-  addLabel('P / R — extruded mark', gx(1.7) + 0.15, gy(-1.2) - 0.28, lettersHome.z, 0.17, 0.1, { color: '#ffffff', background: '#0a0c0e' });
+  addLabel('P / R — extruded mark', gx(1.7) + 0.15, gy(-1.2) - 0.28, lettersHome.z, 0.17, 0.1, { color: '#07080b', background: '#e9ebee' });
   addLabel('fig. 02b — mobile', phoneHome.x - sx * 0.75, -3.0, phoneHome.z, 0.15, 0.14, {}, sx > 0 ? 'left' : 'right');
   const hereLabel = addLabel('you are here', hereHome.x + 0.32, hereHome.y, hereHome.z, 0.17, 0.2, { color: '#ffffff', background: accentHex });
   const hereLabelDx = hereLabel.position.x - hereHome.x;

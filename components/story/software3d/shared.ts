@@ -1,14 +1,23 @@
 // Shared building blocks for the Software Projects 3D scenes (phase 3). Owned by the 3D engine helper.
 // Scene helpers may IMPORT these but not edit this file; put extra helpers inside your own scene file.
-// Notes (engine helper): the shader helpers honour scene fog (lab-paper depth fade along the rail) and write
-// sRGB output like the built-in materials, so colours match the CSS (#dfe7ec paper, iridescent stops).
-// Keep the visual language of the quote section: blueprint grid, hairlines, crosshair marks,
-// mono labels, giant outlined letters, one iridescent gradient.
+// Notes (engine helper): the shader helpers honour scene fog (depth fade into the void along the rail) and write
+// sRGB output like the built-in materials, so colours match the CSS (iridescent stops, chapter tokens).
+// Phase 4: the chapter is a DARK VOID (#07080b, see story-motion.css [data-chapter="software"]). All helpers
+// default to LIGHT ink (hairlines, outlined letters, mono labels); makeBlueprintGrid now draws a faint
+// star-dust backdrop instead of the paper grid (name kept for the scenes).
 import * as THREE from 'three';
 
 export const IRIS_STOPS = ['#6a5cff', '#39c8ff', '#7dff8a', '#ffe14d', '#ff5fa8', '#8b5cff'];
-export const INK = new THREE.Color('#0a0c0e');
-export const LAB = new THREE.Color('#dfe7ec');
+/** Light "ink" for hairlines/labels on the dark void (was #0a0c0e on paper in phase 3). */
+export const INK = new THREE.Color('#e9ebee');
+export const INK_CSS = '#e9ebee';
+/** The void: clear colour + fog colour of the chapter (CSS --void). */
+export const VOID = new THREE.Color('#07080b');
+export const VOID_CSS = '#07080b';
+/** Dark chip colour for mono labels with a light background, and device bodies. */
+export const CHIP_CSS = '#07080b';
+/** @deprecated phase 3 lab paper – kept for compatibility, now the void colour. */
+export const LAB = VOID;
 
 /** Frame-rate independent exponential smoothing. */
 export function damp(current: number, target: number, lambda: number, dt: number) {
@@ -26,7 +35,7 @@ const SANS = '"Inter", "Helvetica Neue", Arial, sans-serif';
  * stroke = outline colour; fill optional (default transparent).
  */
 export function makeOutlinedText(text: string, opts: { width: number; stroke?: string; fill?: string; lineWidth?: number; weight?: number; font?: 'sans' | 'mono'; opacity?: number } ) {
-  const { width, stroke = 'rgba(10,12,14,.55)', fill, lineWidth = 3, weight = 600, font = 'sans', opacity = 1 } = opts;
+  const { width, stroke = 'rgba(233,235,238,.5)', fill, lineWidth = 3, weight = 600, font = 'sans', opacity = 1 } = opts;
   const px = 360;
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
@@ -55,7 +64,7 @@ export function makeOutlinedText(text: string, opts: { width: number; stroke?: s
 
 /** Small mono label (e.g. "— 01 / Projects") as a plane. height in world units. */
 export function makeMonoLabel(text: string, opts: { height?: number; color?: string; background?: string } = {}) {
-  const { height = 0.28, color = '#0a0c0e', background } = opts;
+  const { height = 0.28, color = INK_CSS, background } = opts;
   const px = 64;
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d')!;
@@ -114,9 +123,14 @@ export function makeIridescentMaterial(opts: { opacity?: number; angle?: number;
   });
 }
 
-/** Blueprint grid plane: fine lines every `cell`, plus "+" marks every 5 cells. Light lab paper by default. */
+/**
+ * Backdrop plane behind a scene. Phase 3 drew the lab-paper blueprint grid here; phase 4 (dark void) draws a sparse,
+ * faint field of light star-dust specks (hashed per cell, slowly twinkling) with soft edges – no grid lines.
+ * Signature unchanged. `color` = speck colour (light by default), `cell` = speck spacing, `background` ignored.
+ * Animate twinkle by setting material.uniforms.uTime.value (optional; static is fine).
+ */
 export function makeBlueprintGrid(opts: { width: number; height: number; cell?: number; color?: string; background?: string; opacity?: number }) {
-  const { width, height, cell = 0.5, color = '#0a0c0e', background, opacity = 1 } = opts;
+  const { width, height, cell = 0.5, color = INK_CSS, opacity = 1 } = opts;
   const material = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -124,30 +138,36 @@ export function makeBlueprintGrid(opts: { width: number; height: number; cell?: 
     uniforms: {
       ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog),
       uSize: { value: new THREE.Vector2(width, height) },
-      uCell: { value: cell },
+      uCell: { value: cell * 1.6 },
       uColor: { value: new THREE.Color(color) },
-      uBg: { value: new THREE.Color(background ?? '#dfe7ec') },
-      uBgA: { value: background ? 1 : 0 },
       uOpacity: { value: opacity },
+      uTime: { value: 0 },
     },
     vertexShader: /* glsl */ `varying vec2 vUv;
       #include <fog_pars_vertex>
       void main(){ vUv = uv; vec4 mvPosition = modelViewMatrix * vec4(position,1.0); gl_Position = projectionMatrix * mvPosition;
         #include <fog_vertex>
       }`,
-    fragmentShader: /* glsl */ `uniform vec2 uSize; uniform float uCell; uniform vec3 uColor; uniform vec3 uBg; uniform float uBgA; uniform float uOpacity; varying vec2 vUv;
+    fragmentShader: /* glsl */ `uniform vec2 uSize; uniform float uCell; uniform vec3 uColor; uniform float uOpacity; uniform float uTime; varying vec2 vUv;
       #include <fog_pars_fragment>
-      float line(float x, float w){ float f = abs(fract(x - 0.5) - 0.5); return 1.0 - smoothstep(0.0, w * fwidth(x) * 1.5, f); }
-      void main(){ vec2 p = vUv * uSize / uCell;
-        float g = max(line(p.x, 1.0), line(p.y, 1.0)) * 0.12;
-        vec2 q = vUv * uSize / (uCell * 5.0); vec2 f = abs(fract(q + 0.5) - 0.5) * uCell * 5.0;
-        float plus = (step(f.x, 0.012) * step(f.y, 0.12) + step(f.y, 0.012) * step(f.x, 0.12)) > 0.0 ? 0.5 : 0.0;
-        float edge = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x) * smoothstep(0.0, 0.18, vUv.y) * smoothstep(1.0, 0.82, vUv.y);
-        float a = max(g, plus) * edge;
-        vec3 col = mix(uBg, uColor, a);
-        gl_FragColor = vec4(col, max(a, uBgA * edge) * uOpacity);
+      float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      void main(){ vec2 p = vUv * uSize / uCell; vec2 id = floor(p); vec2 f = fract(p) - 0.5;
+        float h = hash(id);
+        float keep = step(0.9, h);                                   // ~10 % of the cells carry a speck
+        vec2 o = (vec2(hash(id + 7.1), hash(id + 3.7)) - 0.5) * 0.6;   // jitter inside the cell
+        float r = length(f - o);
+        float px = fwidth(p.x);
+        float size = mix(0.02, 0.06, hash(id + 1.3));
+        float dotA = 1.0 - smoothstep(size, size + px * 1.5, r);
+        float tw = 0.55 + 0.45 * sin(uTime * (0.4 + h) + h * 40.0);
+        float edge = smoothstep(0.0, 0.22, vUv.x) * smoothstep(1.0, 0.78, vUv.x) * smoothstep(0.0, 0.22, vUv.y) * smoothstep(1.0, 0.78, vUv.y);
+        float a = dotA * keep * tw * edge * 0.5;
+        gl_FragColor = vec4(uColor, a * uOpacity);
         #include <colorspace_fragment>
-        #include <fog_fragment>
+        #ifdef USE_FOG
+          float fogFactor = smoothstep(fogNear, fogFar, vFogDepth);
+          gl_FragColor.a *= 1.0 - fogFactor;
+        #endif
       }`,
   });
   const mesh = new THREE.Mesh(new THREE.PlaneGeometry(width, height), material);
@@ -156,7 +176,7 @@ export function makeBlueprintGrid(opts: { width: number; height: number; cell?: 
 }
 
 /** Crosshair / registration mark (+ with a small circle) made of hairlines. */
-export function makeCrosshair(size = 0.5, color = '#0a0c0e', opacity = 0.6) {
+export function makeCrosshair(size = 0.5, color = INK_CSS, opacity = 0.6) {
   const s = size / 2;
   const pts: number[] = [-s, 0, 0, s, 0, 0, 0, -s, 0, 0, s, 0];
   const r = size * 0.22; const seg = 24;
@@ -173,7 +193,7 @@ export function makeCrosshair(size = 0.5, color = '#0a0c0e', opacity = 0.6) {
 }
 
 /** Straight hairlines (e.g. rulers, guides). points = [[x1,y1,z1,x2,y2,z2], …]. */
-export function makeHairlines(segments: number[][], color = '#0a0c0e', opacity = 0.25) {
+export function makeHairlines(segments: number[][], color = INK_CSS, opacity = 0.25) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(segments.flat(), 3));
   const material = new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
@@ -188,7 +208,7 @@ export function makeHairlines(segments: number[][], color = '#0a0c0e', opacity =
  * Returns a group whose child named "screen" carries the texture.
  */
 export function makeDevice(kind: 'browser' | 'laptop' | 'phone', texture: THREE.Texture, opts: { width: number; aspect: number; body?: string; lowPower?: boolean }) {
-  const { width, aspect, body = '#0a0c0e', lowPower = false } = opts;
+  const { width, aspect, body = '#16181d', lowPower = false } = opts;
   const h = width / aspect;
   const group = new THREE.Group();
   const disposables: { dispose: () => void }[] = [];

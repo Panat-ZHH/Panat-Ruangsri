@@ -65,7 +65,7 @@ const create: SceneFactory = async (ctx) => {
   grid.position.set(0, 0, -8);
   group.add(grid);
   const gridMat = grid.material as T.ShaderMaterial;
-  const num = makeOutlinedText(project.index, { width: 12.5, stroke: 'rgba(10,12,14,.42)', lineWidth: 2.5, weight: 700 });
+  const num = makeOutlinedText(project.index, { width: 12.5, stroke: 'rgba(233,235,238,.42)', lineWidth: 2.5, weight: 700 });
   num.position.set(-1.6, 0.6, -6.4);
   rig.add(num);
   const numMat = num.material as T.MeshBasicMaterial;
@@ -86,7 +86,7 @@ const create: SceneFactory = async (ctx) => {
   rig.add(table);
   const TABLE_POS = [-0.35, -1.5, -0.3] as const;
   const slabGeo = new THREE.BoxGeometry(MW + 0.22, MH + 0.22, 0.16);
-  const slabMat = new THREE.MeshStandardMaterial({ color: '#0a0c0e', metalness: 0.4, roughness: 0.5 });
+  const slabMat = new THREE.MeshStandardMaterial({ color: '#16181d', metalness: 0.4, roughness: 0.5 });
   const slab = new THREE.Mesh(slabGeo, slabMat);
   slab.position.z = -0.085;
   table.add(slab);
@@ -102,7 +102,7 @@ const create: SceneFactory = async (ctx) => {
   const FW = MW + 1.4, FH = MH + 1.4;
   const frame = makeCanvasPlane(THREE, FW, FH, lowPower ? 110 : 150, (g, W, H) => {
     const s = W / FW; const mx = (FW - MW) / 2 * s, my = (FH - MH) / 2 * s;
-    g.strokeStyle = 'rgba(10,12,14,.55)'; g.fillStyle = '#0a0c0e'; g.lineWidth = 1.5;
+    g.strokeStyle = 'rgba(233,235,238,.55)'; g.fillStyle = '#e9ebee'; g.lineWidth = 1.5;
     g.strokeRect(mx - 0.32 * s, my - 0.32 * s, W - 2 * mx + 0.64 * s, H - 2 * my + 0.64 * s);
     g.font = `500 ${Math.round(0.15 * s)}px ${MONO}`; g.textAlign = 'center'; g.textBaseline = 'middle';
     const cols = 'ABCDEFGH', rows = 5;
@@ -141,7 +141,7 @@ const create: SceneFactory = async (ctx) => {
   const pinMat = new THREE.MeshStandardMaterial({ metalness: 0.1, roughness: 0.45 });
   const pins = new THREE.InstancedMesh(pinGeo, pinMat, AGENTS);
   pins.frustumCulled = false;
-  const ink = new THREE.Color('#0a0c0e');
+  const ink = new THREE.Color('#e9ebee');
   for (let i = 0; i < AGENTS; i++) pins.setColorAt(i, i < PATHS.length ? accent : ink);
   table.add(pins);
   own.push(pinGeo, pinMat);
@@ -210,7 +210,7 @@ const create: SceneFactory = async (ctx) => {
     const a0 = (i / GS) * Math.PI * 2, a1 = ((i + 1) / GS) * Math.PI * 2;
     guideSegs.push([Math.cos(a0) * (R0 - 0.1), Math.sin(a0) * (R0 - 0.1), -0.25, Math.cos(a1) * (R0 - 0.1), Math.sin(a1) * (R0 - 0.1), -0.25]);
   }
-  const guide = makeHairlines(guideSegs, '#0a0c0e', 0.45);
+  const guide = makeHairlines(guideSegs, '#e9ebee', 0.45);
   voice.add(guide);
   const guideMat = guide.material as T.LineBasicMaterial;
   const voiceLabel = makeMonoLabel('fig. 04.3 — voice · DE / EN', { height: 0.15 });
@@ -221,18 +221,18 @@ const create: SceneFactory = async (ctx) => {
   const title = makeMonoLabel(`— ${project.index} / ${project.name}`, { height: 0.24 });
   title.position.set(-3.9 + (title.geometry as T.PlaneGeometry).parameters.width / 2, 3.0, 0.2);
   rig.add(title);
-  const status = makeMonoLabel('● 24/7 · background agents', { height: 0.17, color: '#0a0c0e' });
+  const status = makeMonoLabel('● 24/7 · background agents', { height: 0.17, color: '#e9ebee' });
   status.position.set(3.3 - (status.geometry as T.PlaneGeometry).parameters.width / 2, 3.0, 0.2);
   rig.add(status);
-  const guides = makeHairlines([[-3.9, 2.75, 0.2, 3.3, 2.75, 0.2], [-3.9, 2.75, 0.2, -3.9, 2.45, 0.2], [3.3, 2.75, 0.2, 3.3, 2.45, 0.2]], '#0a0c0e', 0.35);
+  const guides = makeHairlines([[-3.9, 2.75, 0.2, 3.3, 2.75, 0.2], [-3.9, 2.75, 0.2, -3.9, 2.45, 0.2], [3.3, 2.75, 0.2, 3.3, 2.45, 0.2]], '#e9ebee', 0.35);
   rig.add(guides);
   const guidesMat = guides.material as T.LineBasicMaterial;
   const accentBar = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.05), new THREE.MeshBasicMaterial({ color: accentCss, transparent: true, toneMapped: false }));
   accentBar.position.set(-3.9 + 0.45, 2.75, 0.21);
   rig.add(accentBar);
   own.push(accentBar.geometry, accentBar.material as T.Material);
-  const markA = makeCrosshair(0.5, '#0a0c0e', 0.6); markA.position.set(4.0, 1.9, -2.2); rig.add(markA);
-  const markB = makeCrosshair(0.34, '#0a0c0e', 0.5); markB.position.set(-4.6, -2.7, -1.6); rig.add(markB);
+  const markA = makeCrosshair(0.5, '#e9ebee', 0.6); markA.position.set(4.0, 1.9, -2.2); rig.add(markA);
+  const markB = makeCrosshair(0.34, '#e9ebee', 0.5); markB.position.set(-4.6, -2.7, -1.6); rig.add(markB);
   const fadeMats: (T.Material & { opacity: number })[] = [
     title.material as T.MeshBasicMaterial, status.material as T.MeshBasicMaterial, listLabel.material as T.MeshBasicMaterial,
     voiceLabel.material as T.MeshBasicMaterial, markA.material as T.LineBasicMaterial, markB.material as T.LineBasicMaterial,

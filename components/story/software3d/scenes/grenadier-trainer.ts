@@ -55,7 +55,7 @@ const create: SceneFactory = async (ctx) => {
   group.add(grid);
   const gridMat = grid.material as T.ShaderMaterial;
 
-  const num = makeOutlinedText(project.index, { width: 12.5, stroke: 'rgba(10,12,14,.42)', lineWidth: 2.5, weight: 700 });
+  const num = makeOutlinedText(project.index, { width: 12.5, stroke: 'rgba(233,235,238,.42)', lineWidth: 2.5, weight: 700 });
   num.position.set(2.6, 0.5, -6.2);
   rig.add(num);
   const numMat = num.material as T.MeshBasicMaterial;
@@ -116,7 +116,7 @@ const create: SceneFactory = async (ctx) => {
   const contourMat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
-    uniforms: { uReveal: { value: 0 }, uOpacity: { value: 0.55 }, uColor: { value: new THREE.Color('#0a0c0e') } },
+    uniforms: { uReveal: { value: 0 }, uOpacity: { value: 0.55 }, uColor: { value: new THREE.Color('#e9ebee') } },
     vertexShader: /* glsl */ `attribute float aR; attribute float aW; varying float vR; varying float vW;
       void main(){ vR = aR; vW = aW; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
     fragmentShader: /* glsl */ `uniform float uReveal; uniform float uOpacity; uniform vec3 uColor; varying float vR; varying float vW;
@@ -160,7 +160,7 @@ const create: SceneFactory = async (ctx) => {
   terrain.add(route);
   own.push(routeGeo, routeMat);
   const headGeo = new THREE.SphereGeometry(0.09, lowPower ? 10 : 16, lowPower ? 8 : 12);
-  const headMat = new THREE.MeshBasicMaterial({ color: '#0a0c0e', toneMapped: false });
+  const headMat = new THREE.MeshBasicMaterial({ color: '#e9ebee', toneMapped: false });
   const head = new THREE.Mesh(headGeo, headMat);
   terrain.add(head);
   own.push(headGeo, headMat);
@@ -193,10 +193,10 @@ const create: SceneFactory = async (ctx) => {
     const a0 = (i / CIRC) * Math.PI * 2, a1 = ((i + 1) / CIRC) * Math.PI * 2;
     tickSegs.push([Math.sin(a0) * (R - 0.2), Math.cos(a0) * (R - 0.2), 0, Math.sin(a1) * (R - 0.2), Math.cos(a1) * (R - 0.2), 0]);
   }
-  const ticks = makeHairlines(tickSegs, '#0a0c0e', 0.5);
+  const ticks = makeHairlines(tickSegs, '#e9ebee', 0.5);
   ring.add(ticks);
   const ticksMat = ticks.material as T.LineBasicMaterial;
-  const hand = makeHairlines([[0, -0.35, 0, 0, R - 0.25, 0]], '#0a0c0e', 0.8);
+  const hand = makeHairlines([[0, -0.35, 0, 0, R - 0.25, 0]], '#e9ebee', 0.8);
   hand.position.z = 0.01;
   ring.add(hand);
   const handMat = hand.material as T.LineBasicMaterial;
@@ -247,7 +247,7 @@ const create: SceneFactory = async (ctx) => {
     [-2.95, -3.05, 1.2, -2.95, -2.8, 1.2],
     ...crosshairSegments(5.1, 2.6, -1.2, 0.5),
     ...crosshairSegments(0.55, 0.05, -2.18, 0.36),
-  ], '#0a0c0e', 0.45);
+  ], '#e9ebee', 0.45);
   rig.add(guides);
   const guidesMat = guides.material as T.LineBasicMaterial;
   const fadeMats: (T.Material & { opacity: number })[] = [
