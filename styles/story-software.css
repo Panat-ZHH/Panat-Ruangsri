@@ -131,6 +131,7 @@
   & .sw-shot__bar i { width: 7px; height: 7px; border: 1px solid rgba(242,242,238,.3); border-radius: 50%; }
   & .sw-shot__bar span { margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   & .sw-shot__view { aspect-ratio: 16 / 10; }
+  & .sw-shot--back img { object-fit: contain; object-position: center; }
   & .sw-shot--back { top: -2%; right: 0; width: 54%; aspect-ratio: 16 / 10; opacity: .7; transform: rotateY(-10deg) rotateX(4deg) translateZ(-160px); }
   & .sw-media__set.has-alt .sw-shot--main { top: 16%; width: 78%; }
   & .sw-shot--phone { right: 4%; bottom: -6%; width: 17%; padding: 3px; border-radius: 16px; background: #15171c; transform: rotateY(-10deg) rotateX(4deg) translateZ(120px); }

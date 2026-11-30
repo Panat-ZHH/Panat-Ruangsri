@@ -342,7 +342,7 @@ export default function SoftwareSection() {
     <section className="story-section story-section--software" id="story-software" data-chapter="software" data-scene aria-labelledby="story-software-title">
       <div className="sw-intro" data-scene>
         <div className="sw-void" aria-hidden="true" />
-        <span className="sw-intro__ghost" aria-hidden="true">{pad(COUNT)}</span>
+        <span className="sw-intro__ghost" aria-hidden="true" data-clip-ok="">{pad(COUNT)}</span>
 
         <div className="sw-intro__head">
           <h2 id="story-software-title" className="sw-heading" data-reveal="lines">

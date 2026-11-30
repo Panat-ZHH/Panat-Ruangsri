@@ -5,7 +5,7 @@
 //   components/story/founder/wendapply-case.tsx  (styles/story-wendapply.css) – owner: helper p5-wendapply
 // The Wendico pin ends with the WendApply blue rising from the bottom, so #story-wendapply (own blue background)
 // follows seamlessly. This shell + the chapter intro + styles/story-founder.css belong to p5-wendico. The phase-4
-// version is kept for reference in components/story/founder/legacy-founder-section.txt (not compiled).
+// version is kept for reference in research/legacy/legacy-founder-section.txt (not compiled).
 // Facts: research/STORY-FACTS.md + PLAN-PHASE5.md only. Always credit Tim Biedermann (Wendico co-founder; WendApply
 // made together with him).
 import WendicoCase from '@/components/story/founder/wendico-case';

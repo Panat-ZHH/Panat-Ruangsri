@@ -224,7 +224,7 @@
 /* the seam keeps travelling sideways through the hold, so the two fields are never frozen */
 .story .story-transition--collide .st-collide__field--b { right: -6vw; width: calc(50% + 6vw); padding-right: calc(var(--story-pad) + 6vw); translate: calc(var(--hd, 0) * -6vw) 0; }
 .story .story-transition--collide .st-collide__bar { translate: calc(var(--hd, 0) * -6vw) 0; }
-.story .st-collide__index { display: block; color: #050506; font-size: min(46vw, 70lvh); font-weight: 900; line-height: .76; letter-spacing: -.08em;
+.story .st-collide__index { display: block; color: #050506; font-size: min(40vw, 60lvh); font-weight: 900; line-height: .76; letter-spacing: -.08em;
   transform: translate3d(calc(var(--sx) * -40vw), 0, 0) scale(calc(1.6 - var(--st) * .6)); opacity: calc(var(--st) * (1 - var(--sx))); }
 .story .st-collide__label { display: flex; gap: .24em; margin-top: -.3em; color: #fff; font-size: clamp(36px, 6.6vw, 118px); font-weight: 900; line-height: .9; letter-spacing: -.03em; }
 .story .st-collide__label span { display: block; background: #050506; padding: .06em .12em .02em;

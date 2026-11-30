@@ -45,7 +45,7 @@ function Blinds({ index, label }: { index: string; label: string }) {
       </div>
       <div className="st-blinds__void">
         <span className="st-stars" />
-        <span className="st-blinds__ghost">{index}</span>
+        <span className="st-blinds__ghost" aria-hidden="true" data-clip-ok="">{index}</span>
         <div className="st-blinds__copy">
           <span className="st-blinds__label">{label}</span>
         </div>

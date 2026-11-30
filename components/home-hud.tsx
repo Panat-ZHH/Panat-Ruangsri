@@ -50,6 +50,9 @@ const sections = [
   { label: 'Quote', at: 7.5 },
 ];
 
+// /panat: the story chapters after the quote get their own ruler label instead of staying on "Quote".
+const chapterLabels: Record<string, string> = { software: 'Software Projects', founder: 'Founder & CEO', restaurant: 'Restaurant' };
+
 /** Ruler at the left edge showing the scroll position within the homepage. */
 export function ScrollRuler() {
   const rulerRef = useRef<HTMLDivElement>(null);
@@ -66,7 +69,11 @@ export function ScrollRuler() {
     let range = 1;
     let travel = 0;
     let active = -1;
+    let chapters: { top: number; label: string; light: boolean }[] = [];
     const measure = () => {
+      chapters = Array.from(main.querySelectorAll<HTMLElement>('.story-chapter[data-chapter]'))
+        .map((el) => ({ top: el.getBoundingClientRect().top + window.scrollY, label: chapterLabels[el.dataset.chapter ?? ''] ?? '', light: el.dataset.chapter === 'restaurant' }))
+        .filter((chapter) => chapter.label);
       viewport = hero.clientHeight || window.innerHeight;
       range = Math.max(1, main.offsetHeight - viewport);
       travel = ruler.clientHeight;
@@ -82,12 +89,15 @@ export function ScrollRuler() {
       const distance = top / viewport;
       let next = 0;
       sections.forEach((section, index) => { if (distance >= section.at - 0.5) next = index; });
+      const probe = window.scrollY + viewport * 0.5;
+      chapters.forEach((chapter, index) => { if (probe >= chapter.top) next = sections.length + index; });
       if (next !== active) {
         active = next;
-        label.textContent = sections[next].label;
+        label.textContent = next >= sections.length ? chapters[next - sections.length].label : sections[next].label;
       }
       // Same curve as the quote's fade: the pale sheet is mostly opaque from here on.
-      ruler.dataset.tone = distance > 7.45 ? 'light' : 'dark';
+      const chapter = next >= sections.length ? chapters[next - sections.length] : null;
+      ruler.dataset.tone = chapter ? (chapter.light ? 'light' : 'dark') : distance > 7.45 ? 'light' : 'dark';
       ruler.dataset.end = String(top > range + viewport * 0.12);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };

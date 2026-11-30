@@ -140,11 +140,11 @@ export default function WendApplyCase() {
             <section className="wa-beat wa-beat--team" data-b="4" aria-labelledby="wa-team-title">
               <p className="wa-eyebrow mono wa-k" style={{ ['--k' as string]: 0 }}>05 · Team &amp; role</p>
               <h4 id="wa-team-title" className="wa-role wa-k" style={{ ['--k' as string]: 1 }}>
-                Co-founder<span className="wa-role__sep"> · </span>
+                Co-founder,<span className="wa-role__sep"> </span>
                 <span className="wa-role__rest">product owner &amp; lead developer.</span>
               </h4>
               <p className="wa-body wa-body--team wa-k" style={{ ['--k' as string]: 2 }}>
-                Made together with <strong>Tim Biedermann</strong>. Developed by Wendico in Kleinandelfingen, starting in the canton of Zurich.
+                Made together with <strong>Tim Biedermann</strong>. Developed by Wendico in the Zürcher Weinland, starting in the canton of Zurich.
               </p>
               <p className="wa-stack mono wa-k" style={{ ['--k' as string]: 3 }}>
                 {WA_STACK.map((s) => <span key={s}>{s}</span>)}
