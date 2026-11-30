@@ -1,20 +1,19 @@
 'use client';
-// Software Projects – first chapter of the /panat scroll story (phase 3, owned by the section helper).
+// Software Projects – first chapter of the /panat scroll story (phase 4 overview layer, owned by p4-software).
 //
+// Look: dark void (#07080b), white type, one accent per project. NO paper grid in this chapter.
 // Layout
-//   1. .sw-intro – cinematic opener (label, "Things I built." on black bars, lede, contents row).
+//   1. .sw-intro – opener: huge "Things I built." on the dark, an asymmetric numbered index on the right.
 //   2. .sw3d[data-sw3d-track][data-scene] – 5 × 180lvh track with a sticky 100lvh stage: the WebGL canvas
-//      (SoftwareCanvas, flies from scene to scene) behind a DOM overlay that carries ALL real text.
-//      Project i is active while --progress-pin · 5 ∈ [i, i + 1] (same maths as the engine).
+//      (SoftwareCanvas, flies from scene to scene, untouched here) behind a DOM overview per project:
+//      huge name, one line, 2–3 facts, max 5 mono chips, live / repo link or a private badge, credit.
+//      Project i is active while --progress-pin · 5 ∈ [i, i + 1] (same maths as the engine). The overview is
+//      hidden during the camera fly-through around each boundary.
 //   3. 2D fallback: when the canvas sets data-sw3d="off" (mobile, coarse pointer, reduced motion, no WebGL …)
-//      or the media query says no pinning, the same DOM renders as five premium cards (styles/story-software.css).
-//
-// The small hook below only flips data-state on the five projects (so CSS can run time-based reveals and the
-// stats can count up) and handles the HUD ticks / keyboard focus. Everything continuous (progress bar, drift)
-// comes from --progress-pin in CSS.
+//      or the media query says no pinning, the same DOM renders as five dark stacked spreads.
 import Image from 'next/image';
 import { useEffect, useRef, type CSSProperties } from 'react';
-import { storyProjects, type StoryProject, type StoryStat } from '@/data/story-projects';
+import { storyProjects, type StoryProject } from '@/data/story-projects';
 import SoftwareCanvas from '@/components/story/software3d/software-canvas';
 import { useSmoothScroll } from '@/components/smooth-scroll';
 
@@ -44,40 +43,22 @@ function Lock() {
   );
 }
 
-function LinkButton({ href, label, kind }: { href: string; label: string; kind: 'live' | 'repo' }) {
+function LinkOut({ href, label, kind }: { href: string; label: string; kind: 'live' | 'repo' }) {
   return (
-    <a className={`sw-btn sw-btn--${kind}`} href={href} target="_blank" rel="noopener noreferrer">
-      <span className="sw-btn__fill" aria-hidden="true" />
-      <span className="sw-btn__kind">{kind === 'live' ? 'Live' : 'Code'}</span>
-      <span className="sw-btn__label">{label}</span>
+    <a className={`sw-link sw-link--${kind}`} href={href} target="_blank" rel="noopener noreferrer">
+      <span className="sw-link__kind">{kind === 'live' ? 'Live' : 'Code'}</span>
+      <span className="sw-link__label">{label}</span>
       <Arrow />
       <span className="visually-hidden"> (opens in a new tab)</span>
     </a>
   );
 }
 
-/** Server-rendered with the final value (SEO, no-JS); the hook counts it up from 0 when the project activates. */
-function Stat({ stat, k }: { stat: StoryStat; k: number }) {
-  return (
-    <div className="sw-stat" style={{ '--k': k } as CSSProperties}>
-      <dt>{stat.label}</dt>
-      <dd>
-        {stat.prefix && <span className="sw-stat__affix">{stat.prefix}</span>}
-        <span className="sw-stat__num" data-count={stat.value}>{stat.value}</span>
-        {stat.suffix && <span className="sw-stat__affix">{stat.suffix}</span>}
-      </dd>
-    </div>
-  );
-}
-
 function ProjectMedia({ project }: { project: StoryProject }) {
-  const host = project.live ? project.live.href.replace(/^https:\/\/(www\.)?/, '') : `${project.slug} · ${project.repo ? 'demo' : 'demo data'}`;
+  const host = project.live ? project.live.href.replace(/^https:\/\/(www\.)?/, '') : `${project.slug} · demo data`;
   return (
     <figure className="sw-media" aria-hidden="true">
       <span className="sw-media__ghost">{project.index}</span>
-      <span className="sw-media__iris"><span /></span>
-      <span className="sw-media__cross sw-media__cross--a" />
-      <span className="sw-media__cross sw-media__cross--b" />
       <div className={`sw-media__set${project.alt ? ' has-alt' : ''}${project.phone ? ' has-phone' : ''}`}>
         {project.alt && (
           <div className="sw-shot sw-shot--back">
@@ -98,53 +79,58 @@ function ProjectMedia({ project }: { project: StoryProject }) {
           </div>
         )}
       </div>
-      <figcaption className="sw-media__cap">
-        <span>Fig. {project.index}</span>
-        <span className="sw-media__rule" />
-        <span>{project.alt || project.phone ? `${1 + (project.alt ? 1 : 0) + (project.phone ? 1 : 0)} views` : 'App screens'}</span>
-      </figcaption>
     </figure>
   );
 }
 
 function Project({ project, order, onFocusProject }: { project: StoryProject; order: number; onFocusProject: (i: number) => void }) {
   const titleId = `story-software-${project.slug}-title`;
-  const stats: StoryStat[] = [...(project.stats ?? []), { value: project.stack.length, label: 'tools in the stack' }];
+  const { overview } = project;
   return (
     <li
       className="sw-proj"
       id={`story-software-${project.slug}`}
       data-side={order % 2 === 0 ? 'left' : 'right'}
       data-state={order === 0 ? 'active' : 'after'}
-      style={{ '--i': order, '--accent': project.accent ?? '#0a0c0e' } as CSSProperties}
+      style={{ '--i': order, '--accent': project.accent ?? '#f2f2ee', '--chars': Math.max(...overview.nameLines.map((line) => line.length)) } as CSSProperties}
       onFocus={() => onFocusProject(order)}
     >
       <article className="sw-proj__text" aria-labelledby={titleId}>
         <p className="sw-proj__kicker">
           <span className="sw-proj__index">{project.index}</span>
           <span>{project.kind}</span>
-          <span className="sw-proj__rule" aria-hidden="true" />
-          <span>{project.year}</span>
+          <span className="sw-proj__year">{project.year}</span>
         </p>
-        <h3 id={titleId} className="sw-proj__title"><span>{project.name}</span></h3>
-        <p className="sw-proj__lead">{project.oneLiner}</p>
-        <p className="sw-proj__desc">{project.description}</p>
+        <h3 id={titleId} className="sw-proj__name">
+          {overview.nameLines.map((line, k) => (
+            <span key={line} className="sw-proj__name-line" style={{ '--k': k } as CSSProperties}>
+              <span>{line}</span>{k < overview.nameLines.length - 1 ? ' ' : ''}
+            </span>
+          ))}
+        </h3>
+        {overview.credit && <p className="sw-proj__credit">{overview.credit}</p>}
+        <p className="sw-proj__line">{overview.line}</p>
 
-        <dl className="sw-stats">
-          {stats.map((stat, k) => <Stat key={stat.label} stat={stat} k={k} />)}
+        <dl className="sw-facts">
+          {overview.facts.map((fact, k) => (
+            <div key={fact.label} className="sw-fact" style={{ '--k': k } as CSSProperties}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
         </dl>
 
         <ul className="sw-chips" aria-label={`${project.name} stack`}>
-          {project.stack.map((item, k) => <li key={item} style={{ '--k': k } as CSSProperties}>{item}</li>)}
+          {overview.chips.slice(0, 5).map((item, k) => <li key={item} style={{ '--k': k } as CSSProperties}>{item}</li>)}
         </ul>
 
         <div className="sw-proj__links">
-          {project.live && <LinkButton href={project.live.href} label={project.live.label} kind="live" />}
-          {project.repo && <LinkButton href={project.repo.href} label={project.repo.label} kind="repo" />}
+          {project.live && <LinkOut href={project.live.href} label={project.live.label} kind="live" />}
+          {project.repo && <LinkOut href={project.repo.href} label={project.repo.label} kind="repo" />}
           {!project.repo && project.repoNote && (
             <span className="sw-lock"><Lock />{project.repoNote}</span>
           )}
-          <span className="sw-proj__role">{project.role}</span>
+          {overview.note && <span className="sw-proj__note">{overview.note}</span>}
         </div>
       </article>
       <ProjectMedia project={project} />
@@ -152,7 +138,7 @@ function Project({ project, order, onFocusProject }: { project: StoryProject; or
   );
 }
 
-/** Active-project state, stat count-up, HUD ticks and focus handling for the pinned track. */
+/** Active-project state, HUD ticks and focus handling for the pinned track. */
 function useTrack() {
   const trackRef = useRef<HTMLDivElement>(null);
   const smooth = useSmoothScroll();
@@ -189,29 +175,6 @@ function useTrack() {
     const items = Array.from(track.querySelectorAll<HTMLElement>('.sw-proj'));
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0, measureFrame = 0, active = -1;
-    const counters = new Map<HTMLElement, number>();
-
-    const countUp = (item: HTMLElement) => {
-      if (reduced.matches) return;
-      item.querySelectorAll<HTMLElement>('[data-count]').forEach((el, k) => {
-        const node = el.firstChild as Text | null;
-        const target = Number(el.dataset.count);
-        if (!node || !Number.isFinite(target)) return;
-        cancelAnimationFrame(counters.get(el) ?? 0);
-        const start = performance.now() + 260 + k * 90;
-        const duration = target > 100 ? 1300 : 900;
-        node.data = '0';
-        const step = (now: number) => {
-          const t = Math.min(1, Math.max(0, (now - start) / duration));
-          const eased = 1 - Math.pow(1 - t, 4);
-          // Write the text node (characterData), so StoryMotion's childList observer is not triggered.
-          node.data = String(Math.round(target * eased));
-          if (t < 1) counters.set(el, requestAnimationFrame(step)); else counters.delete(el);
-        };
-        counters.set(el, requestAnimationFrame(step));
-      });
-    };
-
     // Text is hidden while the camera is mid fly-through (FLIGHT_OUT before → FLIGHT_IN after a project boundary), so
     // the outgoing scene can sweep across the column without fighting the copy; the next reveal starts as the camera
     // settles. Ticks, veil side and accent still follow the segment.
@@ -234,7 +197,6 @@ function useTrack() {
         const state = i === show ? 'active' : i < next ? 'before' : i > next ? 'after' : late ? 'after' : 'before';
         if (item.dataset.state === state) return;
         item.dataset.state = state;
-        if (state === 'active') countUp(item);
       });
     };
 
@@ -251,15 +213,14 @@ function useTrack() {
     };
     const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
 
-    // Fallback cards: count up once when a card scrolls into view.
+    // Fallback spreads: reveal once when a spread scrolls into view.
     const io = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting || geo.current.pinned) continue;
         io.unobserve(entry.target);
         (entry.target as HTMLElement).dataset.state = 'seen';
-        countUp(entry.target as HTMLElement);
       }
-    }, { threshold: 0.35 });
+    }, { threshold: 0.2 });
 
     const measure = () => {
       measureFrame = 0;
@@ -274,7 +235,7 @@ function useTrack() {
       } else {
         if (wasPinned || active === -1) {
           active = -1; shown = -2;
-          // Reduced motion: everything final at once. Otherwise reveal + count up when a card enters.
+          // Reduced motion: everything final at once. Otherwise reveal when a spread enters.
           items.forEach((item) => {
             item.dataset.state = reduced.matches ? 'seen' : 'static';
             if (!reduced.matches) io.observe(item);
@@ -297,7 +258,6 @@ function useTrack() {
     reduced.addEventListener('change', scheduleMeasure);
     return () => {
       cancelAnimationFrame(frame); cancelAnimationFrame(measureFrame);
-      counters.forEach((id) => cancelAnimationFrame(id));
       ro.disconnect(); mo.disconnect(); io.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', scheduleMeasure);
@@ -312,17 +272,17 @@ export default function SoftwareSection() {
   const { trackRef, goTo, onFocusProject } = useTrack();
 
   return (
-    <section className="story-section story-section--software" id="story-software" data-scene aria-labelledby="story-software-title">
+    <section className="story-section story-section--software" id="story-software" data-chapter="software" data-scene aria-labelledby="story-software-title">
       <div className="sw-intro" data-scene>
-        <div className="lab-grid lab-grid--light" aria-hidden="true" />
+        <div className="sw-void" aria-hidden="true" />
         <span className="sw-intro__ghost" aria-hidden="true">{pad(COUNT)}</span>
-        <div className="sw-intro__iris" aria-hidden="true"><span /></div>
+
+        <p className="sw-label"><span className="sw-label__index">01</span><span>Software Projects</span><span className="sw-label__rule" aria-hidden="true" /><span>2026</span></p>
 
         <div className="sw-intro__head">
-          <p className="sw-label"><span className="sw-label__index">01</span>— Software Projects</p>
           <h2 id="story-software-title" className="sw-heading" data-reveal="lines">
-            <span className="line"><span className="sw-hl">Things I</span></span>
-            <span className="line"><span className="sw-hl">built.</span></span>
+            <span className="line"><span>Things I</span></span>
+            <span className="line"><span>built<span className="sw-heading__dot">.</span></span></span>
           </h2>
           <p className="sw-intro__lede" data-reveal="rise" data-delay="200">
             Five projects from 2026, from an application cockpit for pupils to my own AI assistant. Real screenshots, real stacks.
@@ -341,7 +301,7 @@ export default function SoftwareSection() {
               </li>
             ))}
           </ol>
-          <p className="sw-contents__cue" aria-hidden="true"><span>Scroll to fly through</span><i /></p>
+          <p className="sw-contents__cue" aria-hidden="true"><i /><span>Scroll to fly through</span></p>
         </nav>
       </div>
 
@@ -354,7 +314,7 @@ export default function SoftwareSection() {
         style={{ '--sw-count': COUNT, '--sw-accent': storyProjects[0].accent } as CSSProperties}
       >
         <div className="sw3d__stage">
-          <div className="sw3d__paper" aria-hidden="true"><div className="lab-grid lab-grid--light" /></div>
+          <div className="sw3d__paper" aria-hidden="true"><div className="sw-void" /></div>
           <SoftwareCanvas />
           <div className="sw3d__veil" aria-hidden="true" />
 
