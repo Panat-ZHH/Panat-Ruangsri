@@ -173,7 +173,6 @@
 .story .st-blinds__index { display: block; width: fit-content; padding: .05em .07em 0 .02em; color: #fff; background: #000;
   font-size: min(40vw, 66lvh); font-weight: 500; line-height: .8; letter-spacing: -.07em;
   transform: translate3d(0, calc(var(--close) * -9%), 0); }
-.story .st-blinds__kicker { margin-top: 18px; font: 400 13px/1 var(--font-mono); color: #2b3138; }
 .story .st-blinds__slats { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: repeat(10, 1fr); pointer-events: none; }
 .story .st-blinds__slat { position: relative; display: block; margin-bottom: -1px; background: var(--void);
   --k: clamp(0, var(--close) * 1.63 - var(--i) * .07, 1);
@@ -191,11 +190,7 @@
   opacity: calc(1 - var(--leave) * 1.1); }
 .story .st-blinds__copy { position: absolute; left: var(--story-pad); bottom: clamp(70px, 14lvh, 150px); display: grid; gap: 18px; max-width: min(640px, 84vw);
   transform: translate3d(calc((1 - var(--open)) * -40px), calc(var(--leave) * -26lvh), 0); opacity: calc(1 - var(--leave) * 1.4); }
-.story .st-blinds__meta { color: var(--void-muted); font: 400 12px/1 var(--font-mono); }
 .story .st-blinds__label { font-size: clamp(44px, 7.4vw, 128px); font-weight: 500; line-height: .92; letter-spacing: -.05em; }
-.story .st-blinds__list { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; color: var(--void-muted); font: 400 12px/1.4 var(--font-mono); }
-.story .st-blinds__list li { display: flex; gap: 8px; opacity: clamp(0, var(--open) * 5 - 1.5 - var(--i) * .6, 1); }
-.story .st-blinds__list li span { color: var(--void-fg); }
 
 /* ── 02 collide: dark void → Wendico / WendApply colour fields (quantised, snappy) ────────────────────────── */
 .story .story-transition--collide {
@@ -274,9 +269,6 @@
 .story .st-stamp__sticker--a { --r: -7deg; left: 46%; top: 18%; color: var(--fd); background: var(--turmeric); }
 .story .st-stamp__sticker--b { --r: 5deg; right: 10%; bottom: 20%; color: var(--cream); background: var(--basil); border-radius: 999px; }
 .story .st-stamp__sticker--c { --r: -3deg; left: 58%; bottom: 31%; color: var(--chili); background: transparent; outline: 2px solid var(--chili); outline-offset: -2px; }
-.story .st-stamp__receipt { position: absolute; left: var(--story-pad); bottom: clamp(80px, 15lvh, 150px); padding-top: 10px; border-top: 1px dashed var(--fd);
-  font: 400 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
-  clip-path: inset(0 calc((1 - var(--t3)) * 100%) 0 0); opacity: calc(1 - var(--t4) * 2); }
 
 /* ── Mobile / coarse pointers: shorter pins, no heavy filters ─────────────────────────────────────────── */
 @media (max-width: 760px), (pointer: coarse) {
@@ -288,15 +280,13 @@
 @media (max-width: 760px) {
   .story { --story-pad: 22px; }
   .story .st-blinds__ghost { right: -12vw; font-size: 92vw; }
-  .story .st-blinds__list { display: none; }
-  .story .st-collide__label { flex-direction: column; align-items: center; gap: 4px; font-size: 44px; }
+    .story .st-collide__label { flex-direction: column; align-items: center; gap: 4px; font-size: 44px; }
   .story .st-collide__label span { transform: translate3d(calc((1 - var(--st)) * (var(--i) - 1) * 90vw), 0, 0); }
   .story .st-stamp__label { top: 62%; font-size: 76px; }
   .story .st-stamp__seal { top: 17%; right: 22px; width: 52vw; }
   .story .st-stamp__sticker--a { left: 22px; top: 22%; }
   .story .st-stamp__sticker--c { left: auto; right: 30%; bottom: 26%; }
-  .story .st-stamp__receipt { right: 22px; font-size: 10px; }
-}
+  }
 
 /* ── Reduced motion: final states, no pins, no movement ───────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {

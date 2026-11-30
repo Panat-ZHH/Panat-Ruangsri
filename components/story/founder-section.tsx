@@ -28,10 +28,10 @@ const COMPANIES: Company[] = [
   {
     key: 'wendico',
     index: '01',
-    kind: 'Digital studio · Zürcher Weinland',
+    kind: 'Digital studio in the Zürcher Weinland',
     name: 'Wendico',
     line: 'A Swiss digital and growth partner. Websites, software, social media and AI solutions for businesses.',
-    role: 'Co-Founder & CEO',
+    role: 'Co-founder & CEO',
     credit: 'Founded with Tim Biedermann',
     focus: 'His part: strategy, positioning and digital direction.',
     facts: [
@@ -46,7 +46,7 @@ const COMPANIES: Company[] = [
   {
     key: 'wendapply',
     index: '02',
-    kind: 'Product startup · live since Nov 2026',
+    kind: 'Product startup, live since November 2026',
     name: 'WendApply',
     line: 'An application cockpit for the apprenticeship search. Pupils track every application, teachers see where their class stands, parents follow along.',
     role: 'Co-founder, product owner & lead developer',
@@ -79,7 +79,7 @@ function CompanyPanel({ company }: { company: Company }) {
   return (
     <article className={`sf-co sf-co--${company.key}`} aria-labelledby={titleId}>
       <div className="sf-co__text">
-        <p className="sf-co__kicker mono"><M i={0}><b>{company.index}</b> {company.kind}</M></p>
+        <p className="sf-co__kicker mono"><M i={0}>{company.kind}</M></p>
         <h3 id={titleId} className="sf-co__name"><M i={1}>{company.name}</M></h3>
         <p className="sf-co__line"><M i={2}>{company.line}</M></p>
         <div className="sf-co__role">
@@ -124,7 +124,6 @@ export default function FounderSection() {
   return (
     <section className="story-section story-section--founder story-founder" id="story-founder" data-chapter="founder" aria-labelledby="story-founder-title">
       <header className="sf-intro">
-        <p className="sf-intro__eyebrow mono">02 — Founder &amp; CEO</p>
         <h2 id="story-founder-title" className="sf-intro__title" data-reveal="lines">
           <span className="line">Two companies.</span>
           <span className="line">Both start with a <span className="sf-intro__w sf-intro__w--a">W</span><span className="sf-intro__w sf-intro__w--b">W</span>.</span>
@@ -152,7 +151,6 @@ export default function FounderSection() {
           <CompanyPanel company={wendico} />
           <CompanyPanel company={wendapply} />
           <div className="sf-hud mono" aria-hidden="true">
-            <span className="sf-hud__label">Founder &amp; CEO</span>
             <span className="sf-hud__count"><span className="sf-hud__roll"><span>01</span><span>02</span></span> / 02</span>
           </div>
           <div className="sf-rail mono" aria-hidden="true">

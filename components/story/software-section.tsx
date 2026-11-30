@@ -99,7 +99,6 @@ function Project({ project, order, onFocusProject }: { project: StoryProject; or
         <p className="sw-proj__kicker">
           <span className="sw-proj__index">{project.index}</span>
           <span>{project.kind}</span>
-          <span className="sw-proj__year">{project.year}</span>
         </p>
         <h3 id={titleId} className="sw-proj__name">
           {overview.nameLines.map((line, k) => (
@@ -277,15 +276,13 @@ export default function SoftwareSection() {
         <div className="sw-void" aria-hidden="true" />
         <span className="sw-intro__ghost" aria-hidden="true">{pad(COUNT)}</span>
 
-        <p className="sw-label"><span className="sw-label__index">01</span><span>Software Projects</span><span className="sw-label__rule" aria-hidden="true" /><span>2026</span></p>
-
         <div className="sw-intro__head">
           <h2 id="story-software-title" className="sw-heading" data-reveal="lines">
             <span className="line"><span>Things I</span></span>
-            <span className="line"><span>built<span className="sw-heading__dot">.</span></span></span>
+            <span className="line"><span>built.</span></span>
           </h2>
           <p className="sw-intro__lede" data-reveal="rise" data-delay="200">
-            Five projects from 2026, from an application cockpit for pupils to my own AI assistant. Real screenshots, real stacks.
+            Five projects from 2026, from an application cockpit for pupils to my own AI assistant.
           </p>
         </div>
 

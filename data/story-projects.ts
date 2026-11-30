@@ -74,7 +74,7 @@ export const storyProjects: StoryProject[] = [
     ],
     index: '01',
     name: 'WendApply',
-    kind: 'Product · SaaS',
+    kind: 'SaaS product',
     oneLiner: 'An application cockpit for the apprenticeship search, for pupils, teachers and parents.',
     description:
       'Co-built with Tim Biedermann. Pupils search for apprenticeships and taster days and track every application in one place, with status, deadlines, notes and CVs. Teachers see where their class stands, parents can follow along with a family account, and schools get licences with their own admin area.',
@@ -106,7 +106,7 @@ export const storyProjects: StoryProject[] = [
     ],
     index: '02',
     name: 'Panat’s Website',
-    kind: 'Portfolio · 3D',
+    kind: 'Portfolio site',
     oneLiner: 'This portfolio, with a real-time 3D hero and scroll animations.',
     description:
       'My personal portfolio inside the family site ruangsri.ch, designed and built by myself. The hero is a three.js scene with glass “PR” letters in front of a curved wall of LED-style screens showing my roles, followed by detail pages with smooth scrolling and motion.',
@@ -137,7 +137,7 @@ export const storyProjects: StoryProject[] = [
     ],
     index: '03',
     name: 'Grenadier Trainer',
-    kind: 'App · PWA',
+    kind: 'Training app',
     oneLiner: 'A training app for the sports test of the grenadier aptitude exam of the Swiss Special Forces Command.',
     description:
       'Candidates set goals and records for every discipline, from push-ups to the 5 km march with 20 kg. A test mode with countdown, rep counter, metronome and stopwatch returns the grade from the official grading table, the march is tracked by GPS on a swisstopo map, and friends compare results on a leaderboard.',
@@ -168,7 +168,7 @@ export const storyProjects: StoryProject[] = [
     ],
     index: '04',
     name: 'Alfred AI Tool',
-    kind: 'AI · Agents',
+    kind: 'AI assistant',
     oneLiner: 'My own AI assistant that runs 24/7 on a Mac, with voice, background agents and a 3D village-map dashboard.',
     description:
       'Alfred understands chat and voice in German and English, with local speech-to-text and text-to-speech. It hands longer jobs to background Claude Code agents that work in parallel and walk around an isometric 3D village map, grouped by project, and it reports back when an agent is done.',
@@ -202,7 +202,7 @@ export const storyProjects: StoryProject[] = [
     ],
     index: '05',
     name: 'Wendico Buchhaltung',
-    kind: 'Internal · Business',
+    kind: 'Internal tool',
     oneLiner: 'Wendico’s internal business app for customers, invoices, expenses and the sales pipeline.',
     description:
       'The team works in a shared company workspace with roles and per-page permissions: revenue and monthly goals, customers, invoices, expenses, to-dos, a prospect pipeline with sales training, a commission calculator and reports. All screenshots show demo data.',

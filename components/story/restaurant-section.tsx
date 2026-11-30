@@ -193,8 +193,7 @@ export default function RestaurantSection() {
       <div className="story-rm-pin" ref={pinRef}>
         <div className="story-rm-stage">
           <header className="story-rm-mast mono" aria-hidden="true">
-            <span>No. 03 — Restaurant</span>
-            <span className="story-rm-mast__mid">Restaurant · Catering · Food truck</span>
+            <span>No. 03, Restaurant</span>
             <span>Andelfingen, CH</span>
           </header>
 
@@ -202,7 +201,7 @@ export default function RestaurantSection() {
 
           <div className="story-rm-copy">
             <h2 id="story-restaurant-title" className="story-rm-title" data-reveal="lines">
-              <span className="line"><span>Almost <em>1.5 years</em></span></span>
+              <span className="line"><span>Almost 1.5 years</span></span>
               <span className="line"><span>at RebThai.</span></span>
             </h2>
             <p className="story-rm-text" data-reveal="rise" data-delay="160">
@@ -224,7 +223,6 @@ export default function RestaurantSection() {
             />
             <Steam />
             <span className="story-rm-sticker" aria-hidden="true">RebThai<br />Wagen</span>
-            <figcaption className="mono">Fig. — Illustration, RebThai shirt</figcaption>
           </figure>
 
           <div className="story-rm-ticket">
@@ -258,7 +256,7 @@ export default function RestaurantSection() {
 
       <nav className="story-rm-outro" aria-label="Story chapters">
         <div className="story-rm-outro__inner">
-          <p className="story-rm-outro__meta mono">End of the story · 03 / 03</p>
+          <p className="story-rm-outro__meta mono">End of the story</p>
           <ol className="story-rm-outro__chapters">
             {CHAPTERS.map((chapter) => (
               <li key={chapter.index}>

@@ -38,7 +38,6 @@
 .story-rm-mast { position: absolute; z-index: 5; top: clamp(78px, 10.5lvh, 108px); left: var(--rm-gutter); right: var(--rm-gutter);
   display: flex; justify-content: space-between; gap: 24px; padding: 9px 0 8px; margin: 0;
   border-top: 3px solid var(--rm-ink); border-bottom: 1px solid var(--rm-ink); color: var(--rm-ink); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-.story-rm-mast__mid { color: var(--rm-chili); }
 
 /* giant wordmark behind the photo */
 .story-rm-word { position: absolute; z-index: 0; left: -.04em; bottom: -.2em; margin: 0;
@@ -51,7 +50,6 @@
 .story-rm-title { margin: 0; font-family: var(--rm-serif); font-size: clamp(50px, 6.6vw, 112px); font-weight: 420; line-height: .94; letter-spacing: -.035em;
   font-variation-settings: "SOFT" 30, "WONK" 0, "opsz" 144; }
 .story-rm-title .line { display: block; }
-.story-rm-title em { font-style: italic; font-weight: 560; color: var(--rm-chili); font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; }
 .story-rm-text { max-width: 25.5em; margin: clamp(20px, 2.6lvh, 30px) 0 0 clamp(0px, 4.2vw, 68px); font-size: clamp(16px, 1.22vw, 19px); line-height: 1.55; letter-spacing: -.005em; color: #3a2b20; }
 .story-rm-text::first-letter { font-family: var(--rm-serif); font-weight: 700; font-style: italic; color: var(--rm-chili); font-size: 1.25em; }
 
@@ -69,7 +67,6 @@
   -webkit-mask: url("/story/restaurant/rebthai-panat.webp") center / contain no-repeat; mask: url("/story/restaurant/rebthai-panat.webp") center / contain no-repeat;
   transform: translate3d(calc(-3% - var(--rm-p, 1) * 4%), calc(1% + var(--rm-p, 1) * 1.5%), 0); }
 .story-rm-figure__img { position: relative; z-index: 2; display: block; width: 100%; height: 100%; object-fit: contain; }
-.story-rm-figure figcaption { position: absolute; z-index: 3; right: -26px; bottom: 16%; margin: 0; writing-mode: vertical-rl; color: var(--rm-muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
 
 /* steam over the rice: hand-drawn heat lines that drift upwards while in view */
 .story-rm-steam { position: absolute; z-index: 3; left: 61%; top: 50%; width: 18%; overflow: visible; pointer-events: none;
@@ -146,7 +143,7 @@
 .story-rm-outro__chapter .mono { font-size: 12px; color: var(--rm-muted); }
 .story-rm-outro__chapter[aria-current] strong { font-style: italic; color: var(--rm-chili); font-variation-settings: "SOFT" 100, "WONK" 1; }
 .story-rm-outro__top { display: inline-flex; align-items: center; gap: 10px; height: 50px; padding: 0 22px; color: var(--rm-paper); background: var(--rm-ink);
-  box-shadow: 6px 6px 0 var(--rm-chili); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; text-decoration: none;
+  box-shadow: 6px 6px 0 var(--rm-chili); font-size: 13px; letter-spacing: .01em; text-decoration: none;
   translate: var(--mx, 0) var(--my, 0); transition: translate .5s var(--ease-out), box-shadow .25s ease; }
 .story-rm-outro__top span { display: inline-block; transition: transform .5s var(--rm-spring-fb); transition-timing-function: var(--rm-spring); }
 @media (hover: hover) and (pointer: fine) {
@@ -190,14 +187,12 @@
   .story-rm-pin { height: auto; }
   .story-rm-stage { position: relative; height: auto; min-height: 0; display: flex; flex-direction: column; padding: 92px var(--rm-gutter) 40px; }
   .story-rm-mast { position: relative; top: auto; left: auto; right: auto; order: 0; }
-  .story-rm-mast__mid { display: none; }
-  .story-rm-copy { position: relative; top: auto; left: auto; width: auto; order: 1; margin-top: 34px; }
+    .story-rm-copy { position: relative; top: auto; left: auto; width: auto; order: 1; margin-top: 34px; }
   .story-rm-title { font-size: clamp(44px, 13vw, 76px); }
   .story-rm-text { margin-left: 0; font-size: 16px; }
   .story-rm-word { position: relative; order: 2; left: auto; bottom: auto; margin: 30px 0 0 -.05em; font-size: 26.5vw; transform: none; }
   .story-rm-figure { position: relative; order: 3; right: auto; align-self: flex-end; height: auto; width: min(78vw, 420px); margin: -30vw -2vw 0 0; transform: none; }
-  .story-rm-figure figcaption { display: none; }
-  .story-rm-plate { transform: none; }
+    .story-rm-plate { transform: none; }
   .story-rm-ghost { transform: translate3d(-5%, 2%, 0); }
   .story-rm-sticker { left: -14%; width: 92px; font-size: 16px; }
   .story-rm-ticket { position: relative; order: 4; left: auto; bottom: auto; width: min(300px, 80vw); margin: -28vw 0 0 -2px; }

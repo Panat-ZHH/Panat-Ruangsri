@@ -14,14 +14,12 @@ import type { CSSProperties } from 'react';
 export type StoryTransitionProps = { index: string; label: string; variant: 'blinds' | 'collide' | 'stamp' };
 
 const SLATS = 10;
-const SOFTWARE = ['WendApply', "Panat's Website", 'Grenadier Trainer', 'Alfred AI Tool', 'Wendico Buchhaltung'];
 
 function Hud({ index, label }: { index: string; label: string }) {
   return (
     <div className="story-transition__hud">
-      <span>— Chapter {index}</span>
+      <span>Chapter {index}</span>
       <span className="story-transition__hud-label">{label}</span>
-      <span>Scroll ↓</span>
     </div>
   );
 }
@@ -41,7 +39,6 @@ function Blinds({ index, label }: { index: string; label: string }) {
     <>
       <div className="st-blinds__paper">
         <span className="st-blinds__index">{index}</span>
-        <span className="st-blinds__kicker">— next: {label.toLowerCase()}</span>
       </div>
       <div className="st-blinds__slats">
         {Array.from({ length: SLATS }, (_, n) => <span key={n} className="st-blinds__slat" style={i(n)} />)}
@@ -50,11 +47,7 @@ function Blinds({ index, label }: { index: string; label: string }) {
         <span className="st-stars" />
         <span className="st-blinds__ghost">{index}</span>
         <div className="st-blinds__copy">
-          <span className="st-blinds__meta">{index} / 03 — {String(SOFTWARE.length).padStart(2, '0')} projects</span>
           <span className="st-blinds__label">{label}</span>
-          <ol className="st-blinds__list">
-            {SOFTWARE.map((name, n) => <li key={name} style={i(n)}><span>{String(n + 1).padStart(2, '0')}</span>{name}</li>)}
-          </ol>
         </div>
       </div>
     </>
@@ -89,7 +82,6 @@ function Stamp({ index, label }: { index: string; label: string }) {
         <span className="st-stamp__sticker st-stamp__sticker--a">Andelfingen</span>
         <span className="st-stamp__sticker st-stamp__sticker--b">Food truck</span>
         <span className="st-stamp__sticker st-stamp__sticker--c">Catering</span>
-        <span className="st-stamp__receipt">Restaurant · Catering · RebThai Wagen</span>
       </div>
     </>
   );
