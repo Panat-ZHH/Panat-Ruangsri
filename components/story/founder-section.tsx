@@ -1,159 +1,164 @@
-// Founder & CEO chapter of the /panat scroll story: Wendico and WendApply as two company cards.
-// Facts: research/FACTS.md (B, C) and the vault (Bereiche/Wendico.md, Projekte/WendApply*.md). Nothing invented.
-// WendApply was co-built with Tim Biedermann (Panat, 2026-11-29): always credit him, never imply sole ownership.
-// Motion: data-scene drives --progress on the pinned stage (see MOTION-STORY.md); without JS the stage shows its end state.
+// Founder & CEO chapter of the /panat scroll story (phase 4): Wendico and WendApply as two saturated colour fields
+// that collide. Desktop: one pinned stage, purple Wendico world → hard diagonal wipe → blue WendApply world, with a
+// lazy three.js layer (components/story/founder3d). Mobile / reduced motion / no JS: two stacked 2D fields.
+// Facts: research/STORY-FACTS.md + PLAN-PHASE4.md only. Nothing invented.
+// Wendico (WENDICO KLG) was founded by Panat and Tim Biedermann; WendApply was made together with Tim Biedermann
+// (Panat, 2026-11-29): always credit him, never imply sole ownership.
+import type { CSSProperties, ReactNode } from 'react';
 import Image from 'next/image';
+import FounderDirector from '@/components/story/founder3d/founder-director';
 
+type Fact = { big: string; text: string };
 type Company = {
   key: 'wendico' | 'wendapply';
   index: string;
   kind: string;
   name: string;
-  tagline: string;
+  line: string;
   role: string;
-  facts: { label: string; value: string }[];
-  url: string;
-  host: string;
-  logo: { src: string; width: number; height: number };
-  shot: { src: string; width: number; height: number; alt: string };
-  mobile: { src: string; width: number; height: number; alt: string };
+  credit: string;
+  focus?: string;
+  facts: Fact[];
+  links: { href: string; label: string; primary?: boolean }[];
+  mark: { src: string; width: number; height: number };
+  shot: { src: string; width: number; height: number; alt: string; host: string };
 };
 
 const COMPANIES: Company[] = [
   {
     key: 'wendico',
     index: '01',
-    kind: 'Digital studio · co-founded',
+    kind: 'Digital studio · Zürcher Weinland',
     name: 'Wendico',
-    tagline: 'A Swiss digital and growth partner for websites, software, social media and AI solutions.',
-    role: 'Co-Founder & CEO, together with Tim Biedermann',
+    line: 'A Swiss digital and growth partner. Websites, software, social media and AI solutions for businesses.',
+    role: 'Co-Founder & CEO',
+    credit: 'Founded with Tim Biedermann',
+    focus: 'His part: strategy, positioning and digital direction.',
     facts: [
-      { label: 'His focus', value: 'Strategy, positioning, digital direction' },
-      { label: 'Company', value: 'WENDICO KLG, a Swiss general partnership' },
-      { label: 'Focus now', value: 'Beauty & hair salons, earlier restaurants' },
-      { label: 'Stance', value: 'No off-the-shelf work, own code' },
+      { big: 'KLG', text: 'WENDICO KLG, a Swiss general partnership' },
+      { big: 'Salons', text: 'Current focus: beauty and hair salons' },
+      { big: '9', text: 'repos in the WENDICO-KLG GitHub org' },
     ],
-    url: 'https://wendico.ch',
-    host: 'wendico.ch',
-    logo: { src: '/story/founder/wendico-logo-fs.webp', width: 480, height: 306 },
-    shot: { src: '/story/founder/wendico-site-fs.webp', width: 1440, height: 640, alt: 'The wendico.ch homepage with the headline “Digital stark aufgestellt.” over a mountain photo' },
-    mobile: { src: '/story/founder/wendico-site-m-fs.webp', width: 390, height: 560, alt: 'The wendico.ch homepage on a phone' },
+    links: [{ href: 'https://wendico.ch', label: 'wendico.ch', primary: true }],
+    mark: { src: '/story/founder/wendico-logo.webp', width: 480, height: 297 },
+    shot: { src: '/story/founder/wendico-site-fs.webp', width: 1440, height: 640, host: 'wendico.ch', alt: 'The wendico.ch homepage with the headline “Digital stark aufgestellt.” over a mountain photo' },
   },
   {
     key: 'wendapply',
     index: '02',
-    kind: 'Product startup · co-founded 2026',
+    kind: 'Product startup · live since Nov 2026',
     name: 'WendApply',
-    tagline: 'An application cockpit for the apprenticeship search that makes the process visible, plannable and motivating.',
-    role: 'Co-Founder, product owner & lead developer, together with Tim Biedermann',
+    line: 'An application cockpit for the apprenticeship search. Pupils track every application, teachers see where their class stands, parents follow along.',
+    role: 'Co-founder, product owner & lead developer',
+    credit: 'Made together with Tim Biedermann',
     facts: [
-      { label: 'For', value: 'Pupils, teachers, schools & parents' },
-      { label: 'Live', value: 'wendapply.ch since November 2026, also as an app (PWA)' },
-      { label: 'Inside', value: 'Search, tracking, class overview, 3D village' },
-      { label: 'Built with', value: 'Next.js, Supabase, three.js · 540+ tests' },
+      { big: '6.11.26', text: 'wendapply.ch went live' },
+      { big: '540+', text: 'automated tests' },
+      { big: '13–16', text: 'age of the pupils it is built for' },
     ],
-    url: 'https://wendapply.ch',
-    host: 'wendapply.ch',
-    logo: { src: '/story/founder/wendapply-logo-fs.webp', width: 320, height: 320 },
-    shot: { src: '/story/founder/wendapply-site-fs.webp', width: 1440, height: 780, alt: 'The wendapply.ch homepage with the headline “Von der ersten Bewerbung bis zur Zusage.” and a dashboard preview' },
-    mobile: { src: '/story/founder/wendapply-site-m-fs.webp', width: 390, height: 760, alt: 'The wendapply.ch homepage on a phone' },
+    links: [
+      { href: 'https://wendapply.ch', label: 'wendapply.ch', primary: true },
+      { href: 'https://github.com/Panat-ZHH/bewerbungen-tracker', label: 'Public repo' },
+    ],
+    mark: { src: '/story/founder/wendapply-logo-light.webp', width: 400, height: 280 },
+    shot: { src: '/story/founder/wendapply-dashboard-fs.webp', width: 1200, height: 978, host: 'wendapply.ch', alt: 'WendApply dashboard in dark mode with demo applications, statuses and upcoming deadlines' },
   },
 ];
 
-// Outline of a W in a 84 × 70 box; the first leg is the single iridescent element (like the P stem in the quote).
-const W_OUTLINE = 'M0 0H13L24 46L36 0H48L60 46L71 0H84L66 70H54L42 24L30 70H18Z';
-const W_LEG = 'M0 0H13L30.6 70H18Z';
-
-function DoubleW() {
+/** Masked line: the inner span slides in/out of an overflow clip (pinned mode only). */
+function M({ i, children, as: Tag = 'span', className }: { i: number; children: ReactNode; as?: 'span' | 'div'; className?: string }) {
   return (
-    <div className="story-founder__marks" aria-hidden="true">
-      <div className="story-founder__marks-drift" data-parallax="0.08">
-      <svg viewBox="-6 -8 186 86" fill="none" preserveAspectRatio="xMidYMid meet">
-        <defs>
-          <linearGradient id="story-founder-iris" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#7dff8a" />
-            <stop offset=".28" stopColor="#ffe14d" />
-            <stop offset=".52" stopColor="#ff5fa8" />
-            <stop offset=".78" stopColor="#8b5cff" />
-            <stop offset="1" stopColor="#39c8ff" />
-          </linearGradient>
-        </defs>
-        <path className="story-founder__guide" d="M-40 0H220M-40 70H220M-40 46H220" />
-        <path className="story-founder__leg" d={W_LEG} fill="url(#story-founder-iris)" />
-        <path className="story-founder__w" pathLength={1} d={W_OUTLINE} />
-        <path className="story-founder__w story-founder__w--two" pathLength={1} d={W_OUTLINE} transform="translate(92 0)" />
-      </svg>
-      </div>
-    </div>
+    <Tag className={`sf-m${className ? ` ${className}` : ''}`}>
+      <Tag className="sf-in" style={{ '--i': i } as CSSProperties}>{children}</Tag>
+    </Tag>
   );
 }
 
-function CompanyCard({ company }: { company: Company }) {
+function CompanyPanel({ company }: { company: Company }) {
   const titleId = `story-founder-${company.key}`;
   return (
-    <article className={`story-founder__card story-founder__card--${company.key}`} aria-labelledby={titleId}>
-      <div className="story-founder__card-inner" data-tilt>
-        <header className="story-founder__head">
-          <span className="story-founder__index mono">{company.index}</span>
-          <span className={`story-founder__logo story-founder__logo--${company.key}`}>
-            <Image src={company.logo.src} width={company.logo.width} height={company.logo.height} alt="" sizes="48px" />
-          </span>
-          <div className="story-founder__name">
-            <h3 id={titleId}>{company.name}</h3>
-            <p className="mono">{company.kind}</p>
-          </div>
-        </header>
-
-        <div className="story-founder__media" data-reveal="mask">
-          <Image className="story-founder__shot" src={company.shot.src} width={company.shot.width} height={company.shot.height} alt={company.shot.alt} sizes="(max-width: 760px) 92vw, 46vw" />
-          <Image className="story-founder__phone" src={company.mobile.src} width={company.mobile.width} height={company.mobile.height} alt={company.mobile.alt} sizes="120px" />
-          <span className="story-founder__url mono" aria-hidden="true">{company.host}</span>
+    <article className={`sf-co sf-co--${company.key}`} aria-labelledby={titleId}>
+      <div className="sf-co__text">
+        <p className="sf-co__kicker mono"><M i={0}><b>{company.index}</b> {company.kind}</M></p>
+        <h3 id={titleId} className="sf-co__name"><M i={1}>{company.name}</M></h3>
+        <p className="sf-co__line"><M i={2}>{company.line}</M></p>
+        <div className="sf-co__role">
+          <M i={3} as="div">
+            <span className="sf-co__role-title">{company.role}</span>
+            <span className="sf-co__credit">{company.credit}</span>
+          </M>
+          {company.focus ? <M i={4} as="div" className="sf-co__focus">{company.focus}</M> : null}
         </div>
-
-        <p className="story-founder__tagline">{company.tagline}</p>
-        <p className="story-founder__role"><span className="story-founder__bar">{company.role}</span></p>
-
-        <dl className="story-founder__facts" data-reveal="stagger">
-          {company.facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="mono">{fact.label}</dt>
-              <dd>{fact.value}</dd>
+        <dl className="sf-co__facts">
+          {company.facts.map((fact, n) => (
+            <div className="sf-co__fact" key={fact.big}>
+              <dt><M i={5 + n}>{fact.big}</M></dt>
+              <dd><M i={5 + n}>{fact.text}</M></dd>
             </div>
           ))}
         </dl>
+        <p className="sf-co__links">
+          <M i={8}>
+            {company.links.map((link) => (
+              <a key={link.href} className={link.primary ? 'sf-link sf-link--primary' : 'sf-link'} href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}<span aria-hidden="true"> ↗</span>
+              </a>
+            ))}
+          </M>
+        </p>
+      </div>
 
-        <a className="story-founder__link" href={company.url} target="_blank" rel="noopener noreferrer" data-magnetic>
-          <span>Visit {company.host}</span>
-          <span aria-hidden="true">↗</span>
-        </a>
+      <div className="sf-co__visual">
+        <Image className="sf-co__mark" src={company.mark.src} width={company.mark.width} height={company.mark.height} alt="" sizes="(max-width: 760px) 40vw, 26vw" />
+        <figure className="sf-co__shot">
+          <figcaption className="sf-co__bar mono" aria-hidden="true"><i /><i /><i /><span>{company.shot.host}</span></figcaption>
+          <Image src={company.shot.src} width={company.shot.width} height={company.shot.height} alt={company.shot.alt} sizes="(max-width: 760px) 88vw, 32vw" />
+        </figure>
       </div>
     </article>
   );
 }
 
 export default function FounderSection() {
+  const [wendico, wendapply] = COMPANIES;
   return (
-    <section className="story-section story-section--founder story-founder" id="story-founder" data-scene aria-labelledby="story-founder-title">
-      <div className="story-founder__paper lab-grid lab-grid--light" aria-hidden="true" />
-
-      <header className="story-founder__intro">
-        <p className="story-founder__eyebrow mono">— 02 / Founder &amp; CEO</p>
-        <h2 id="story-founder-title" className="story-founder__title" data-reveal="lines">
-          <span className="line"><span className="story-founder__bar">Two companies.</span></span>
-          <span className="line"><span className="story-founder__bar">Both start with a W.</span></span>
+    <section className="story-section story-section--founder story-founder" id="story-founder" data-chapter="founder" aria-labelledby="story-founder-title">
+      <header className="sf-intro">
+        <p className="sf-intro__eyebrow mono">02 — Founder &amp; CEO</p>
+        <h2 id="story-founder-title" className="sf-intro__title" data-reveal="lines">
+          <span className="line">Two companies.</span>
+          <span className="line">Both start with a <span className="sf-intro__w sf-intro__w--a">W</span><span className="sf-intro__w sf-intro__w--b">W</span>.</span>
         </h2>
-        <p className="story-founder__lead" data-reveal="rise" data-delay="120">
-          Together with Tim Biedermann, Panat co-founded the digital studio Wendico and built WendApply, a product for the apprenticeship search.
-          One builds for clients, the other is their own product.
-        </p>
+        <div className="sf-intro__side" data-reveal="rise" data-delay="140">
+          <p className="sf-intro__lead">
+            Together with Tim Biedermann, Panat co-founded the digital studio Wendico and built WendApply, a product for the
+            apprenticeship search. One builds for clients, the other is their own product.
+          </p>
+          <ol className="sf-intro__index mono">
+            <li><i className="sf-swatch sf-swatch--wendico" /> 01 Wendico <span>Digital studio</span></li>
+            <li><i className="sf-swatch sf-swatch--wendapply" /> 02 WendApply <span>Product startup</span></li>
+          </ol>
+        </div>
       </header>
 
-      <div className="story-pin story-founder__pin" data-scene>
-        <div className="story-pin__sticky story-founder__stage">
-          <DoubleW />
-          <span className="story-founder__ruler mono" aria-hidden="true">Founder &amp; CEO</span>
-          <div className="story-founder__cards">
-            {COMPANIES.map((company) => <CompanyCard key={company.key} company={company} />)}
+      <div className="sf-pin">
+        <div className="sf-stage" data-phase="a">
+          <div className="sf-field sf-field--wendico" aria-hidden="true" />
+          <div className="sf-field sf-field--seam" aria-hidden="true" />
+          <div className="sf-field sf-field--wendapply" aria-hidden="true" />
+          <span className="sf-giant sf-giant--wendico" aria-hidden="true">W</span>
+          <span className="sf-giant sf-giant--wendapply" aria-hidden="true">W</span>
+          <FounderDirector />
+          <CompanyPanel company={wendico} />
+          <CompanyPanel company={wendapply} />
+          <div className="sf-hud mono" aria-hidden="true">
+            <span className="sf-hud__label">Founder &amp; CEO</span>
+            <span className="sf-hud__count"><span className="sf-hud__roll"><span>01</span><span>02</span></span> / 02</span>
+          </div>
+          <div className="sf-rail mono" aria-hidden="true">
+            <span>Wendico</span>
+            <span className="sf-rail__track"><span className="sf-rail__fill" /></span>
+            <span>WendApply</span>
           </div>
         </div>
       </div>
