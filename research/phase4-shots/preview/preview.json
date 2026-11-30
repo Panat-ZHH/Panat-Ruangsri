@@ -1,0 +1,294 @@
+{
+  "base": "https://phase4--panat.netlify.app",
+  "desktop": {
+    "label": "desktop",
+    "glInfo": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "atTop": {
+      "sw3d": "pending",
+      "f3d": "pending",
+      "canvases": [
+        {
+          "cls": "sw3d-canvas",
+          "w": 300,
+          "cw": 1440,
+          "ratio": 0.208
+        },
+        {
+          "cls": "sf-canvas",
+          "w": 300,
+          "cw": 1440,
+          "ratio": 0.208
+        }
+      ],
+      "scripts": [
+        "1pcw6gskne7pf.js",
+        "1wnov70f88xjy.js",
+        "092r-mewpaf3q.js",
+        "0c1ad7rcpjghx.js",
+        "turbopack-077hmtqrhcoji.js",
+        "0ji5clux7cx68.js",
+        "3qfy96eoyh-ek.js",
+        "3ja8rzvurhxwn.js",
+        "0i4p2o7e_2zee.js",
+        "33ygraps476pf.js",
+        "2n2id0x26b8w5.js",
+        "0b3i1oh82l5g4.js",
+        "19eo_po6u0c-t.js",
+        "3_x564qn8mpbq.js",
+        "3kdbqo9rywehx.js"
+      ]
+    },
+    "segments": [
+      {
+        "name": "t-01",
+        "top": 9270,
+        "h": 2160,
+        "vh": 900
+      },
+      {
+        "name": "ch-software",
+        "top": 11430,
+        "h": 9127,
+        "vh": 900
+      },
+      {
+        "name": "t-02",
+        "top": 20557,
+        "h": 2070,
+        "vh": 900
+      },
+      {
+        "name": "ch-founder",
+        "top": 22627,
+        "h": 4508,
+        "vh": 900
+      },
+      {
+        "name": "t-story-transition.story-transition--stamp.story-pin",
+        "top": 27136,
+        "h": 1980,
+        "vh": 900
+      },
+      {
+        "name": "ch-restaurant",
+        "top": 29116,
+        "h": 2404,
+        "vh": 900
+      }
+    ],
+    "lazyLoads": [
+      {
+        "at": "t-01",
+        "y": 9585,
+        "newScripts": [
+          "0n2s0a7e49e-w.js"
+        ],
+        "st": {
+          "sw3d": "pending",
+          "f3d": "pending",
+          "canvases": [
+            {
+              "cls": "sw3d-canvas",
+              "w": 300,
+              "cw": 1440,
+              "ratio": 0.208
+            },
+            {
+              "cls": "sf-canvas",
+              "w": 300,
+              "cw": 1440,
+              "ratio": 0.208
+            }
+          ]
+        }
+      },
+      {
+        "at": "t-01",
+        "y": 10530,
+        "newScripts": [
+          "3owgnz83riaik.js",
+          "3e_9ihy9revf3.js",
+          "1fia840v7u5w4.js",
+          "24xz7ws-l7k1m.js",
+          "2jv-cjm2hie-3.js"
+        ],
+        "st": {
+          "sw3d": "pending",
+          "f3d": "pending",
+          "canvases": [
+            {
+              "cls": "sw3d-canvas",
+              "w": 1440,
+              "cw": 1440,
+              "ratio": 1
+            },
+            {
+              "cls": "sf-canvas",
+              "w": 300,
+              "cw": 1440,
+              "ratio": 0.208
+            }
+          ]
+        }
+      },
+      {
+        "at": "t-02",
+        "y": 21435,
+        "newScripts": [
+          "1f942lsgp1241.js"
+        ],
+        "st": {
+          "sw3d": "on",
+          "f3d": "on",
+          "canvases": [
+            {
+              "cls": "sw3d-canvas",
+              "w": 1440,
+              "cw": 1440,
+              "ratio": 1
+            },
+            {
+              "cls": "sf-canvas",
+              "w": 1440,
+              "cw": 1440,
+              "ratio": 1
+            }
+          ]
+        }
+      }
+    ],
+    "shots": 41,
+    "final": {
+      "sw3d": "on",
+      "f3d": "on",
+      "canvases": [
+        {
+          "cls": "sw3d-canvas",
+          "w": 1440,
+          "cw": 1440,
+          "ratio": 1
+        },
+        {
+          "cls": "sf-canvas",
+          "w": 1440,
+          "cw": 1440,
+          "ratio": 1
+        }
+      ]
+    },
+    "console": [],
+    "failed": [],
+    "segmentsSummary": [
+      "t-01",
+      "ch-software",
+      "t-02",
+      "ch-founder",
+      "t-story-transition.story-transition--stamp.story-pin",
+      "ch-restaurant"
+    ]
+  },
+  "mobile": {
+    "label": "mobile",
+    "glInfo": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+    "atTop": {
+      "sw3d": "off",
+      "f3d": null,
+      "canvases": [
+        {
+          "cls": "sw3d-canvas",
+          "w": 300,
+          "cw": 0,
+          "ratio": null
+        },
+        {
+          "cls": "sf-canvas",
+          "w": 300,
+          "cw": 0,
+          "ratio": null
+        }
+      ],
+      "scripts": [
+        "1pcw6gskne7pf.js",
+        "1wnov70f88xjy.js",
+        "092r-mewpaf3q.js",
+        "0c1ad7rcpjghx.js",
+        "turbopack-077hmtqrhcoji.js",
+        "0ji5clux7cx68.js",
+        "3qfy96eoyh-ek.js",
+        "3ja8rzvurhxwn.js",
+        "0i4p2o7e_2zee.js",
+        "33ygraps476pf.js",
+        "2n2id0x26b8w5.js",
+        "0b3i1oh82l5g4.js",
+        "19eo_po6u0c-t.js"
+      ]
+    },
+    "segments": [
+      {
+        "name": "t-01",
+        "top": 8693,
+        "h": 1519,
+        "vh": 844
+      },
+      {
+        "name": "ch-software",
+        "top": 10212,
+        "h": 5713,
+        "vh": 844
+      },
+      {
+        "name": "t-02",
+        "top": 15925,
+        "h": 1519,
+        "vh": 844
+      },
+      {
+        "name": "ch-founder",
+        "top": 17444,
+        "h": 2554,
+        "vh": 844
+      },
+      {
+        "name": "t-story-transition.story-transition--stamp.story-pin",
+        "top": 19999,
+        "h": 1519,
+        "vh": 844
+      },
+      {
+        "name": "ch-restaurant",
+        "top": 21518,
+        "h": 1683,
+        "vh": 844
+      }
+    ],
+    "shots": 36,
+    "final": {
+      "sw3d": "off",
+      "f3d": null,
+      "canvases": [
+        {
+          "cls": "sw3d-canvas",
+          "w": 300,
+          "cw": 0,
+          "ratio": null
+        },
+        {
+          "cls": "sf-canvas",
+          "w": 300,
+          "cw": 0,
+          "ratio": null
+        }
+      ]
+    },
+    "console": [],
+    "failed": [],
+    "segmentsSummary": [
+      "t-01",
+      "ch-software",
+      "t-02",
+      "ch-founder",
+      "t-story-transition.story-transition--stamp.story-pin",
+      "ch-restaurant"
+    ]
+  }
+}
