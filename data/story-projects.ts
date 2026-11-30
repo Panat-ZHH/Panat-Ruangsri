@@ -28,13 +28,45 @@ export type StoryProject = {
   /** Phase 3: counted-up facts for the overlay. Only numbers that are documented in research/STORY-FACTS.md.
    *  The section adds a third stat itself: the number of stack items. */
   stats?: StoryStat[];
+  /** Phase 4: the overview layer shown over the 3D scene (and in the 2D fallback). */
+  overview: StoryOverview;
 };
 
 export type StoryStat = { value: number; prefix?: string; suffix?: string; label: string };
 
+/** Phase 4 overview: one labelled fact (label in mono, value in plain text). Only facts from research/STORY-FACTS.md. */
+export type StoryFact = { label: string; value: string };
+
+/** Phase 4 overview layer (the big, clean per-project card over the 3D scene). */
+export type StoryOverview = {
+  /** The name broken into display lines (the h3 still reads as `name`). */
+  nameLines: string[];
+  /** One line: what it is. */
+  line: string;
+  /** 2–3 key facts. */
+  facts: StoryFact[];
+  /** Max 5 tech chips. */
+  chips: string[];
+  /** Credit line, e.g. a co-founder. */
+  credit?: string;
+  /** Small mono note under the links, e.g. that screenshots show demo data. */
+  note?: string;
+};
+
 export const storyProjects: StoryProject[] = [
   {
     slug: 'wendapply',
+    overview: {
+      nameLines: ['WendApply'],
+      line: 'An application cockpit for the apprenticeship search.',
+      credit: 'Made together with Tim Biedermann',
+      facts: [
+        { label: 'Live since', value: '6 Nov 2026 on wendapply.ch' },
+        { label: 'Made for', value: 'Pupils, teachers, parents and schools' },
+        { label: 'Tested', value: '540+ automated tests' },
+      ],
+      chips: ['Next.js 16', 'React 19', 'Supabase', 'three.js', 'PWA'],
+    },
     accent: '#3355ee', // WendApply logo dot / primary button blue
     stats: [
       { value: 700, prefix: '~', label: 'commits by Panat' },
@@ -57,6 +89,16 @@ export const storyProjects: StoryProject[] = [
   },
   {
     slug: 'panat-website',
+    overview: {
+      nameLines: ['Panat’s', 'Website'],
+      line: 'This portfolio, with a real-time 3D hero and scroll animations.',
+      facts: [
+        { label: 'Live since', value: 'Redesign live on 25 Nov 2026' },
+        { label: 'Hero', value: 'Glass letters P and R in front of a curved LED wall' },
+        { label: 'Made by', value: 'Designed and built by me' },
+      ],
+      chips: ['Next.js 16', 'React 19', 'TypeScript', 'three.js', 'Lenis'],
+    },
     accent: '#5b3fd1', // indigo of the hero's LED wall
     stats: [
       { value: 4, label: 'detail pages' },
@@ -78,6 +120,16 @@ export const storyProjects: StoryProject[] = [
   },
   {
     slug: 'grenadier-trainer',
+    overview: {
+      nameLines: ['Grenadier', 'Trainer'],
+      line: 'A training app for the sports test of the grenadier aptitude exam.',
+      facts: [
+        { label: 'Disciplines', value: 'Five, up to a 5 km march with 20 kg' },
+        { label: 'Test mode', value: 'Countdown, rep counter, metronome and the official grade' },
+        { label: 'March', value: 'Tracked by GPS on a swisstopo map' },
+      ],
+      chips: ['Next.js 16', 'React 19', 'Supabase', 'Leaflet · swisstopo', 'PWA'],
+    },
     accent: '#b9d532', // signal lime of the app screens
     stats: [
       { value: 5, label: 'test disciplines' },
@@ -99,6 +151,16 @@ export const storyProjects: StoryProject[] = [
   },
   {
     slug: 'alfred',
+    overview: {
+      nameLines: ['Alfred', 'AI Tool'],
+      line: 'My own AI assistant, running 24/7 on a Mac.',
+      facts: [
+        { label: 'Voice', value: 'German and English, with local speech-to-text' },
+        { label: 'Agents', value: 'Background Claude Code agents working in parallel' },
+        { label: 'Dashboard', value: 'An isometric 3D village map, grouped by project' },
+      ],
+      chips: ['Node.js', 'Claude Code', 'whisper.cpp', 'Kokoro TTS', 'Ollama'],
+    },
     accent: '#f2b120', // Alfred's yellow "A" app mark
     stats: [
       { value: 24, suffix: '/7', label: 'running on a Mac' },
@@ -122,6 +184,17 @@ export const storyProjects: StoryProject[] = [
   },
   {
     slug: 'wendico-buchhaltung',
+    overview: {
+      nameLines: ['Wendico', 'Buchhaltung'],
+      line: 'Wendico’s internal app for customers, invoices, expenses and sales.',
+      facts: [
+        { label: 'Used by', value: 'The Wendico team, with roles and per-page permissions' },
+        { label: 'Covers', value: 'Revenue goals, invoices, expenses, pipeline, reports' },
+        { label: 'Commits', value: '693 of 695 by me' },
+      ],
+      chips: ['Next.js 16', 'TypeScript', 'Supabase', 'Recharts', 'dnd-kit'],
+      note: 'Screens show demo data',
+    },
     accent: '#3fd14a', // the app's green goal ring and highlights
     stats: [
       { value: 693, label: 'of 695 commits by Panat' },
