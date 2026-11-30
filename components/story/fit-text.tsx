@@ -4,7 +4,7 @@
 // measured and --fit-size is set so its width is at most the container's content width (× `fill`), capped at `max` px
 // and floored at `min` px. Re-measures on container resize and once web fonts are ready. No layout shift on resize
 // storms (one rAF per change). Works with any tag; children should be a single line of text.
-import { createElement, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { createElement, useLayoutEffect, useState, type CSSProperties, type ReactNode } from 'react';
 
 type Props = {
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'span' | 'div';
@@ -22,10 +22,9 @@ type Props = {
 };
 
 export default function FitText({ as = 'span', className, children, fallback = 'clamp(48px, 10vw, 180px)', min = 24, max = 400, fill = 0.98, id, style, ...rest }: Props) {
-  const ref = useRef<HTMLElement | null>(null);
+  const [el, setEl] = useState<HTMLElement | null>(null);
 
   useLayoutEffect(() => {
-    const el = ref.current;
     const box = el?.parentElement;
     if (!el || !box) return;
     let raf = 0;
@@ -46,12 +45,12 @@ export default function FitText({ as = 'span', className, children, fallback = '
     ro.observe(box);
     document.fonts?.ready.then(queue).catch(() => {});
     return () => { ro.disconnect(); if (raf) cancelAnimationFrame(raf); };
-  }, [min, max, fill]);
+  }, [el, min, max, fill]);
 
   return createElement(
     as,
     {
-      ref,
+      ref: setEl,
       id,
       className: `fit-text${className ? ` ${className}` : ''}`,
       style: { display: 'block', width: 'max-content', maxWidth: 'none', whiteSpace: 'nowrap', fontSize: `var(--fit-size, ${fallback})`, ...style } as CSSProperties,
