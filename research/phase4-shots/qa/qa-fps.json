@@ -1,0 +1,83 @@
+{
+  "fps": {
+    "ch-restaurant": {
+      "frames": 720,
+      "avgFps": 60,
+      "minFps1s": 59.9,
+      "p95ms": 18.2,
+      "maxMs": 18.8,
+      "over33ms": 0,
+      "state": {
+        "sw3d": "pending",
+        "f3d": "pending",
+        "canvases": [
+          {
+            "cls": "sw3d-canvas",
+            "w": 300,
+            "cw": 1440,
+            "ratio": 0.208
+          },
+          {
+            "cls": "sf-canvas",
+            "w": 300,
+            "cw": 1440,
+            "ratio": 0.208
+          }
+        ]
+      }
+    },
+    "ch-software": {
+      "frames": 720,
+      "avgFps": 60,
+      "minFps1s": 59.9,
+      "p95ms": 17.5,
+      "maxMs": 18.8,
+      "over33ms": 0,
+      "state": {
+        "sw3d": "on",
+        "f3d": "pending",
+        "canvases": [
+          {
+            "cls": "sw3d-canvas",
+            "w": 2520,
+            "cw": 1440,
+            "ratio": 1.75
+          },
+          {
+            "cls": "sf-canvas",
+            "w": 300,
+            "cw": 1440,
+            "ratio": 0.208
+          }
+        ]
+      }
+    },
+    "ch-founder": {
+      "frames": 719,
+      "avgFps": 60,
+      "minFps1s": 59.9,
+      "p95ms": 18.6,
+      "maxMs": 19,
+      "over33ms": 0,
+      "state": {
+        "sw3d": "on",
+        "f3d": "on",
+        "canvases": [
+          {
+            "cls": "sw3d-canvas",
+            "w": 2520,
+            "cw": 1440,
+            "ratio": 1.75
+          },
+          {
+            "cls": "sf-canvas",
+            "w": 2520,
+            "cw": 1440,
+            "ratio": 1.75
+          }
+        ]
+      }
+    },
+    "console": []
+  }
+}

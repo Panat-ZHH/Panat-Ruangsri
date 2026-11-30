@@ -220,6 +220,16 @@ function useTrack() {
         (entry.target as HTMLElement).dataset.state = 'seen';
       }
     }, { threshold: 0.2 });
+    // The hidden spreads are clip-path'ed to zero area, which native lazy-loading treats as "not visible",
+    // so their screenshots would only start downloading after the reveal (empty device frames on mobile).
+    // Start them ~1.5 viewports ahead instead.
+    const preload = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        preload.unobserve(entry.target);
+        entry.target.querySelectorAll('img[loading="lazy"]').forEach((img) => { (img as HTMLImageElement).loading = 'eager'; });
+      }
+    }, { rootMargin: '150% 0px' });
 
     const measure = () => {
       measureFrame = 0;
@@ -237,7 +247,7 @@ function useTrack() {
           // Reduced motion: everything final at once. Otherwise reveal when a spread enters.
           items.forEach((item) => {
             item.dataset.state = reduced.matches ? 'seen' : 'static';
-            if (!reduced.matches) io.observe(item);
+            if (!reduced.matches) { io.observe(item); preload.observe(item); }
           });
           track.querySelectorAll('.sw3d__tick').forEach((tick) => tick.removeAttribute('aria-current'));
         }
@@ -257,7 +267,7 @@ function useTrack() {
     reduced.addEventListener('change', scheduleMeasure);
     return () => {
       cancelAnimationFrame(frame); cancelAnimationFrame(measureFrame);
-      ro.disconnect(); mo.disconnect(); io.disconnect();
+      ro.disconnect(); mo.disconnect(); io.disconnect(); preload.disconnect();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', scheduleMeasure);
       reduced.removeEventListener('change', scheduleMeasure);
