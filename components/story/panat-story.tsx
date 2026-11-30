@@ -5,6 +5,8 @@
 import '@/styles/story-motion.css';
 import '@/styles/story-software.css';
 import '@/styles/story-founder.css';
+import '@/styles/story-wendico.css';
+import '@/styles/story-wendapply.css';
 import '@/styles/story-restaurant-more.css';
 import StoryMotion from '@/components/story/story-motion';
 import StoryTransition from '@/components/story/story-transition';
