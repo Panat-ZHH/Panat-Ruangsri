@@ -31,7 +31,7 @@
 .story-rm ::selection { color: var(--rm-paper); background: var(--rm-chili); }
 
 /* ============================== COVER (pinned) ============================== */
-.story-rm-pin { position: relative; height: 190lvh; }
+.story-rm-pin { position: relative; height: 150lvh; } /* phase 5 pacing: was 190lvh (cover finished at 50 %, then 45vh of slow drift) */
 .story-rm-stage { position: sticky; top: 0; height: 100lvh; min-height: 620px; overflow: hidden; isolation: isolate; border-bottom: 2px solid var(--rm-ink); }
 
 /* masthead: a menu header with a heavy rule over a hairline */
@@ -40,7 +40,7 @@
   border-top: 3px solid var(--rm-ink); border-bottom: 1px solid var(--rm-ink); color: var(--rm-ink); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 
 /* giant wordmark behind the photo */
-.story-rm-word { position: absolute; z-index: 0; left: -.04em; bottom: -.2em; margin: 0;
+.story-rm-word { position: absolute; z-index: 0; left: -.04em; bottom: -.16em; /* phase 5: baseline sits on the bottom rule, serif feet never cut */ margin: 0;
   font-family: var(--rm-serif); font-size: clamp(150px, 27.5vw, 520px); font-weight: 800; line-height: 1; letter-spacing: -.055em; white-space: nowrap;
   font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; color: var(--rm-basil);
   transform: translate3d(calc((1 - var(--rm-p, 1)) * 7vw), 0, 0); will-change: transform; }

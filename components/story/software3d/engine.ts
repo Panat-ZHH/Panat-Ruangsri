@@ -31,7 +31,7 @@ export type Engine = { dispose: () => void };
 
 // ---------------------------------------------------------------------------------------------------------------
 // Rail tuning
-const HOLD = 0.64; // fraction of a project segment the camera holds on its scene; the rest is the fly-through
+const HOLD = 0.56; // fraction of a project segment the camera holds on its scene; the rest is the fly-through (phase 5: was .64)
 const FLIGHT = 1 - HOLD;
 const SHIFT = 0.24; // lens shift in NDC → origin at 62 % / 38 % of the screen width
 const BASE_FOV = 35;
@@ -394,11 +394,12 @@ export async function createEngine({ canvas, track, projects, lowPower, onFallba
     const o = origins[i];
     const side = i % 2 === 0 ? 1 : -1;
     const uc = clamp(u, 0, 1);
-    let d = dist * (1.07 - 0.11 * uc);
+    // Phase 5 pacing: the hold keeps travelling (deeper dolly + wider orbit + lift), so no stretch of the pin reads as frozen.
+    let d = dist * (1.1 - 0.17 * uc);
     if (u < 0) d += dist * 0.85 * -u; // entry approach (first scene)
-    if (u > 1) d += dist * 0.35 * (u - 1); // exit pull-back (last scene)
-    const yaw = side * (0.13 - 0.26 * uc) + (u < 0 ? side * 0.35 * u : 0);
-    const y = DEFAULT_CAMERA_OFFSET[1] + 0.75 * (1 - uc) + (u < 0 ? -1.6 * u : 0);
+    if (u > 1) d += dist * 0.8 * (u - 1); // exit pull-back (last scene; phase 5: stronger, so the last hold keeps moving)
+    const yaw = side * (0.16 - 0.32 * uc) + (u < 0 ? side * 0.35 * u : 0);
+    const y = DEFAULT_CAMERA_OFFSET[1] + 0.95 * (1 - uc) + (u < 0 ? -1.6 * u : 0);
     out.pos.set(o.x + Math.sin(yaw) * d, o.y + y, o.z + Math.cos(yaw) * d);
     out.tgt.set(o.x, o.y + 0.05, o.z);
     out.shift = side * SHIFT * shiftScale;
