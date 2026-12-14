@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 const profiles = [
   { name: 'Pawat Ruangsri', href: 'https://pawat.ruangsri.ch', photo: '/pawat.png', width: 714, height: 1025, external: true },
-  { name: 'Panat Ruangsri', href: '/panat', photo: '/panat.webp', width: 1023, height: 956, external: false },
+  { name: 'Panat Ruangsri', href: '/panat', photo: '/panat-portrait.jpg', width: 1023, height: 1023, external: false },
   { name: 'Phanuphon Ruangsri', href: 'https://www.linkedin.com/in/phanuphon-ruangsri-09158a41b/?isSelfProfile=false', photo: '/phanuphon.jpeg', width: 1024, height: 1057, external: true },
 ];
 
